@@ -41,7 +41,6 @@ a:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 .rule { border:0; border-top:1px solid var(--hair); margin:20px 0; }
 .line { color:var(--ink); max-width:42ch; }
 .grow { margin-top:14px; color:var(--dim); }
-.watch { display:inline-block; margin-top:22px; font-size:12px; letter-spacing:.5px; }
 .foot { margin-top:36px; font-size:10px; letter-spacing:2px; color:var(--dim); }
 #paper { position:fixed; inset:0; z-index:0; pointer-events:none; }
 #stage {
@@ -115,7 +114,6 @@ a:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 .cbrand { font-weight:700; letter-spacing:3px; font-size:11px; margin-bottom:8px; }
 .cline { color:var(--ink); }
 .cread { margin-top:8px; color:var(--dim); letter-spacing:.5px; }
-.cwatch { display:inline-block; margin-top:8px; font-size:10px; letter-spacing:.5px; }
 .doors { margin-top:8px; font-size:10px; letter-spacing:.5px; color:var(--hair); }
 .door {
   background:none; border:0; padding:2px 4px; margin:0;
@@ -296,11 +294,9 @@ a:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
     <p id="pressline" hidden>pressure view · warm = compression · cool = suction · magnitude is density, hue is sign only</p>
   </div>
   <p class="doors"><span id="groundword" hidden><button class="door" id="grounddoor" type="button">ground</button> · </span><span id="countsword" hidden><button class="door" id="countsdoor" type="button">measure against the row →</button> · </span><span id="volword" hidden><button class="door" id="voldoor" type="button" title="real 3d airflow — d3q19, probe-gated · qualitative structure, never digits">volume →</button> · </span><button class="door" id="platedoor" type="button">plate ↓</button> · <span id="lxword" hidden><button class="door" id="lxdoor" type="button" title="8192×4096 — 33,554,432 cells · a deliberate exposure, minutes of wall clock · the wind holds while it runs">long exposure →</button><button class="door" id="lxcancel" type="button" hidden> · cancel</button> · </span><button class="door" id="methodsdoor" type="button">methods →</button> · <button class="door" id="hangardoor" type="button">hangar →</button></p>
-  <a class="cwatch" href="https://admin.chall.net/tunnel-mission">watch it being built → admin.chall.net/tunnel-mission</a>
 </aside>
 <!-- —— METHODS: the instrument's own paper, in-page (R1 assembly; zero requests —
-     the census cite prints as text; the build record lives at
-     admin.chall.net/tunnel-mission). Spec voice in the second ink. —— -->
+     the census cite prints as text). Spec voice in the second ink. —— -->
 <section class="ov" id="methods" role="dialog" aria-label="methods" hidden>
   <div class="ovhead"><span class="ovbrand">METHODS</span><button class="ovclose" type="button" data-close="methods">close ×</button></div>
   <hr class="ovrule">
@@ -338,7 +334,7 @@ a:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
   <p class="mp">the sourcing law runs before the pen, and it has already fired twice . the f-16 trace came off a flight-manual mirror carrying an fms disclosure statement — the master was quarantined and re-based to nasa tp-1538, a public report, the same day . the a-10's t.o. 1a-10a-1 carries distribution c — caught before tracing began, re-based to fm 44-80, distribution a . those demotions are not embarrassments; they are the system working, and this page will keep printing them.</p>
   <p class="mk">FIRSTS · AS FAR AS WE CAN CITE</p>
   <p class="mclaim">more lattice updates per second than any browser fluid sim we can cite — 7.96 billion, sustained, at the demo rung — with 2,097,152 passive tracers coupled to the live solve. if we're wrong, tell us and this line changes.</p>
-  <p class="mfine">measured on apple m5 max · chrome 151 · 2026-08-07 · sustained means the thermal plateau, never the first warm minute . the hero floor is 6.45 billion by construction at the shipped rung . the full prior-art census — who we compared against, in whose units, with every url — lives in the build record: admin.chall.net/tunnel-mission, re-run before every print . the census found real neighbors (a 16.8-million-cell webgpu smoke box; a d3q19 browser tunnel that takes stl files), and this line is scoped to survive them: updates per second, live, client-side, cited.</p>
+  <p class="mfine">measured on apple m5 max · chrome 151 · 2026-08-07 · sustained means the thermal plateau, never the first warm minute . the hero floor is 6.45 billion by construction at the shipped rung . the full prior-art census — who we compared against, in whose units, with every url — is re-run before every print . the census found real neighbors (a 16.8-million-cell webgpu smoke box; a d3q19 browser tunnel that takes stl files), and this line is scoped to survive them: updates per second, live, client-side, cited.</p>
   <p class="mfine">and one slow record, measured 2026-08-08 on the same machine: <span class="kw">33,554,432-cell single exposures — the largest single-run lattice we can cite in a browser page</span> . the long exposure door runs 8192×4096 — twice the largest live browser lattice the census found (that 16.8-million-cell smoke box) — as a deliberate offline exposure in this browser: 4.1 minutes of measured wall clock for one crossing, progress printed the whole way, never sold as real-time . the plate it develops says so on its face: computed in this browser · not real-time . both timed runs and the portrait's sha256 live in the build record.</p>
   <p class="mk">THE MACHINE</p>
   <p class="mp">this instrument is building itself . an autonomous loop of agents works under a written law: an owner's decisions file, an append-only ledger, a spend ceiling enforced in code . physics waits for the oracle; taste waits for a human eye — artifacts sit behind gates until the owner looks . every number on this page was measured by the machine that ships it, on named hardware, dated . the owner holds the pen and a kill switch.</p>
@@ -449,7 +445,6 @@ a:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
   <p class="line">a live wind tunnel is being built here — by a machine, in the open</p>
   <p class="line grow" id="growline" hidden>the live tunnel needs webgpu — chrome on an apple-silicon mac . the build continues</p>
   <p class="line grow" id="qarow" hidden></p><!-- ?qa=st (pass 2): the measured row prints HERE, on the page — rendered from qaResult, never a retyped literal (METHODS' reproduce-it-yourself promise, kept) -->
-  <a class="watch" href="https://admin.chall.net/tunnel-mission">watch it being built → admin.chall.net/tunnel-mission</a>
   <p class="foot">tunnel.chall.net</p>
 </main>
 <script type="text/plain" id="shopw">
@@ -5105,7 +5100,6 @@ async function bootLive(g) {
     dom.power.hidden = true;
     dom.viewsrow.hidden = true;
     dom.card.querySelector('.doors').hidden = true;
-    dom.card.querySelector('.cwatch').hidden = true;
     dom.card.classList.add('pen'); // the plate rides up — the bottom band belongs to the table
     E('pencilspec').hidden = PEN2.spoke; PEN2.spoke = true; // the teaching frame prints once a session
     E('pencilsvg').removeAttribute('hidden'); // SVG el: the hidden PROPERTY is HTML-only
@@ -5125,7 +5119,6 @@ async function bootLive(g) {
     dom.power.hidden = false;
     dom.viewsrow.hidden = false;
     dom.card.querySelector('.doors').hidden = false;
-    dom.card.querySelector('.cwatch').hidden = false;
     dom.card.classList.remove('pen');
     lastT = performance.now(); // the table was not a frame
     penciling = false;

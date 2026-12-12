@@ -8,32 +8,37 @@ The homepage has three stages in one page.
 
 1. **The poster.** A full-screen photograph of Chris set as a film poster. His
    name is stacked on the wall to his left. “Proven Excellence” heads three
-   career statistics above the credits on the right, or across the top on phones. Contact
-   links are in the article.
+   career statistics above the credits on the right, or across the top on phones.
+   Contact opens the message page in one tap. Each credit link has a thin
+   underline and changes color on hover, focus or press. Hall Media jumps
+   to the company section in the article.
 2. **Recent work.** Six 2026 Y Combinator videos. Each thumbnail and its
    caption link directly to the episode on YouTube.
-3. **The article.** An encyclopedia-style article about him: a notice that Hall
-   Media takes on client work, an info box with his portrait, and sections for
+3. **The article.** A profile with a Hall Media inquiry line, a portrait, a
+   summary table and sections for
    early life, career, selected clients, disciplines, contact, references, and
    external links.
 
 The arrow at the foot of the poster links to `#work`. Scroll to dim the
 poster and unfold the thumbnails into two rows of three. Narrow screens
-start with three thumbnails and open into three rows of two. As the white
-article rises, the gallery recedes behind it. The article's title still
-links to `#top`. With reduced motion or without scroll timelines, the grid
+start with three thumbnails and open into three rows of two. As the ivory
+article rises, the gallery recedes behind it. The Profile link at the top of the article jumps to `#top`. With reduced motion or without scroll timelines, the grid
 is already open below the fold and the sections scroll normally.
 
 It is a professional, outward-facing page. It does not mention the side
 projects that live in this folder.
 
-Markup and styles live in `index.html`; there is no script. Files it uses:
+The homepage keeps markup and styles in `index.html` and uses no script.
+The contact page has its own stylesheet and form script.
 
 - `images/poster-waist-1600.jpg`, `images/poster-waist-2400.jpg` — the poster
   photograph for every window wider than 4:5.
   Browsers keep images for a day, so a re-cropped photograph must also get a
   new file name (as these did: `poster-wide-*` became `poster-waist-*`), or
   returning visitors see the new layout over the old picture.
+- `images/poster-waist-mask.png` — the silhouette keeps the right-hand white
+  fade off Chris. Match its framing to both wide photos when changing crops.
+  On phones the fade runs down from the top behind the statistics.
 - `images/*-2026.webp` — the six 960×540 video thumbnails. Each is a local
   copy of the corresponding video's YouTube `maxresdefault.jpg`. When
   replacing a film, update the watch link, accessible name, image and
@@ -46,24 +51,19 @@ Markup and styles live in `index.html`; there is no script. Files it uses:
 - `images/chris-hall-2026-600.jpg`, `images/chris-hall-2026.jpg` — the info box
   portrait. All the photographs are crops of the August 2026 portrait by
   Oliver Covrett and carry only his credit in their metadata.
-- `fonts/newsreader-display-500.woff2` — the name. Newsreader at its display
-  size and weight 500, cut down to letters and basic punctuation. A character
-  outside that set falls back to a system font, so re-cut the file (fontTools
-  `varLib.instancer` then `subset`) before using one.
-- `fonts/inter-v20-latin.woff2` — the statistics and credits. Inter uses mixed case
-  with bold names that stay together when a credit wraps.
+- `fonts/source-serif-4.woff2` and `fonts/source-serif-4-italic.woff2` supply
+  the name, statistics, location and profile typography.
+- `fonts/source-sans-3.woff2` supplies the labels, credits and tables. Jessica
+  Livingston and Carolynn Levy share a line above the podcast title.
 
 The wide photograph puts Chris at the horizontal centre. The name scales to
 fit between the left margin and his sleeve, and the credits sit on the other
 side. In squarer windows the name moves up beside his face and the credits
 move below him.
 
-In the article the info box floats right on wide windows. At 720px and below
-it becomes a full-width block under the notice, the portrait crops to a
-square, and the two tables stack into single lists.
-
-Every "[edit]" link opens an email to Chris. The category links jump to the
-matching section of the page.
+The summary floats right on wide screens. At 720px and below the portrait
+sits between the opening paragraphs, the summary table follows the intro,
+and the client lists stack.
 
 Facts on the page come from Chris's LinkedIn profile and his own statements.
 Keep these exact when editing:
@@ -72,7 +72,9 @@ Keep these exact when editing:
   2020) and on The Social Radars predates that and was done through Hall
   Media. Y Combinator is his employer and is not listed as a client.
 - Carolynn Levy is spelled with two n's.
-- The contact address is `chris@chall.net`, everywhere on the page.
+- Use `chris@hallmedia.co` for inquiries until `chris@chrishall.co` is active.
+- “Senior Video Producer” links to Chris Hall’s entry on the YC staff page.
+  The adjacent company name links to the YC homepage.
 - The Y Combinator YouTube subscriber figure is rounded from the channel page;
   re-check it before changing the wording.
 
@@ -80,7 +82,33 @@ The poster photograph has a responsive, high-priority preload for each of its
 two crops; keep each `imagesrcset` and `media` synchronized with the matching
 `<source>` or `<img>`.
 
-Preview from this directory:
+## Contact and delivery
+
+Contact on the cover and Write a message in the article open `/contact/`.
+The direct email link works without JavaScript. With `data-email-draft`
+on the form, the button opens the visitor’s mail app with the message
+pre-filled. The text stays on the page and the browser sends no form
+request. Check this path with spaces, punctuation and multiple lines.
+
+For the change to direct submissions, first verify the new inbox, sender
+and Vercel credentials. Update the page addresses and function recipient
+together, remove `data-email-draft`, label the button “Submit message” and
+ask for reply details in the help text. Keep one field of up to 4,000
+characters. Confirm delivery in a protected preview before going live.
+
+In that mode, `contact/contact.js` sends JSON to `POST /api/contact` on the same origin.
+The Vercel function sends plain text to a fixed recipient using Resend.
+Set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` (a verified sender) in the
+Vercel environment only. Without these, the function returns 503 and the
+form keeps the message. The hidden website field and a per-instance limit
+of three requests per IP per minute provide basic spam protection.
+
+Static hosting, including the
+Pages mirror and Python server, cannot run the function. For local QA use
+mock responses to check validation, retry without losing text, success and
+duplicate submission prevention. Check the direct email and return links.
+
+## Local preview
 
 ```sh
 python3 -m http.server 8874 --bind 127.0.0.1

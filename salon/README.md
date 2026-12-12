@@ -55,6 +55,6 @@ flag required. No Hilma af Klint (US-copyrighted until 2047), no post-1930 estat
 
 ## Hosting
 Own Vercel project `salon` (git-linked to chrishall-co-site, rootDirectory `salon`), served at
-salon.chall.net; leafed on the admin.chall.net tree. Images hotlink museum CDNs (all verified
+salon.chall.net. Images hotlink museum CDNs (all verified
 CORS-open or plain-img safe) — the SW keeps a local cache; a self-hosted tier bake is the
 documented upgrade path if link rot ever bites.

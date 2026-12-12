@@ -7,22 +7,22 @@
   imagesrcset="images/poster-waist-1600.jpg 1600w, images/poster-waist-2400.jpg 2400w" imagesizes="max(100vw, 160vh)">
 <link rel="preload" as="image" type="image/jpeg" fetchpriority="high" media="(max-aspect-ratio: 4/5)"
   imagesrcset="images/poster-tall-800.jpg 800w, images/poster-tall-1170.jpg 1170w" imagesizes="126vw">
-<link rel="preload" as="font" type="font/woff2" href="fonts/newsreader-display-500.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/inter-v20-latin.woff2" crossorigin>
-<title>Chris Hall — chall.net</title>
-<meta name="description" content="Chris Hall — Senior Video Producer at Y Combinator and founder of Hall Media. San Francisco.">
+<link rel="preload" as="font" type="font/woff2" href="fonts/source-serif-4.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/source-sans-3.woff2" crossorigin>
+<title>Chris Hall — Executive Producer &amp; Founder, Hall Media</title>
+<meta name="description" content="Video and podcasts for investors and founders. Senior Video Producer at Y Combinator.">
 <link rel="canonical" href="https://chall.net/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ee'/%3E%3Cg stroke='%2318181c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 5v22'/%3E%3Cpath d='M10 9h7'/%3E%3Cpath d='M10 16h10'/%3E%3Cpath d='M10 23h7'/%3E%3C/g%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Chris Hall — chall.net">
-<meta property="og:description" content="Chris Hall — Senior Video Producer at Y Combinator and founder of Hall Media. San Francisco.">
+<meta property="og:title" content="Chris Hall — Executive Producer &amp; Founder, Hall Media">
+<meta property="og:description" content="Video and podcasts for investors and founders. Senior Video Producer at Y Combinator.">
 <meta property="og:url" content="https://chall.net/">
 <meta property="og:image" content="https://chall.net/chris-og.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1062">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chris Hall — chall.net">
-<meta name="twitter:description" content="Chris Hall — Senior Video Producer at Y Combinator and founder of Hall Media. San Francisco.">
+<meta name="twitter:title" content="Chris Hall — Executive Producer &amp; Founder, Hall Media">
+<meta name="twitter:description" content="Video and podcasts for investors and founders. Senior Video Producer at Y Combinator.">
 <meta name="twitter:image" content="https://chall.net/chris-og.jpg">
 <meta name="theme-color" content="#e9e5d9">
 <style>
@@ -36,43 +36,72 @@ a:hover { text-decoration: underline; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 /* ---------- Stage one: the poster ---------- */
-@font-face { font-family: "Newsreader Display"; font-weight: 500; font-display: swap; src: url(fonts/newsreader-display-500.woff2) format("woff2"); }
-@font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url(fonts/inter-v20-latin.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400 700; src: url(fonts/source-serif-4.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400 700; src: url(fonts/source-serif-4-italic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; src: url(fonts/source-sans-3.woff2) format("woff2"); font-display: swap; }
 :root { --peek: 86px; --wall: #e9e5d9; --ink-poster: #17130f;
   /* The photograph always covers the window, so its drawn width is the larger of these. */
   --imgw: max(100vw, 160vh); }
 
 .poster { position: sticky; top: 0; z-index: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--wall); color: var(--ink-poster); }
-.poster .art { position: absolute; inset: 0; }
-.poster .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.poster .art { --crop: 50% 42%; position: absolute; inset: 0; }
+.poster .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--crop); }
+/* Keep the light on the wall. The silhouette and the photo share the same crop. */
+.poster picture::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .78;
+  background: linear-gradient(to right, transparent 57%, rgb(255 254 251 / 72%) 69%, #fff 100%); }
+@supports (mask-composite: subtract) {
+  .poster picture::after {
+    mask: linear-gradient(#000, #000 var(--fade-start, 100%), transparent var(--fade-end, 100%)),
+          url(images/poster-waist-mask.png) var(--crop) / cover no-repeat;
+    mask-composite: subtract;
+  }
+}
 /* Align Hall with the last line of the credits. Chris spans about 2.25em and
    the left sleeve reaches 12% of the photograph's width from its centre. */
 .poster .name { position: absolute; left: max(6vw, 34vw - 48svh); bottom: calc(var(--peek) + 4.6vh - .17em); margin: 0; mix-blend-mode: multiply; opacity: .93;
-  font: 500 min(21svh, (41vw - var(--imgw) * .12) / 2.28)/.84 "Newsreader Display", Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+  font: 500 min(21svh, (41vw - var(--imgw) * .12) / 2.28)/.84 "Source Serif 4", Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
 .poster .name span { display: block; }
 .poster .highlights, .poster .credits { position: absolute; left: calc(50vw + var(--imgw) * .185); right: 2.5vw; }
 .poster ul { margin: 0; padding: 0; list-style: none; }
 .poster .highlights { top: 5.5svh; }
 .poster .tagline { margin: 0; border-bottom: 2px solid; padding-bottom: 1.65svh;
-  font: 800 min(1.98vw, 4svh)/1.15 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .052em; text-transform: uppercase; }
+  font: 730 min(1.88vw, 3.9svh)/1.15 "Source Sans 3", "Helvetica Neue", Arial, sans-serif; letter-spacing: .094em; text-transform: uppercase; }
 .poster .stats { display: grid; grid-template-columns: max-content 1fr; align-items: center; column-gap: 1.5vw;
-  font: 610 clamp(14px, 1.35vw, min(26px, 3.6svh))/1.15 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.025em; }
+  font: 595 clamp(14px, 1.44vw, min(27px, 3.6svh))/1.2 "Source Sans 3", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.012em; }
 .poster .stats li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; padding: 1.5svh 0; }
-.poster .stats li + li { border-top: 1px solid rgb(23 19 15 / 50%); }
-.poster .stats strong { font-weight: 750; font-size: min(5vw, 9svh); line-height: .95; letter-spacing: -.045em; }
+.poster .stats li + li { border-top: 1px solid rgb(23 19 15 / 37%); }
+.poster .stats strong { font: 590 min(5vw, 9svh)/.95 "Source Serif 4", Georgia, serif;
+  font-variation-settings: "opsz" 52; font-variant-numeric: lining-nums; letter-spacing: -.025em; }
 .poster .stats span { display: block; text-wrap: balance; }
 .poster .credits { bottom: calc(var(--peek) + 4.6vh);
-  color: #12100e; font: 520 clamp(15px, (47.5vw - var(--imgw) * .185) / 21, min(29px, 3.6svh))/1.32 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.025em; text-shadow: 0 1px 4px #f8f5ed; }
+  color: #12100e; font: 515 clamp(15px, (47.5vw - var(--imgw) * .185) / 21, min(29px, 3.6svh))/1.36 "Source Sans 3", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.012em; }
 .poster .credits li { text-wrap: balance; }
-.poster .credits li + li { margin-top: .52em; }
-.poster .credits b { font-weight: 750; white-space: nowrap; }
+.poster .credits li + li { margin-top: .58em; }
+.poster .credits li:last-child { font: italic 1.09em/1.2 Georgia, serif; letter-spacing: 0; }
+.poster .credits b, .poster .credits a { font-weight: 715; white-space: nowrap; }
+.poster .credits { --credit-hover: #005887; }
+.poster .credits a {
+  color: inherit; outline-color: currentColor;
+  text-decoration: underline 1px; text-underline-offset: .18em;
+  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+}
+.poster .credits a:is(:hover, :focus-visible, :active) {
+  color: var(--credit-hover); text-decoration-color: currentColor;
+  text-decoration-thickness: .08em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster .credits a { transition: color .15s, text-decoration-color .15s; }
+}
+.poster .credits .staff-role { font-weight: inherit; white-space: normal; }
 .poster .shade { position: absolute; inset: 0; background: #0c0b09; opacity: 0; pointer-events: none; }
 /* On wide screens keep some wall above his head. */
 @media (min-aspect-ratio: 2/1) {
-  .poster .art img { object-position: 50% calc(6svh - 8.75vw); }
+  .poster .art { --crop: 50% calc(6svh - 8.75vw); }
 }
 /* In squarer windows put the name between the palm and his face, above the credits. */
 @media (max-aspect-ratio: 5/4) {
+  .poster .credits { --credit-hover: #ffdfa1; }
+  .poster picture::after { --fade-start: 36%; --fade-end: 59%; }
   .poster .name { top: 15%; bottom: auto; left: max(6vw, 50vw - var(--imgw) * .27); font-size: min(13vw, 13.75svh); }
   .poster .highlights { top: 5%; left: 64vw; right: 3vw; }
   .poster .tagline { font-size: 2.35vw; }
@@ -97,18 +126,25 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 /* Anchor the upright crop at the left edge to leave the wall clear for both lines. */
 @media (max-aspect-ratio: 4/5) {
   .poster .art img { width: 126%; object-position: 50% 34%; }
+  .poster picture::after { mask: none; background: linear-gradient(#fff, rgb(255 254 251 / 78%) 12%, transparent 20%); }
   .poster .name { left: 6vw; top: clamp(110px, 10% + 18vw, 21.5%); font-size: min(19vw, 14svh); }
   .poster .highlights { top: 2.25svh; left: 4vw; right: 4vw; text-align: center; }
   .poster .tagline { font-size: min(4.3vw, 2.5svh); border-width: 1.5px; padding-bottom: .8svh; margin-bottom: 1svh; }
-  .poster .stats { grid-template-columns: 1fr 1.5fr 1.2fr; column-gap: 0; align-items: stretch; font-size: clamp(12px, 3.25vw, 2svh); }
+  .poster .stats { grid-template-columns: 1fr 1.5fr 1.2fr; column-gap: 0; align-items: stretch; font-size: clamp(12px, 3.5vw, 2svh); }
   .poster .stats li { display: block; grid-column: auto; padding: 0 1vw; }
-  .poster .stats li + li { border-top: 0; border-left: 1px solid rgb(23 19 15 / 50%); }
+  .poster .stats li + li { border-top: 0; border-left: 1px solid rgb(23 19 15 / 37%); }
   .poster .stats strong { display: block; font-size: min(9vw, 6svh); margin-bottom: .15em; }
 }
-/* Short landscape windows (a phone on its side). */
-@media (min-aspect-ratio: 5001/4000) and (max-height: 700px) {
+/* Leave clearance for the name and figures on short screens. */
+@media (max-height: 620px) {
+  .poster .credits { line-height: 1.28; }
+  .poster .credits li + li { margin-top: .4em; }
+}
+/* Tighten the rows on short or ultrawide displays. */
+@media (min-aspect-ratio: 5001/4000) and (max-height: 700px),
+       (min-aspect-ratio: 21/10) and (max-height: 880px) {
   .poster .highlights { top: 4svh; }
-  .poster .tagline { padding-bottom: 1svh; }
+  .poster .tagline { padding-bottom: 1svh; letter-spacing: .065em; }
   .poster .stats li { padding-block: .65svh; }
 }
 @media (min-aspect-ratio: 5001/4000) and (max-height: 560px) {
@@ -122,6 +158,31 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .poster .stats li { padding-block: .4svh; }
 }
 
+.poster .contact-link {
+  position: absolute; left: calc(50vw + var(--imgw) * .185); bottom: max(18px, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; justify-content: center; gap: 1.14em;
+  font: 550 clamp(16px, 1.14vw, 22px)/1 "Source Sans 3", sans-serif; min-height: 48px;
+  padding: .8em 1.35em; color: #fffefa; background: #122b40; border-radius: 4px;
+}
+.poster .contact-link svg { width: .81em; height: .81em; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+.poster .contact-link:hover { text-decoration: none; background: #234661; }
+.poster .contact-link:focus-visible { outline: 2px solid currentColor; box-shadow: 0 0 0 5px #122b40; }
+@media (max-aspect-ratio: 5/4) {
+  .poster .contact-link { left: auto; right: 4vw; bottom: max(12px, env(safe-area-inset-bottom));
+    background: #fffdf6; color: #122b40; min-height: 44px; font-size: 16px; padding: .7em 1.1em; gap: .65em; }
+  .poster .contact-link:hover { background: #eee8db; }
+}
+@media (max-height: 560px) {
+  .poster .contact-link { left: auto; right: 4vw; bottom: 7px; min-height: 44px; }
+}
+@media (max-width: 350px) {
+  .poster .contact-link { padding-inline: .78em; }
+}
+@media (max-height: 220px) {
+  .poster .contact-link { bottom: 2px; }
+  .poster .highlights { top: 2svh; }
+}
+
 /* ---------- Stage two: recent work ---------- */
 .work, .sheet { position: relative; border-radius: 22px 22px 0 0; }
 .work { background: #141311; color: #fbf8f2; padding-bottom: var(--peek); overflow: clip; }
@@ -130,7 +191,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   --head: clamp(96px, 15svh, 168px);
   padding-bottom: clamp(28px, 5svh, 72px); }
 .program header { display: flex; align-items: center; height: var(--peek); }
-.program h2 { margin: .19em 0 0; font: 500 clamp(22px, 7.5cqw, 44px)/1 "Newsreader Display", Georgia, serif; letter-spacing: -.025em; transform-origin: left center; }
+.program h2 { margin: .19em 0 0; font: 500 clamp(22px, 7.5cqw, 44px)/1 "Source Serif 4", Georgia, serif; letter-spacing: -.025em; transform-origin: left center; }
 .work a { color: inherit; outline-color: #ff8649; }
 .work-jump { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); left: calc(max(6vw, 34vw - 48svh) - 9px);
   display: grid; place-items: center; width: 56px; height: 52px; color: var(--ink-poster); outline-color: currentColor; }
@@ -149,9 +210,9 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .films a:hover { text-decoration: none; }
 .films img { width: 100%; height: auto; display: block; border-radius: 4px; }
 .caption { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .28em .55em; padding-top: .65em;
-  font: 570 clamp(15px, 1.6cqw, 24px)/1.2 Inter, sans-serif; letter-spacing: -.025em; }
+  font: 570 clamp(15px, 1.6cqw, 24px)/1.2 "Source Sans 3", sans-serif; letter-spacing: -.025em; }
 .caption::before { content: ""; width: .52em; height: .61em; background: #ff8042; clip-path: polygon(0 0,100% 50%,0 100%); }
-.film-stats { grid-column: 2 / -1; color: #c6c2bb; font: 450 clamp(12px, 1.22cqw, 17px)/1.3 Inter, sans-serif; letter-spacing: -.01em; }
+.film-stats { grid-column: 2 / -1; color: #c6c2bb; font: 450 clamp(12px, 1.22cqw, 17px)/1.3 "Source Sans 3", sans-serif; letter-spacing: -.01em; }
 .caption > time { color: #bab6af; font: 500 max(12px, .72em)/1.2 "SFMono-Regular", Menlo, monospace; letter-spacing: .01em; }
 .films a:is(:hover,:focus-visible) .caption { color: #ff915b; }
 @media (max-aspect-ratio: 9/10), (max-width: 760px) {
@@ -222,7 +283,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
     @keyframes develop { from { opacity: 0; transform: translateY(10px); } }
     .program h2 { animation-name: enlarge; animation-range: 0 46svh; }
     @keyframes enlarge { to { transform: translateY(calc((var(--head) - var(--peek)) / 2)) scale(1.45); } }
-    .work-jump { animation: gone 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 9svh; }
+    .work-jump, .poster .contact-link { animation: gone 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 9svh; }
     /* Let Tab and Shift+Tab scroll the untransformed links into view. */
     .films:has(:focus-visible) li, .films:has(:focus-visible) .caption { animation: none; }
     .work { animation: square 1ms linear both; animation-timeline: scroll(root block); animation-range: 50svh 100svh; }
@@ -263,26 +324,20 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 /* The visible edge of the sheet is the cue that there is more: a grabber, and the article's own title. */
 .grab { position: absolute; left: 0; right: 0; top: 0; height: var(--peek); z-index: 2; display: block; border-radius: 22px 22px 0 0; }
 .grab:focus-visible { outline-offset: -4px; }
-.grab::before { content: ""; position: absolute; left: 50%; top: 10px; width: clamp(44px, 3.4vw, 72px); height: 4px; transform: translateX(-50%); border-radius: 2px; background: #b9bec5; }
-.grab::after { content: "\2193"; position: absolute; right: max(44px, calc(50% - 480px)); top: 36px; font: 400 clamp(18px, 1.3vw, 22px)/1 -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--sub); }
-@media (min-aspect-ratio: 5001/4000) and (max-height: 560px) { .grab::before { top: 7px; } .grab::after { top: 22px; } }
 
 @media (min-aspect-ratio: 5001/4000) and (max-height: 560px) { main#top { padding-top: 14px; } }
-main { max-width: 1048px; margin: 0 auto; padding: 26px max(44px, env(safe-area-inset-right, 0px)) 60px max(44px, env(safe-area-inset-left, 0px)); }
-h1 { margin: 0 0 18px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font: 400 1.8rem/1.3 "Linux Libertine", Georgia, Times, serif; }
+main { max-width: 1048px; margin: 0 auto; padding: 26px max(44px, env(safe-area-inset-right, 0px)) 60px max(44px, env(safe-area-inset-left, 0px)); font-size: 1.0625rem; }
+h1 { margin: 0 0 18px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font: 500 1.8rem/1.3 "Source Serif 4", Georgia, serif; letter-spacing: -.025em; }
 
-.article p { margin: .5em 0 .8em; }
-.article h2 { margin: 1.2em 0 .35em; padding-bottom: 3px; border-bottom: 1px solid var(--line); font: 400 1.5rem/1.3 "Linux Libertine", Georgia, Times, serif; }
+.article p { margin: .5em 0 .9em; }
+.article h2 { margin: 1.2em 0 .35em; padding-bottom: 3px; border-bottom: 1px solid var(--line); font: 500 1.55rem/1.3 "Source Serif 4", Georgia, serif; }
 .article h3 { margin: 1em 0 .2em; font-size: 1.15rem; line-height: 1.4; font-weight: 700; }
-.edit { margin-left: .8em; font: 400 13px/1 -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--sub); white-space: nowrap; }
 sup { font-size: 80%; line-height: 1; }
 .article ul, .article ol { margin: .3em 0 .8em 1.6em; padding: 0; }
 .article li { margin-bottom: .15em; }
 
 /* Notice */
 .ambox { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-left: 10px solid #36c; background: #fbfbfb; font-size: 15px; line-height: 1.5; }
-.ambox svg { flex: none; margin-top: 2px; }
-.ambox p { margin: 0; }
 
 /* Info box */
 .infobox { float: right; clear: right; width: 300px; margin: 4px 0 16px 24px; border: 1px solid var(--line); background: var(--box); font-size: 14px; line-height: 1.5; padding: 4px; }
@@ -309,15 +364,10 @@ sup { font-size: 80%; line-height: 1; }
 .tables .wikitable + .wikitable { margin-left: -1px; }
 
 .refs { font-size: 14px; }
-.cats { clear: both; margin-top: 28px; padding: 7px 12px; border: 1px solid var(--line); background: var(--box); font-size: 14px; }
-.cats ul { display: inline; list-style: none; margin: 0; padding: 0; }
-.cats li { display: inline; margin: 0; white-space: nowrap; }
-.cats li:not(:last-child)::after { content: " | "; white-space: normal; }
 footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--soft); font-size: 13px; color: var(--sub); }
 
 @media (max-width: 720px) {
   main { padding: 26px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
-  .grab::after { right: 18px; }
   h1 { font-size: 1.7rem; }
   .infobox { float: none; width: 100%; margin: 12px 0 16px; }
   .infobox img { aspect-ratio: 1 / 1; }
@@ -328,44 +378,398 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
   .tables .wikitable .yr, .tables .wikitable th:last-child { width: 8.6em; }
   .tables .more .head, .tables .pad { display: none; }
   .article li { margin-bottom: .4em; }
-  .edit a, sup a { display: inline-block; padding: 10px 7px; margin: -10px -7px; }
-  .refs a, .article ul a, .cats a, footer a, .infobox a, .ambox a { display: inline-block; padding: 6px 0; }
+  .refs a, .article ul a, footer a, .infobox a, .ambox a { display: inline-block; padding: 6px 0; }
 }
+
+/* Portfolio typography and responsive layouts */
+.site{
+ --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",Arial,sans-serif;
+ --navy:#132b40;--brass:#927348;--paper:#fbfaf6;--text:var(--navy);--ink-poster:var(--navy);
+ --link:#204761;--line:#b8b5aa;--sub:#435363;--soft:#d9d7cf;--peek:88px;
+ font-family:var(--sans);color:var(--navy);
+}
+.poster picture::after { opacity: .87; background: linear-gradient(to right,transparent 55%,rgb(255 254 250 / 76%) 69%,#fff 100%); }
+.poster .art::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 31% 49% at 13% 60%,#fffdf565,transparent); pointer-events: none; }
+.poster .name{left:6.3vw;bottom:calc(var(--peek) + 6svh);opacity:1;mix-blend-mode:normal;z-index:1;color:#102a40;
+ font:500 13.15vw/.838 var(--serif);letter-spacing:-.048em;font-variation-settings:"opsz" 60}
+.poster .name span { margin-left: -.038em; }
+.poster .name span+span { margin-left: -.028em; }
+.poster .name small,.poster .tagline{
+ text-transform:uppercase;font:640 1.18vw/1.2 var(--sans);letter-spacing:.16em}
+.poster .name small { display: flex; align-items: center; gap: 1em; margin-bottom: 1.35em; }
+.poster .name small::before { content: ""; height: 2px; background: var(--brass); width: 3.1em; }
+.poster .highlights,.poster .credits { left: 68.5vw; right: 4.3vw; }
+.poster .highlights { top: 5.25svh; }
+.poster .tagline { display: flex; align-items: center; gap: 1.05em; border: 0; padding: 0; margin: 0 0 1.16svh; }
+.poster .tagline::after { content: ""; flex: 1; height: 1px; background: var(--brass); }
+.poster .stats { column-gap: 1.5vw; font: 510 1.42vw/1.12 var(--sans); letter-spacing: -.012em; }
+.poster .stats li { padding: 1.35svh 0; }
+.poster .stats li + li { border-color: #142c4145; }
+.poster .stats strong { font: 470 4.77vw/.98 var(--serif); letter-spacing: -.045em; font-variation-settings: "opsz" 53; font-variant-numeric: lining-nums; }
+.poster .stats span { text-wrap: balance; }
+.poster .credits { color: var(--navy); bottom: calc(var(--peek) + 5.6svh); }
+.poster .credits li,.poster .credits li:last-child { font: 470 1.21vw/1.19 var(--sans); letter-spacing: -.005em; text-wrap: balance; }
+.poster .credits li+li { margin-top: 1.79svh; }
+.poster .credits span { display: block; color: #334451; }
+@media (max-width:720px){
+ .site { --peek: 65px; }
+ .poster picture::after { background: linear-gradient(#fffefa 0%,#fffefacf 10%,transparent 23%); opacity: .9; }
+ .poster .art::before { z-index: 0; background: radial-gradient(ellipse 44% 21% at 13% 29%,#fffef8aa,transparent); }
+ .poster .art::after { background: linear-gradient(transparent,#0b1c2ead 25%,#08192be0 49%,#0c1c2df5); }
+ .poster .highlights { top: 2.35svh; left: 4vw; right: 4vw; }
+ .poster .tagline { font-size: 3.45vw; gap: 3.8vw; margin-bottom: 1.25svh; }
+ .poster .tagline::before { content: ""; height: 1px; flex: 1; background: var(--brass); }
+ .poster .stats { font-size: 3.69vw; column-gap: 0; line-height: 1.1; }
+ .poster .stats strong { font-size: 10.1vw; line-height: 1; }
+ .poster .stats li { padding: 0 .9vw; }
+ .poster .name { left: 5.4vw; top: 19.4svh; bottom: auto; font-size: 19.66vw; line-height: .86; }
+ .poster .name small { font-size: 2.84vw; letter-spacing: .1em; gap: 0; margin-bottom: .89em; font-weight: 670; }
+ .poster .name small::before { display: none; }
+ .poster .credits { bottom: calc(var(--peek) + 2.9svh); left: 5.5vw; right: 5.5vw; text-align: left; color: #fffcf5; text-shadow: none; }
+ .poster .credits li,.poster .credits li:last-child { font-size: 3.72vw; display: flex; align-items: baseline; justify-content: space-between; gap: .5em; }
+ .poster .credits li+li { margin-top: 1.25svh; padding-top: 1.2svh; border-top: 1px solid #f2ead43a; }
+ .poster .credits span { color: #f6f6f6; text-align: right; text-wrap: pretty; }
+ .poster .credits li:nth-child(3) { display: block; }
+ .poster .credits li:nth-child(3) span { margin-top: .34em; text-align: left; font-size: 3.45vw; letter-spacing: -.01em; }
+}
+.work,.sheet { border-radius: 0; box-shadow: none; }
+.work { background: #10273c; color: #fcfaf4; border-top: 1px solid #baa47a; }
+.work a,.grab { outline-color: #cfb583; }
+.program h2 { font: 460 43px/1 var(--serif); letter-spacing: -.027em; margin: 0; }
+.caption time { color: #d6c6a9; }
+.caption { font: 490 24px/1.28 var(--sans); letter-spacing: 0; padding-top: .56em; }
+.caption::before { background: #cdb892; }
+.caption time { font: 450 .84em/1 var(--sans); font-variant-numeric: tabular-nums; }
+.films img { border-radius: 0; }
+.films a:is(:hover,:focus-visible) .caption,.work-jump:hover svg { color: #e3cca3; }
+.sheet { background: var(--paper); padding-top: var(--peek); }
+.grab { color: #19334b; display: flex; align-items: center; gap: 1.2em; padding: 0 max(6%,calc(50% - 706px)); font: 630 18px/1.1 var(--sans); text-transform: uppercase; letter-spacing: .15em; border-radius: 0; border-bottom: 1px solid #b8b5aa88; }
+.grab span:nth-child(2) { display: none; }
+.grab span:last-child { font: 400 30px/1 var(--sans); margin-left: auto; }
+.infobox h2 { display: none; }
+main { max-width: 1270px; padding: 52px 40px 68px; font: 400 23px/1.54 var(--serif); letter-spacing: -.006em; }
+main .profile-name { font: 475 78px/1.04 var(--serif); letter-spacing: -.04em; border: 0; padding: 0; margin-bottom: 32px; }
+main .profile-name span { display: none; }
+.article a { color: #234861; text-underline-offset: .17em; }
+.article>p a:not(sup a) { text-decoration: underline; text-decoration-color: #8e958e; text-decoration-thickness: 1px; }
+.article>p { max-width: 35em; margin: 0 0 1.25em; }
+.article .lead { font-size: 27px; line-height: 1.43; letter-spacing: -.011em; }
+.article b { font-weight: 610; }
+.article h2 { font: 490 49px/1.07 var(--serif); letter-spacing: -.034em; padding: 0 0 .27em; margin: 1.35em 0 .53em; border-bottom: 1px solid var(--brass); max-width: 790px; }
+.article h3 { font: 550 30px/1.2 var(--serif); letter-spacing: -.013em; margin: 1.44em 0 .5em; }
+.article sup { font: 510 .57em/1 var(--sans); margin-left: .12em; }
+.ambox { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 36px; max-width: 790px; padding: 14px 0; border: 0; border-block: 1px solid #b29e77; background: none; font: 470 19px/1.33 var(--sans); letter-spacing: 0; }
+.ambox div { display: flex; align-items: center; gap: .8em; }
+.ambox b { font-weight: 650; }
+.ambox span { padding-left: .9em; border-left: 1px solid #bbb7a9; color: #445262; }
+.ambox a { font-weight: 560; white-space: nowrap; }
+.infobox { background: none; padding: 0; border: 0; margin: 0 0 28px 64px; width: 336px; font: 430 17px/1.35 var(--sans); letter-spacing: 0; }
+.infobox figcaption { text-align: left; font-size: 15px; color: var(--sub); padding: .65em 0 1.2em; }
+.infobox tr { border-top: 1px solid #d1cfc4; }
+.infobox th,.infobox td { padding: .61em 0; }
+.infobox th { width: 6.3em; font-weight: 620; }
+.infobox .plain small { font-size: .91em; color: #4a5760; }
+.tables { gap: 42px; clear: both; margin: 0; }
+.tables .wikitable,.tables .wikitable+.wikitable { flex: 1; border: 0; background: none; margin: 0; font: 450 19.5px/1.32 var(--sans); letter-spacing: 0; }
+.wikitable th,.wikitable td { background: none; border: 0; border-bottom: 1px solid var(--soft); padding: .64em 0; }
+.wikitable th { font-size: .8em; letter-spacing: .12em; text-transform: uppercase; font-weight: 630; color: #475868; border-color: #afab9f; }
+.wikitable td.yr,.wikitable th:last-child { text-align: right; }
+.article #clients,.article #disciplines,.article #contact,.article #references,.article #external { clear: both; max-width: none; border: none; padding: 0; margin-bottom: .45em; }
+.article #clients,.article #contact { border-top: 1px solid var(--brass); padding-top: .9em; }
+.article #disciplines+p,.article #contact+p { max-width: 100%; font-size: 1em; }
+.article #contact+p a { display: inline-block; margin-top: .35em; }
+.article #references,.article #external { font-size: 32px; }
+.article .refs,.article #external+ul { font: 435 18px/1.55 var(--sans); margin: 0 0 1em 1.1em; }
+footer { display: flex; justify-content: space-between; font: 530 18px/1.5 var(--sans); letter-spacing: .02em; border-color: var(--brass); padding-top: 1.1em; margin-top: 3.1em; }
+@media (max-width:720px){
+ .program h2 { font-size: 26px; }
+ .caption { font-size: 15px; line-height: 1.1; gap: .38em; }
+ .caption time { font-size: 13px; }
+
+ .grab { font-size: 13px; }
+ .grab span:last-child { font-size: 21px; }
+ main { padding: 30px 22px 38px; font-size: 18px; line-height: 1.5; }
+ main .profile-name { font-size: 52px; margin: 0 0 20px; }
+ .article .lead { font-size: 20px; }
+ .article h2 { font-size: 32px; }
+ .article h3 { font-size: 23px; }
+ .ambox { display: block; font-size: 16px; line-height: 1.33; padding: 10px 0; margin: 0 0 22px; }
+ .ambox div { display: block; }
+ .ambox span { display: block; padding: 0; border: 0; }
+ .ambox a,.infobox a,.refs a,.article ul a,footer a { padding: 0; }
+ .infobox { width: auto; margin: 0 0 32px; font-size: 15px; display: flow-root; }
+ .infobox figure { width: 100%; }
+ .infobox img { aspect-ratio: 1.18; object-position: 50% 22%; }
+ .infobox figcaption { font-size: 13px; }
+ .infobox th { width: 6em; }
+ .tables .wikitable,.tables .wikitable+.wikitable { font-size: 16px; }
+ .article #references,.article #external { font-size: 25px; }
+ .article .refs,.article #external+ul,footer { font-size: 16px; }
+}
+.poster .stats .plus { display: inline; font-size: .75em; vertical-align: .085em; margin-left: .05em; }
+@media (min-width:721px){
+ .poster .name { left: 6.75vw; font-size: 12.46vw; bottom: calc(var(--peek) + 4.4svh); letter-spacing: -.042em; }
+ .poster .name small { margin-bottom: 1.14em; }
+ .poster .art::before { background: radial-gradient(ellipse 21% 9% at 16% 39%,#fffdf5aa,transparent),radial-gradient(ellipse 30% 50% at 15% 59%,#fffdf541,transparent); }
+ .poster .credits { bottom: calc(var(--peek) + 4.4svh); }
+ .poster .credits li+li { margin-top: 1.54svh; }
+ .poster .credits li,.poster .credits li:last-child { font-size: 1.26vw; }
+ .poster .stats li { padding: 1.14svh 0; }
+ .poster .tagline { margin-bottom: 1.6svh; }
+ .poster .stats { column-gap: 1.71vw; font-size: 1.47vw; }
+ .poster .stats .plus { font-size: .81em; }
+}
+@media (max-width:720px){
+ .poster .credits li:nth-child(3) span { font-size: 3.57vw; }
+ .infobox h2 { display: block; margin: 0 0 .6em; }
+}
+
+.site .poster { --peek: 70px; }
+.site .poster .credits { bottom: calc(var(--peek) + 4.65svh); right: 2.75vw; color: var(--navy); }
+.site .poster .credits li { display: block; font: 475 1.54vw/1.3 var(--sans); letter-spacing: -.009em; padding: 0; border: none; text-wrap: pretty; }
+.site .poster .credits li+li { margin-top: .72em; }
+.site .poster .credits a { display: inline; font: 700 1em/1 var(--sans); letter-spacing: inherit; white-space: nowrap; }
+.site .poster .credits li:nth-child(3) span { display: block; text-align: inherit; color: inherit; padding: 0; margin: 0; white-space: nowrap; font: inherit; letter-spacing: inherit; }
+.site .poster .credits li:nth-child(3) .people { font-weight: 620; font-size: 1.04em; }
+.site .poster .credits li:nth-child(3) .show { font-size: .91em; line-height: 1.34; }
+.site .poster .credits .show a { font-weight: 470; }
+.site .poster .credits li:last-child { font: italic 460 1.66vw/1.21 var(--serif); letter-spacing: -.015em; margin-top: .8em; }
+.site .poster .name { bottom: calc(var(--peek) + 3.8svh); }
+.site .work { margin-top: 0; box-shadow: none; }
+
+.site .cue { display: flex; align-items: center; justify-content: center; position: absolute; bottom: 18px; left: calc(6.75vw - 12px); height: 52px; width: 52px; outline-color: currentColor; color: var(--navy); }
+.site .cue svg { display: block; width: 26px; height: 31px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width:720px){
+ .site .poster { --peek: 62px; }
+ .site .poster .credits { bottom: calc(var(--peek) + 2.85svh); left: 3vw; right: 3vw; color: #fffcf6; text-align: center; }
+ .site .poster .credits li { font-size: 4.65vw; line-height: 1.25; }
+ .site .poster .credits li+li { margin-top: .64em; }
+ .site .poster .credits li:nth-child(3) .people { font-size: 1.08em; }
+ .site .poster .credits li:last-child { font-size: 5.14vw; margin-top: .68em; }
+ .site .poster .name { bottom: auto; }
+ .site .cue { color: #fffcf6; left: 50%; transform: translateX(-50%); bottom: 8px; }
+ .site .cue svg { width: 20px; height: 26px; }
+}
+@media(prefers-reduced-motion:no-preference){
+ .site .cue svg { transition: transform 200ms ease; }
+ .site .cue:is(:hover,:focus-visible) svg { transform: translateY(4px); }
+ @supports(animation-timeline:scroll()){
+  .site .cue { animation: gone 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 9svh; }
+  .site .poster { animation-range: calc(100svh - 1px) 100svh; }
+  .site .work,.site .poster .shade { animation-range-end: 100svh; }
+ }
+}
+
+.poster h1.name { padding: 0; border: 0; }
+.site .poster .credits .staff-role { font-weight: inherit; white-space: normal; }
+.site .work-jump.cue { display: flex; }
+.site .film-stats { font-family: var(--sans); font-size: max(16px, .79em); letter-spacing: 0; color: #ced6df; }
+.site .film-stats time { color: inherit; font: inherit; }
+.site .caption>time { font: 480 .82em/1.25 var(--sans); color: #ded0b8; font-variant-numeric: tabular-nums; }
+.site .caption { font-size: clamp(17px,1.65vw,24px); }
+.site .caption::before { display: block; }
+.site .staff-role:focus-visible,.site .poster a:hover { text-decoration: underline; text-underline-offset: .16em; }
+@media (max-width:720px){
+ .site .caption { font-size: 14px; grid-template-columns: 1fr auto; gap: 4px 2px; }
+ .site .caption::before { display: none; }
+ .site .film-stats { grid-column: 1 / -1; font-size: 12px; }
+ .site .article .infobox { float: none; }
+ .site .article { display: flex; flex-direction: column; }
+ .site .article>p,.site .article>.ambox,.site .article>.infobox { margin-top: 0; }
+ .site .article .ambox,.site .article .lead { order: -1; }
+}
+
+/* Type, contrast and ergonomics */
+.site { --navy: #122b40; }
+.site .poster h1.name { font-weight: 485; letter-spacing: -.044em; }
+.poster .tagline { font-size: 1.22vw; letter-spacing: .15em; }
+.poster .stats strong { font-variation-settings: "opsz" 54; letter-spacing: -.036em; }
+.poster .stats { column-gap: 1.63vw; }
+.poster .stats li { border-color: #20364c40; }
+.poster picture::after { opacity: .89; background: linear-gradient(to right,transparent 57%,#fffefaaf 67.5%,#fffefaef 83%,#fff 100%); }
+.site .poster .credits li { font-weight: 460; letter-spacing: -.003em; }
+.site .poster .credits li+li { margin-top: .79em; }
+.site .poster .credits li:nth-child(3) .show { font-size: .92em; }
+.site .poster .credits li:nth-child(3) .show a { font-weight: 445; }
+.site .poster .credits li:nth-child(3) .people { line-height: 1.32; font-size: 1.055em; }
+.site .poster .credits .people a { font-weight: 695; }
+.site .poster .credits li:last-child { font-weight: 445; }
+.site .poster .credits li:first-child a { display: inline-block; line-height: 1.25; }
+.site .poster .credits li:first-child a:first-child { white-space: nowrap; }
+.site .caption { font-weight: 545; padding-top: .52em; letter-spacing: -.005em; }
+.site .film-stats { font-family: var(--sans); font-weight: 430; letter-spacing: .005em; }
+.site .caption>time { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.site a:focus-visible,.site summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.site .ambox a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font-weight: 575; text-decoration: underline; text-underline-offset: .23em; text-decoration-color: var(--brass); text-decoration-thickness: 1px; }
+.site .article>p { font-variation-settings: "opsz" 20; max-width: 34em; text-wrap: pretty; }
+.site .article>.lead { font-size: 26px; line-height: 1.44; }
+.site .article h3 { margin-top: 1.22em; }
+.site .article .tables { gap: 3.4%; }
+.site .article a:not(sup a) { text-underline-offset: .2em; }
+.site main a:hover { text-decoration: underline; text-decoration-color: #555; }
+.site .article .tables td.yr { font-variant-numeric: tabular-nums; }
+.site .article .tables .pad { display: none; }
+@media (min-width:721px) and (min-aspect-ratio:5/4){
+ .site .poster .credits { --unit: min(1.54vw,2.92svh,calc((47vw - var(--imgw)*.185)/17.9)); left: calc(50vw + var(--imgw)*.185); right: 2.65vw; }
+ .site .poster .credits li { font-size: var(--unit); }
+ .site .poster .credits li:last-child { font-size: calc(var(--unit)*1.1); }
+ .site .poster .highlights { left: calc(50vw + var(--imgw)*.185); }
+ .site .poster .stats { font-size: min(1.47vw,2.87svh); column-gap: min(1.6vw,2.9svh); }
+ .site .poster .stats strong { font-size: min(4.85vw,8.8svh); }
+ .site .poster .tagline { font-size: min(1.22vw,2.2svh); }
+ .site .poster h1.name { font-size: min(12.6vw,22.9svh,calc((40.8vw - var(--imgw)*.12)/2.02)); }
+}
+@media (max-aspect-ratio:5/4) and (min-aspect-ratio:4/5){
+ .site .poster h1.name { left: 5.8vw; top: 18%; bottom: auto; font-size: 12.6vw; }
+ .site .poster h1.name small { font-size: 1.4vw; }
+ .site .poster .highlights { top: 6%; left: 65vw; right: 3vw; }
+ .site .poster .stats { font-size: 1.92vw; }
+ .site .poster .tagline { font-size: 1.52vw; }
+ .site .poster .credits { left: 3vw; right: 3vw; text-align: center; color: white; bottom: calc(2svh + 50px); }
+ .site .poster .credits li { font-size: min(2.18vw,2.65svh); }
+ .site .poster .credits li:last-child { font-size: min(2.44vw,2.96svh); }
+ .site .poster .art::after { background: linear-gradient(transparent, #091b30ce 39%,#091a2cf5); height: 49svh; }
+ .site .poster .cue { left: 50%; transform: translateX(-50%); bottom: 2px; color: white; }
+}
+@media (max-aspect-ratio:4/5){
+ .site .poster .art::after { background: linear-gradient(transparent,#081d34aa 26%,#08192be8 58%,#081929f7); height: calc(51svh + 54px); }
+ .site .poster picture::after { background: linear-gradient(#fffefa,#fffefae0 11%,#fffefa4a 19%,transparent 27%); }
+ .site .poster .highlights { top: 2.05svh; left: 4vw; right: 4vw; }
+ .site .poster .tagline { font-size: clamp(12px,3.45vw,17px); gap: 3.2vw; letter-spacing: .145em; }
+ .site .poster .stats strong { font-size: min(10.1vw,5.38svh); }
+ .site .poster .stats { font-size: clamp(12px,3.65vw,17px); column-gap: 0; }
+ .site .poster .stats li { padding-inline: .65vw; }
+ .site .poster .credits { text-shadow: none; }
+ .site .poster .credits li { font-size: min(4.65vw,2.68svh); line-height: 1.26; }
+ .site .poster .credits li+li { margin-top: .68em; }
+ .site .poster .credits li:last-child { font-size: min(5.14vw,2.96svh); }
+ .site .poster .credits li:nth-child(3) .people { font-size: 1.09em; }
+ .site .poster .credits li:nth-child(3) .show { font-size: .96em; }
+ .site .poster .name small { font-size: clamp(12px,2.84vw,15px); letter-spacing: .103em; }
+ .site .poster .name { top: max(19.4svh,140px); font-size: min(19.66vw,11.5svh); }
+}
+@media (max-aspect-ratio:4/5) and (min-aspect-ratio:3/5){
+ .site .poster h1.name { top: max(20.5svh,132px); font-size: min(19.66vw,11svh); }
+ .site .poster .art::after { height: calc(52svh + 62px); }
+}
+@media (max-width:720px){
+ .site .article>.lead { font-size: 20px; }
+ .site .article .tables .yr { width: 7.4em; }
+ .site .article h2 { font-size: 30px; }
+ .site .article h3 { font-size: 22px; }
+ .site .article .ambox { padding: 12px 0 4px; }
+ .site .film-stats { font-size: clamp(11.5px,3.1vw,14px); letter-spacing: 0; }
+ .site .caption { font-size: clamp(13px,3.8vw,17px); line-height: 1.15; }
+ .site .caption>time { font-size: .87em; }
+ .site .caption time { min-height: 0; }
+ .site .program h2 { font-size: min(6.5vw,31px); }
+}
+@media (max-width:355px){
+ .site .caption { grid-template-columns: 1fr auto; }
+ .site .caption>time { font-size: 11px; }
+ .site .film-stats { font-size: 11px; line-height: 1.28; }
+ .site .article .tables .wikitable { font-size: 14px; }
+}
+@media(prefers-reduced-motion:reduce){
+ .site .poster { position: relative; }
+ .site .work .program header { height: var(--head); }
+ .site .films { margin-top: 0; }
+}
+@media (min-width:721px) and (max-aspect-ratio:4/5){
+ .site .poster .tagline::before { content: ""; height: 1px; flex: 1; background: var(--brass); }
+ .site .poster .tagline { margin: 0 0 1.35svh; }
+ .site .poster h1.name { bottom: auto; left: 5.6vw; line-height: .86; font-size: min(18vw,12.8svh); }
+ .site .poster .name small { margin-bottom: 1em; letter-spacing: .11em; }
+ .site .poster .name small::before { display: none; }
+ .site .poster .credits { color: #fffdf7; text-align: center; left: 4vw; right: 4vw; bottom: calc(2.8svh + 62px); }
+ .site .poster .credits li { font-size: min(3.35vw,2.62svh); }
+ .site .poster .credits li:last-child { font-size: min(3.7vw,2.98svh); }
+ .site .poster .cue { color: white; left: 50%; transform: translateX(-50%); bottom: 14px; }
+ .site .poster .stats { font-size: min(2.8vw,1.88svh); }
+}
+@media (min-aspect-ratio:5001/4000) and (max-aspect-ratio:3/2) and (min-width:900px){
+ .site .poster .highlights,.site .poster .credits { left: calc(50vw + var(--imgw)*.176); }
+ .site .poster .stats { font-size: 1.56vw; }
+}
+
+.site .poster .credits .staff-role { font-weight: inherit; }
+.site .article a[href="https://www.ycombinator.com/"] { white-space: nowrap; }
+.site .article i a { white-space: nowrap; }
+@media (max-width:330px){
+ .site .article i a { white-space: normal; }
+}
+
+.site .poster .contact-link { font-family: var(--sans); font-weight: 585; }
+.site .poster .credits a:is(:hover,:focus-visible,:active) { color: var(--credit-hover); text-decoration: underline .08em currentColor; text-underline-offset: .18em; }
+
+/* Keep one portrait and one summary table. Place the portrait between
+   the opening paragraphs when the sidebar stacks on narrow screens. */
+@media (max-width: 720px) {
+  .site .article .infobox { display: contents; }
+  .site .article .ambox, .site .article .lead { order: -2; }
+  .site .infobox figure, .site .article .lead + p { order: -1; }
+  .site .infobox figure { margin: 0 0 1.3em; }
+  .site .infobox figure img { aspect-ratio: 1.2; object-position: 50% 23%; }
+  .site .infobox figcaption { display: none; }
+  .site .infobox table { margin-bottom: 32px; }
+}
+
+/* The sidebar and inquiry line share the available width on tablets. */
+@media (min-width: 721px) and (max-width: 1040px) {
+  .site .article .infobox { width: min(34%, 300px); margin-left: 32px; font-size: 15px; }
+  .site .article .ambox, .site .article .ambox div { display: block; }
+  .site .article .ambox span { display: block; padding: 0; border: 0; }
+}
+/* Keep statistics on the right when small screens use the wide photo. */
+@media (max-width: 720px) and (min-aspect-ratio: 4001/5000) {
+  .site .poster .stats { display: block; font-size: clamp(10px, 2.15vw, 15px); }
+  .site .poster .stats li { display: block; line-height: 1.08; padding: .95svh 0; }
+  .site .poster .stats strong { font-size: 1.45em; margin-right: .15em; }
+  .site .poster .stats span { display: inline; }
+  .site .poster .tagline { font-size: clamp(8px, 1.83vw, 13px); letter-spacing: .085em; }
+}
+@media (max-width: 720px) and (min-aspect-ratio: 5001/4000) {
+  .site .poster h1.name { font-size: 12.3vw; top: 26%; }
+  .site .poster h1.name small { font-size: 2vw; }
+  .site .poster .highlights { top: 4%; left: 68vw; right: 2vw; }
+  .site .poster .credits { display: none; }
+}
+
 @media print {
   .poster, .work, .grab { display: none; }
   .sheet { margin-top: 0; box-shadow: none; border-radius: 0; }
-  .edit, .ambox { display: none; }
+  .ambox { display: none; }
   a { color: inherit; }
 }
 </style>
 </head>
-<body>
-<header class="poster">
+<body class="site">
+<header class="poster" id="hero">
   <div class="art">
     <picture>
       <source media="(max-aspect-ratio: 4/5)" srcset="images/poster-tall-800.jpg 800w, images/poster-tall-1170.jpg 1170w" sizes="126vw">
       <img src="images/poster-waist-1600.jpg" srcset="images/poster-waist-1600.jpg 1600w, images/poster-waist-2400.jpg 2400w" sizes="max(100vw, 160vh)" width="2400" height="1500" alt="Chris Hall standing against a white brick wall, beside a palm" fetchpriority="high" decoding="async">
     </picture>
-    <p class="name" aria-hidden="true"><span>Chris</span><span>Hall</span></p>
-  </div>
+    <h1 class="name" aria-label="Chris Hall, Executive Producer"><small>Executive Producer</small> <span>Chris</span> <span>Hall</span></h1></div>
   <div class="highlights">
     <p class="tagline">Proven Excellence</p>
     <ul class="stats" aria-label="Career highlights">
       <li><strong>18</strong> <span>Years in business</span></li>
-      <li><strong>400+</strong> <span>Videos produced for clients</span></li>
+      <li><strong>400<span class="plus">+</span></strong> <span>Videos produced for clients</span></li>
       <li><strong>0</strong> <span>Leaks or critical errors</span></li>
     </ul>
   </div>
   <ul class="credits" aria-label="Credits">
-    <li>Senior Video Producer, <b>Y Combinator</b></li>
-    <li>Executive Producer, <b>Garry Tan</b> on <b>YouTube</b></li>
-    <li>Executive Producer, <b>Jessica Livingston</b> &amp; <b>Carolynn Levy</b> on <b>The Social Radars</b></li>
-    <li>Founder, <b>Hall Media</b></li>
+    <li><a class="staff-role" href="https://www.ycombinator.com/people#:~:text=Chris%20Hall" aria-label="Senior Video Producer — Chris Hall on YC’s staff page">Senior Video Producer</a>, <a href="https://www.ycombinator.com/">Y Combinator</a></li>
+    <li>Executive Producer, <a href="https://x.com/garrytan" aria-label="Garry Tan on X">Garry Tan</a> on <a href="https://www.youtube.com/@garrytan" aria-label="Garry Tan on YouTube">YouTube</a></li>
+    <li>Executive Producer, <span class="people"><a href="https://www.ycombinator.com/people#:~:text=Jessica%20Livingston">Jessica Livingston</a> &amp; <a href="https://www.ycombinator.com/people#:~:text=Carolynn%20Levy">Carolynn Levy</a></span> <span class="show">on <a href="https://www.thesocialradars.com/">The Social Radars</a></span></li>
+    <li>Founder, <a href="#hall-media">Hall Media</a></li>
     <li>NYC to San Francisco</li>
   </ul>
-  <a class="work-jump" href="#work" aria-label="View recent work">
-    <svg viewBox="0 0 26 31" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2v26m-9-9 9 9 9-9"/></svg>
+  <a class="work-jump cue" href="#work" aria-label="View recent work">
+    <svg viewBox="0 0 26 31" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2v26m-9-9 9 9 9-9"></path></svg>
   </a>
+  <a class="contact-link" href="/contact/">Contact <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15 15 3M4 3h11v11"></path></svg></a>
   <div class="shade"></div>
 </header>
 
@@ -418,18 +822,13 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
 </section>
 
 <div class="sheet">
-<a class="grab" href="#top" aria-label="Read the article about Chris Hall"></a>
+<a class="grab" href="#top" aria-label="Read Chris Hall’s profile"><span>Profile</span><span>Chris Hall</span><span>↓</span></a>
 <main id="top">
-<h1>Chris Hall</h1>
+<h2 class="profile-name">Chris Hall</h2>
 
 <div class="article">
-<div class="ambox" role="note">
-  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#36c"/><rect x="9" y="8.5" width="2" height="6.5" fill="#fff"/><circle cx="10" cy="5.8" r="1.3" fill="#fff"/></svg>
-  <p><b>Hall Media takes on client work.</b> For video, podcast and content strategy projects, email <a href="mailto:chris@chall.net">chris@chall.net</a>.</p>
-</div>
-
 <aside class="infobox" aria-label="Summary">
-  <h2>Chris Hall</h2>
+  <h2>At a glance</h2>
   <figure><img src="images/chris-hall-2026-600.jpg" srcset="images/chris-hall-2026-600.jpg 600w, images/chris-hall-2026.jpg 1000w" sizes="(max-width: 720px) calc(100vw - 42px), 290px" width="1000" height="1250" alt="Chris Hall in a dark denim shirt against a white brick wall" loading="lazy" decoding="async"><figcaption>Chris in 2026</figcaption></figure>
   <table>
     <tr><th scope="row">Born</th><td>New York City</td></tr>
@@ -438,39 +837,41 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
     <tr><th scope="row">Occupations</th><td>Executive producer, media operator</td></tr>
     <tr><th scope="row">Years active</th><td>2009–present</td></tr>
     <tr><th scope="row">Company</th><td>Hall Media<br>Founder and executive producer (since 2019)</td></tr>
-    <tr><th scope="row">Employer</th><td><a href="https://www.ycombinator.com/">Y Combinator</a><br>Senior Video Producer (since January 2026)</td></tr>
-    <tr><th scope="row">Known for</th><td><ul class="plain"><li><a href="https://www.youtube.com/@ycombinator">Y Combinator on YouTube</a><small>Producer · nearly 2.5 million subscribers</small></li><li><a href="https://www.youtube.com/@garrytan">Garry Tan on YouTube</a><small>Executive producer since 2020</small></li><li><i><a href="https://www.youtube.com/@TheSocialRadars">The Social Radars</a></i><small>Executive producer</small></li></ul></td></tr>
-    <tr><th scope="row">Inquiries</th><td><a href="mailto:chris@chall.net">chris@chall.net</a></td></tr>
+    <tr><th scope="row">Employer</th><td><a href="https://www.ycombinator.com/">Y Combinator</a><br><a href="https://www.ycombinator.com/people#:~:text=Chris%20Hall">Senior Video Producer</a> (since January 2026)</td></tr>
+    <tr><th scope="row">Known for</th><td><ul class="plain"><li><a href="https://www.youtube.com/@ycombinator">Y Combinator on YouTube</a><small>Producer · nearly 2.5 million subscribers</small></li>
+    <li><a href="https://www.youtube.com/@garrytan">Garry Tan on YouTube</a><small>Executive producer since 2020</small></li>
+    <li><i><a href="https://www.youtube.com/@TheSocialRadars">The Social Radars</a></i><small>Executive producer</small></li></ul></td></tr>
+    <tr><th scope="row">Inquiries</th><td><a href="mailto:chris@hallmedia.co">chris@hallmedia.co</a></td></tr>
   </table>
 </aside>
 
-<p><b>Chris Hall</b> is a New York City–born executive producer and media operator based in San Francisco. He is the producer of <a href="https://www.youtube.com/@ycombinator">Y Combinator’s YouTube channel</a>, which has nearly 2.5 million subscribers,<sup><a href="#ref3">[3]</a></sup> and has been Senior Video Producer at <a href="https://www.ycombinator.com/">Y Combinator</a> since January 2026.<sup><a href="#ref1">[1]</a></sup> He also founded Hall Media.</p>
+<div class="ambox" id="inquiries"><div><b>Hall Media</b><span>Video, podcasts and content strategy</span></div><a href="mailto:chris@hallmedia.co">chris@hallmedia.co</a></div><p class="lead"><b>Chris Hall</b> is a New York City–born executive producer and media operator based in San Francisco. He is the producer of <a href="https://www.youtube.com/@ycombinator">Y Combinator’s YouTube channel</a>, which has nearly 2.5 million subscribers,<sup><a href="#ref3">[3]</a></sup> and has been <a href="https://www.ycombinator.com/people#:~:text=Chris%20Hall">Senior Video Producer</a> at <a href="https://www.ycombinator.com/">Y Combinator</a> since January 2026.<sup><a href="#ref1">[1]</a></sup> He also founded Hall Media.</p>
 <p>Since 2020, Chris has been executive producer for <a href="https://x.com/garrytan">Garry Tan</a>, then managing partner at Initialized Capital and now president and CEO of Y Combinator. In that time, Garry’s YouTube channel grew from 20,000 subscribers to nearly 300,000.<sup><a href="#ref1">[1]</a></sup> Garry referred Chris to Y Combinator co-founder <a href="https://x.com/jesslivingston">Jessica Livingston</a>. Chris is now executive producer of <i><a href="https://www.youtube.com/@TheSocialRadars">The Social Radars</a></i>, the podcast she hosts with Carolynn Levy, creator of the SAFE.<sup><a href="#ref2">[2]</a></sup></p>
 
-<h2 id="early-life">Early life and education<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Early life and education">edit</a>]</span></h2>
+<h2 id="early-life">Early life and education</h2>
 <p>Chris was born in New York City. He studied cinematography and film and video production at the Academy for Careers in Television and Film from 2009 to 2012. As a student he was a director with Next Step Pictures, the production crew attached to the school, where he directed and operated camera on more than ten for-hire productions.</p>
 
-<h2 id="career">Career<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Career">edit</a>]</span></h2>
-<h3 id="freelance">Freelance work (2009–2019)<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Freelance work (2009–2019)">edit</a>]</span></h3>
+<h2 id="career">Career</h2>
+<h3 id="freelance">Freelance work (2009–2019)</h3>
 <p>From 2009 to 2019 Chris worked in New York as an independent photographer, videographer and music producer, completing more than 220 projects. From 2012 to 2015 he was also Content &amp; Social Media Specialist at the <a href="https://ypc.org/">Young People’s Chorus of New York City</a>, where he oversaw social media and internal video production and produced more than 30 videos as a one-person crew. He sang with the chorus and toured with it to Japan, China and across the United States.</p>
 
-<h3 id="startups">Startups (2014–2019)<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Startups (2014–2019)">edit</a>]</span></h3>
+<h3 id="startups">Startups (2014–2019)</h3>
 <p>In 2014, Chris co-founded <b>Kickster</b> to help sneaker fans track new releases.<sup><a href="#ref4">[4]</a></sup> He called it “The World’s Best Sneaker App.”<sup><a href="#ref5">[5]</a></sup> At its peak, Kickster ranked #1 among sneaker apps on the App Store and had more than 200,000 monthly active users. In 2016, Chris led a Snapchat geofilter campaign with DJ Khaled that drew more than 300 million brand impressions.</p>
 <p>In October 2017, Chris co-founded <b>Showroom Fashion Technologies</b>, which helped YouTubers and other creators sell their own merchandise. He stayed with Showroom until January 2019.</p>
 
-<h3 id="hall-media">Hall Media (2019–present)<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Hall Media (2019–present)">edit</a>]</span></h3>
+<h3 id="hall-media" tabindex="-1">Hall Media (2019–present)</h3>
 <p>Chris founded Hall Media in March 2019. The company builds results-driven media systems for founders, executives, investors and high-net-worth individuals who need content made without unnecessary stress and exposure.</p>
 <p>Hall Media’s longest-running client is Garry Tan, whose YouTube channel Chris has produced since March 2020. Chris is also executive producer of <i>The Social Radars</i>, the first podcast from Y Combinator co-founder Jessica Livingston and Carolynn Levy, who created the SAFE (simple agreement for future equity). The show interviews the founders of top Y Combinator companies. Other Hall Media work includes merchandise strategy for Ray Dalio’s <i>Principles</i> and how it tied into the brand’s content.</p>
 <p>In 2021 Chris co-founded and built out <a href="https://www.boerumstudios.com/">Boerum Studios</a>, a full-service commercial photo and video studio in East Williamsburg, Brooklyn. He was with the studio until 2023. Hall Media continues to take on client work alongside Chris’s role at Y Combinator.</p>
 
-<h3 id="garry-tan">Work with Garry Tan (2020–present)<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Work with Garry Tan (2020–present)">edit</a>]</span></h3>
+<h3 id="garry-tan">Work with Garry Tan (2020–present)</h3>
 <p>Chris began producing <a href="https://x.com/garrytan">Garry Tan</a>’s YouTube channel in March 2020, when Tan was co-founder and managing partner of the venture firm Initialized Capital. Hall Media also worked with Initialized Capital from 2020 to 2023. Over the course of the collaboration Tan’s channel grew from 20,000 subscribers to nearly 300,000.<sup><a href="#ref1">[1]</a></sup></p>
 <p>Tan became president and CEO of Y Combinator in January 2023, and Chris continued as his executive producer. In May 2025 Tan brought Chris to San Francisco so that the two could work together in person. Chris joined Y Combinator full-time the following January.</p>
 
-<h3 id="yc">Y Combinator (2026–present)<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Y Combinator (2026–present)">edit</a>]</span></h3>
-<p>In January 2026 Chris joined Y Combinator full-time in San Francisco as Senior Video Producer. He produces the company’s YouTube channel, which has nearly 2.5 million subscribers.<sup><a href="#ref3">[3]</a></sup> His work with Tan, Livingston and Levy began through Hall Media, years before he joined the company.</p>
+<h3 id="yc">Y Combinator (2026–present)</h3>
+<p>In January 2026 Chris joined Y Combinator full-time in San Francisco as <a href="https://www.ycombinator.com/people#:~:text=Chris%20Hall">Senior Video Producer</a>. He produces the company’s YouTube channel, which has nearly 2.5 million subscribers.<sup><a href="#ref3">[3]</a></sup> His work with Tan, Livingston and Levy began through Hall Media, years before he joined the company.</p>
 
-<h2 id="clients">Selected clients<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Selected clients">edit</a>]</span></h2>
+<h2 id="clients">Selected clients</h2>
 <div class="tables">
   <table class="wikitable">
     <tr><th scope="col">Client</th><th scope="col">Years</th></tr>
@@ -494,11 +895,11 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
     <tr><td>Sara Dietschy</td><td class="yr">2017–2020</td></tr>
     <tr><td>DJ Khaled</td><td class="yr">2016–2018</td></tr>
     <tr><td>YPC of NYC</td><td class="yr">2012–2015</td></tr>
-    <tr class="pad"><td>&nbsp;</td><td></td></tr>
+    <tr class="pad"><td> </td><td></td></tr>
   </table>
 </div>
 
-<h2 id="disciplines">Disciplines<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Disciplines">edit</a>]</span></h2>
+<h2 id="disciplines">Disciplines</h2>
 <p>Chris’s principal disciplines are content strategy, video production and podcasting.</p>
 <div class="tables">
   <table class="wikitable">
@@ -517,10 +918,8 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
   </table>
 </div>
 
-<h2 id="contact">Contact<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Contact">edit</a>]</span></h2>
-<p>Hall Media works with founders, executives and investors on video, podcasts and content strategy. Inquiries: <a href="mailto:chris@chall.net">chris@chall.net</a>.</p>
-
-<h2 id="references">References<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: References">edit</a>]</span></h2>
+<h2 id="contact">Contact</h2>
+<p>Hall Media works with founders, executives and investors on video, podcasts and content strategy.<br><a href="/contact/">Write a message</a> or email <a href="mailto:chris@hallmedia.co">chris@hallmedia.co</a></p><h2 id="references">References</h2>
 <ol class="refs">
   <li id="ref1"><a href="https://www.linkedin.com/in/chrishall">“Chris Hall”</a>. <i>LinkedIn</i>.</li>
   <li id="ref2"><a href="https://www.youtube.com/@TheSocialRadars">“The Social Radars”</a>. <i>YouTube</i>.</li>
@@ -529,18 +928,16 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
   <li id="ref5"><a href="https://www.ivoox.com/en/podcast-beyond-inside-top-creative-cultural-entrep_sq_f1612553_1.html">“BEYOND”</a>. Chris Hall’s podcast description on <i>iVoox</i>.</li>
 </ol>
 
-<h2 id="external">External links<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: External links">edit</a>]</span></h2>
+<h2 id="external">External links</h2>
 <ul>
   <li><a href="https://www.linkedin.com/in/chrishall">Chris Hall</a> on LinkedIn</li>
   <li><a href="https://www.youtube.com/@TheSocialRadars">The Social Radars</a> on YouTube</li>
   <li><a href="https://www.youtube.com/@ycombinator">Y Combinator</a> on YouTube</li>
 </ul>
 
-<nav class="cats" aria-label="Categories"><span>Categories:</span> <ul><li><a href="#top">Living people</a></li><li><a href="#career">Video producers</a></li><li><a href="#hall-media">Podcast producers</a></li><li><a href="#early-life">People from New York City</a></li><li><a href="#yc">Y Combinator people</a></li></ul></nav>
 </div>
 
-<footer>Inquiries: <a href="mailto:chris@chall.net">chris@chall.net</a></footer>
-</main>
+<footer><span>Hall Media</span><a href="#hero">Back to top ↑</a></footer></main>
 </div>
 </body>
 </html>
