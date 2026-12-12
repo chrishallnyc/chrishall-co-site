@@ -51,8 +51,12 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .poster .name { position: absolute; left: max(6vw, 34vw - 48svh); bottom: calc(var(--peek) + 4.6vh - .17em); margin: 0; mix-blend-mode: multiply; opacity: .93;
   font: 500 min(21svh, (41vw - var(--imgw) * .12) / 2.28)/.84 "Newsreader Display", Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
 .poster .name span { display: block; }
-.poster .stats, .poster .credits { position: absolute; left: calc(50vw + var(--imgw) * .185); right: 2.5vw; margin: 0; padding: 0; list-style: none; }
-.poster .stats { top: 6svh; display: grid; grid-template-columns: max-content 1fr; align-items: center; column-gap: 1.5vw;
+.poster .highlights, .poster .credits { position: absolute; left: calc(50vw + var(--imgw) * .185); right: 2.5vw; }
+.poster ul { margin: 0; padding: 0; list-style: none; }
+.poster .highlights { top: 5.5svh; }
+.poster .tagline { margin: 0; border-bottom: 2px solid; padding-bottom: 1.65svh;
+  font: 800 min(1.98vw, 4svh)/1.15 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: .052em; text-transform: uppercase; }
+.poster .stats { display: grid; grid-template-columns: max-content 1fr; align-items: center; column-gap: 1.5vw;
   font: 610 clamp(14px, 1.35vw, min(26px, 3.6svh))/1.15 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.025em; }
 .poster .stats li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; padding: 1.5svh 0; }
 .poster .stats li + li { border-top: 1px solid rgb(23 19 15 / 50%); }
@@ -71,13 +75,17 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 /* In squarer windows put the name between the palm and his face, above the credits. */
 @media (max-aspect-ratio: 5/4) {
   .poster .name { top: 15%; bottom: auto; left: max(6vw, 50vw - var(--imgw) * .27); font-size: min(13vw, 13.75svh); }
-  .poster .stats { top: 5%; left: 64vw; right: 3vw; font-size: clamp(12px, 1.7vw, 21px); }
+  .poster .highlights { top: 5%; left: 64vw; right: 3vw; }
+  .poster .tagline { font-size: 2.35vw; }
+  .poster .stats { font-size: clamp(12px, 1.7vw, 21px); }
   .poster .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--peek) + 44svh); background: linear-gradient(to top, rgba(12,11,9,.9) 34%, rgba(12,11,9,.6) calc(var(--peek) + 32svh), rgba(12,11,9,0)); }
   .poster .credits { left: 4vw; right: 4vw; bottom: calc(var(--peek) + 3vh); text-align: center; color: white; text-shadow: 0 1px 4px #000; font-size: clamp(14px, min(4.5vw, 2.35svh), 25px); }
 }
 /* The side column is too narrow for two columns at high zoom. */
 @media (min-aspect-ratio: 4001/5000) and (max-width: 700px) {
-  .poster .stats { top: 4%; left: 69vw; right: 2vw; display: block; font-size: 12px; }
+  .poster .highlights { top: 4%; left: 69vw; right: 2vw; }
+  .poster .tagline { font-size: max(12px, 2.1vw); padding-bottom: 1svh; }
+  .poster .stats { display: block; font-size: 12px; }
   .poster .stats li { display: block; padding: 1svh 0; line-height: 1.12; text-wrap: balance; }
   .poster .stats strong { font-size: 1.35em; }
   .poster .stats span { display: inline; }
@@ -90,16 +98,29 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 /* Anchor the upright crop at the left edge to leave the wall clear for both lines. */
 @media (max-aspect-ratio: 4/5) {
   .poster .art img { width: 126%; object-position: 50% 34%; }
-  .poster .name { left: 6vw; top: max(16%, 84px); font-size: min(19vw, 14svh); }
-  .poster .stats { top: 3svh; left: 4vw; grid-template-columns: 1fr 1.5fr 1.2fr; column-gap: 0; align-items: stretch; text-align: center; font-size: clamp(12px, 3.25vw, 2svh); }
+  .poster .name { left: 6vw; top: clamp(110px, 10% + 18vw, 21.5%); font-size: min(19vw, 14svh); }
+  .poster .highlights { top: 2.25svh; left: 4vw; right: 4vw; text-align: center; }
+  .poster .tagline { font-size: min(4.3vw, 2.5svh); border-width: 1.5px; padding-bottom: .8svh; margin-bottom: 1svh; }
+  .poster .stats { grid-template-columns: 1fr 1.5fr 1.2fr; column-gap: 0; align-items: stretch; font-size: clamp(12px, 3.25vw, 2svh); }
   .poster .stats li { display: block; grid-column: auto; padding: 0 1vw; }
   .poster .stats li + li { border-top: 0; border-left: 1px solid rgb(23 19 15 / 50%); }
   .poster .stats strong { display: block; font-size: min(9vw, 6svh); margin-bottom: .15em; }
 }
 /* Short landscape windows (a phone on its side). */
+@media (min-aspect-ratio: 5001/4000) and (max-height: 700px) {
+  .poster .highlights { top: 4svh; }
+  .poster .tagline { padding-bottom: 1svh; }
+  .poster .stats li { padding-block: .65svh; }
+}
 @media (min-aspect-ratio: 5001/4000) and (max-height: 560px) {
   :root { --peek: 60px; }
   .poster .credits { display: none; }
+}
+@media (max-width: 700px) and (max-height: 220px) {
+  :root { --peek: 44px; }
+  .poster .stats { font-size: 11px; }
+  .poster .stats strong { font-size: 1.15em; }
+  .poster .stats li { padding-block: .4svh; }
 }
 
 /* ---------- The hand-off: the article is a sheet that rests at the foot of the poster ---------- */
@@ -127,7 +148,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) {
     .poster .shade { animation: dim 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 calc(100svh - var(--peek)); }
     .poster .name { animation: fade 1ms linear both; animation-timeline: scroll(root block); animation-range: 6svh 60svh; }
-    .poster .stats, .poster .credits { animation: fade 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 34svh; }
+    .poster .highlights, .poster .credits { animation: fade 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 34svh; }
     /* The cue has done its job once the sheet is nearly up; it fades and stops taking clicks. */
     .grab { animation: gone 1ms linear both; animation-timeline: scroll(root block); animation-range: calc(62svh - var(--peek)) calc(96svh - var(--peek)); }
     /* Once the sheet has landed the poster is hidden, so its rounded corners sit on plain white. */
@@ -227,11 +248,14 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
     </picture>
     <p class="name" aria-hidden="true"><span>Chris</span><span>Hall</span></p>
   </div>
-  <ul class="stats" aria-label="Career highlights">
-    <li><strong>18</strong> <span>Years in business</span></li>
-    <li><strong>400+</strong> <span>Videos produced for clients</span></li>
-    <li><strong>0</strong> <span>Leaks or critical errors</span></li>
-  </ul>
+  <div class="highlights">
+    <p class="tagline">Proven Excellence</p>
+    <ul class="stats" aria-label="Career highlights">
+      <li><strong>18</strong> <span>Years in business</span></li>
+      <li><strong>400+</strong> <span>Videos produced for clients</span></li>
+      <li><strong>0</strong> <span>Leaks or critical errors</span></li>
+    </ul>
+  </div>
   <ul class="credits" aria-label="Credits">
     <li>Senior Video Producer, <b>Y Combinator</b></li>
     <li>Executive Producer, <b>Garry Tan</b> on <b>YouTube</b></li>
@@ -280,7 +304,8 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
 <p>From 2009 to 2019 Chris worked in New York as an independent photographer, videographer and music producer, completing more than 220 projects. From 2012 to 2015 he was also Content &amp; Social Media Specialist at the <a href="https://ypc.org/">Young People’s Chorus of New York City</a>, where he oversaw social media and internal video production and produced more than 30 videos as a one-person crew. He sang with the chorus and toured with it to Japan, China and across the United States.</p>
 
 <h3 id="startups">Startups (2014–2019)<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Startups (2014–2019)">edit</a>]</span></h3>
-<p>In 2014 Chris co-founded Kickster, which became the #1 sneaker app on the App Store and reached more than 200,000 monthly active users at its peak. In 2016 he was the architect of a Snapchat geofilter campaign with DJ Khaled that drew more than 300 million brand impressions. In October 2017 he co-founded Showroom Fashion Technologies, which helped some of the world’s largest influencers and brands sell high-quality merchandise that was closer to a fashion label than to “merch”. He was with the company until January 2019.</p>
+<p>In 2014, Chris co-founded <b>Kickster</b> to help sneaker fans track new releases.<sup><a href="#ref4">[4]</a></sup> He called it “The World’s Best Sneaker App.”<sup><a href="#ref5">[5]</a></sup> At its peak, Kickster ranked #1 among sneaker apps on the App Store and had more than 200,000 monthly active users. In 2016, Chris led a Snapchat geofilter campaign with DJ Khaled that drew more than 300 million brand impressions.</p>
+<p>In October 2017, Chris co-founded <b>Showroom Fashion Technologies</b>, which helped YouTubers and other creators sell their own merchandise. He stayed with Showroom until January 2019.</p>
 
 <h3 id="hall-media">Hall Media (2019–present)<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Hall Media (2019–present)">edit</a>]</span></h3>
 <p>Chris founded Hall Media in March 2019. The company builds results-driven media systems for founders, executives, investors and high-net-worth individuals who need content made without unnecessary stress and exposure.</p>
@@ -349,6 +374,8 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
   <li id="ref1"><a href="https://www.linkedin.com/in/chrishall">“Chris Hall”</a>. <i>LinkedIn</i>.</li>
   <li id="ref2"><a href="https://www.youtube.com/@TheSocialRadars">“The Social Radars”</a>. <i>YouTube</i>.</li>
   <li id="ref3"><a href="https://www.youtube.com/@ycombinator">“Y Combinator”</a>. <i>YouTube</i>.</li>
+  <li id="ref4"><a href="https://garyvaynerchuk.com/best-deal-snapchat/">“Community Accomplishments: The Best Deal on Snapchat”</a>. <i>Gary Vaynerchuk</i>, September 29, 2016.</li>
+  <li id="ref5"><a href="https://www.ivoox.com/en/podcast-beyond-inside-top-creative-cultural-entrep_sq_f1612553_1.html">“BEYOND”</a>. Chris Hall’s podcast description on <i>iVoox</i>.</li>
 </ol>
 
 <h2 id="external">External links<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: External links">edit</a>]</span></h2>

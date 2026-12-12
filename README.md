@@ -7,8 +7,8 @@ retains its GitHub Pages deployment.
 The homepage has two stages in one page.
 
 1. **The poster.** A full-screen photograph of Chris set as a film poster. His
-   name is stacked on the wall to his left. Three career statistics sit above
-   the credits on the right, or in a row across the top on phones. Contact
+   name is stacked on the wall to his left. “Proven Excellence” heads three
+   career statistics above the credits on the right, or across the top on phones. Contact
    links are in the article.
 2. **The article.** An encyclopedia-style article about him: a notice that Hall
    Media takes on client work, an info box with his portrait, and sections for
