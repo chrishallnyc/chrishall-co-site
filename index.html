@@ -26,8 +26,7 @@
 <meta name="twitter:image" content="https://chall.net/chris-og.jpg">
 <meta name="theme-color" content="#e9e5d9">
 <style>
-/* Two stages, one static file, no script: a film poster of Chris, and under it an
-   encyclopedia article about him that slides up over the poster as you scroll. */
+/* Poster, recent work and article. */
 :root { --text:#202122; --sub:#54595d; --link:#3366cc; --line:#a2a9b1; --soft:#c8ccd1; --box:#f8f9fa; --head:#eaecf0; }
 * { box-sizing: border-box; }
 html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -123,36 +122,129 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .poster .stats li { padding-block: .4svh; }
 }
 
-/* ---------- The hand-off: the article is a sheet that rests at the foot of the poster ---------- */
-.sheet { position: relative; z-index: 1; margin-top: calc(-1 * var(--peek)); background: #fff; border-radius: 22px 22px 0 0; box-shadow: 0 -1px 0 rgba(0,0,0,.10), 0 -18px 44px rgba(0,0,0,.20); }
-/* The visible edge of the sheet is the cue that there is more: a grabber, and the article's own title. */
-.grab { position: absolute; left: 0; right: 0; top: 0; height: var(--peek); z-index: 2; display: block; border-radius: 22px 22px 0 0; }
-.grab:focus-visible { outline-offset: -4px; }
-.grab::before { content: ""; position: absolute; left: 50%; top: 10px; width: clamp(44px, 3.4vw, 72px); height: 4px; transform: translateX(-50%); border-radius: 2px; background: #b9bec5; }
-.grab::after { content: "\2193"; position: absolute; right: max(44px, calc(50% - 480px)); top: 36px; font: 400 clamp(18px, 1.3vw, 22px)/1 -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--sub); }
-@media (min-aspect-ratio: 5001/4000) and (max-height: 560px) { .grab::before { top: 7px; } .grab::after { top: 22px; } }
-
+/* ---------- Stage two: recent work ---------- */
+.work, .sheet { position: relative; border-radius: 22px 22px 0 0; }
+.work { background: #141311; color: #fbf8f2; padding-bottom: var(--peek); overflow: clip; }
+.reel { position: relative; width: min(88%, max(900px, 142svh), 1540px); margin: auto; container-type: inline-size; }
+.program { --gutter: 2cqw; --gap: clamp(14px, 3.5svh, 36px);
+  --head: clamp(96px, 15svh, 168px);
+  padding-bottom: clamp(28px, 5svh, 72px); }
+.program header { display: flex; align-items: center; height: var(--peek); }
+.program h2 { margin: .19em 0 0; font: 500 clamp(22px, 7.5cqw, 44px)/1 "Newsreader Display", Georgia, serif; letter-spacing: -.025em; transform-origin: left center; }
+.work a { color: inherit; outline-color: #ff8649; }
+.work-jump { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); left: calc(max(6vw, 34vw - 48svh) - 9px);
+  display: grid; place-items: center; width: 56px; height: 52px; color: var(--ink-poster); outline-color: currentColor; }
+.work-jump svg { width: 26px; height: 31px; }
+@media (max-aspect-ratio: 5/4) {
+  .work-jump { left: calc(50% - 28px); bottom: max(8px, env(safe-area-inset-bottom)); color: #fffdf9; }
+  .work-jump svg { width: 20px; height: 26px; }
+}
+@media (max-height: 300px) {
+  .work-jump { bottom: 0; height: 44px; }
+  .work-jump svg { width: 16px; height: 20px; }
+}
+.films { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap) var(--gutter);
+  margin: calc(var(--head) - var(--peek)) 0 0; padding: 0; list-style: none; }
+.films a { display: block; scroll-margin-block: 32px; }
+.films a:hover { text-decoration: none; }
+.films img { width: 100%; height: auto; display: block; border-radius: 4px; }
+.caption { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .28em .55em; padding-top: .65em;
+  font: 570 clamp(15px, 1.6cqw, 24px)/1.2 Inter, sans-serif; letter-spacing: -.025em; }
+.caption::before { content: ""; width: .52em; height: .61em; background: #ff8042; clip-path: polygon(0 0,100% 50%,0 100%); }
+.film-stats { grid-column: 2 / -1; color: #c6c2bb; font: 450 clamp(12px, 1.22cqw, 17px)/1.3 Inter, sans-serif; letter-spacing: -.01em; }
+.caption > time { color: #bab6af; font: 500 max(12px, .72em)/1.2 "SFMono-Regular", Menlo, monospace; letter-spacing: .01em; }
+.films a:is(:hover,:focus-visible) .caption { color: #ff915b; }
+@media (max-aspect-ratio: 9/10), (max-width: 760px) {
+  .reel { width: min(91%, 1080px); }
+  .program { --gutter: 3cqw; --gap: clamp(16px, 3.7svh, 36px); --head: max(96px, 13svh); }
+  .films { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .caption { font-size: clamp(13px, 3.8cqw, 20px); column-gap: .35em; }
+  .film-stats { font-size: clamp(11.5px, 3.3cqw, 15px); }
+}
+@media (max-width: 380px) {
+  .caption { grid-template-columns: 1fr auto; font-size: 12.5px; }
+  .caption::before { display: none; }
+  .caption > time { font-size: 11px; }
+  .film-stats { grid-column: 1 / -1; font-size: 11px; }
+}
+@media (max-height: 560px) {
+  .program { --head: calc(var(--peek) + 18px); }
+  .program h2 { font-size: min(28px, 7.5cqw); }
+}
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  /* One small lift, once, so the sheet reads as something to pull up. */
-  .sheet { animation: nudge 1100ms cubic-bezier(.3, .6, .2, 1) 1600ms 1; }
-  .grab::after { animation: bob 1800ms ease-in-out 2800ms 3; }
-  @keyframes nudge { 0%, 100% { transform: translateY(0); } 38% { transform: translateY(-16px); } }
-  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+  .work-jump svg { transition: transform 240ms ease; }
+  .work-jump:is(:hover, :focus-visible) svg { transform: translateY(4px); }
+  .films img { transition: transform 280ms cubic-bezier(.2,.65,.35,1); }
+  .films a:is(:hover,:focus-visible) img { transform: translateY(-3px); }
 }
-/* Where the browser can tie animation to scrolling, the poster answers the sheet. Every range
-   ends where the sheet lands (one window height, less the edge already showing). Only opacity
-   and transform move, so the work stays off the main thread. Elsewhere, and with reduced
-   motion, the sheet simply slides over the fixed poster. */
-@supports (animation-timeline: scroll()) {
+
+/* As the gallery rises over the poster, its contact strip opens into a grid. */
+@supports (animation-timeline: scroll()) and (width: 1cqw) {
   @media (prefers-reduced-motion: no-preference) {
-    .poster .shade { animation: dim 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 calc(100svh - var(--peek)); }
+    .program { --scale: .22; --step: 7.6cqw; --right: max(5cqw, 40px); --half-frame: 1.98cqw; }
+    .films li { --col: 0; --row: 0; --slot: calc(6 - var(--row) * 3 - var(--col)); transform-origin: top left; }
+    .films li:nth-child(3n + 2) { --col: 1; }
+    .films li:nth-child(3n) { --col: 2; }
+    .films li:nth-child(n + 4) { --row: 1; }
+    @media (max-aspect-ratio: 9/10), (max-width: 760px) {
+      /* On phones, start with three legible stills. The rest enter below them. */
+      .program { --scale: .25; --step: 13cqw; --right: max(7cqw, 32px); --half-frame: 3.41cqw; }
+      .films li { --slot: calc(3 - var(--row) * 2 - var(--col)); }
+      .films li:nth-child(odd) { --col: 0; }
+      .films li:nth-child(even) { --col: 1; }
+      .films li:nth-child(n + 3) { --row: 1; }
+      .films li:nth-child(n + 5) { --row: 2; }
+      .films li:nth-child(n + 4) { --initial: 0; }
+    }
+    @media (min-width: 761px) and (max-aspect-ratio: 9/10) {
+      .program { --scale: .18; --half-frame: 2.46cqw; --step: 9.5cqw; }
+    }
+    @media (max-height: 560px) and (min-width: 761px) {
+      .program { --scale: .15; --step: 5.2cqw; --half-frame: 1.35cqw; }
+    }
+    .films li, .caption, .program h2 {
+      animation: unfold 1ms cubic-bezier(.3,.1,.23,1) both;
+      animation-timeline: scroll(root block); animation-range: 0 65svh;
+    }
+    /* Split the rows vertically before widening the frames. The strip slots count
+       from the right. The final row and column offsets are measured on each tile. */
+    @keyframes unfold {
+      from, 14% { transform: translate(
+        calc(100cqw - var(--right) - var(--slot) * var(--step) - var(--col) * (100% + var(--gutter))),
+        calc(var(--peek) / 2 - var(--half-frame) - var(--head) - var(--row) * (100% + var(--gap)))
+      ) scale(var(--scale)); }
+      14%, 28% { translate: 0 calc(clamp(38px, 8cqw, 56px) + var(--row) * var(--half-frame) * 2.3); }
+      from, 23% { opacity: var(--initial, 1); }
+      64% { opacity: 1; }
+    }
+    .caption { animation-name: develop; animation-range: 30svh 60svh; }
+    @keyframes develop { from { opacity: 0; transform: translateY(10px); } }
+    .program h2 { animation-name: enlarge; animation-range: 0 46svh; }
+    @keyframes enlarge { to { transform: translateY(calc((var(--head) - var(--peek)) / 2)) scale(1.45); } }
+    .work-jump { animation: gone 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 9svh; }
+    /* Let Tab and Shift+Tab scroll the untransformed links into view. */
+    .films:has(:focus-visible) li, .films:has(:focus-visible) .caption { animation: none; }
+    .work { animation: square 1ms linear both; animation-timeline: scroll(root block); animation-range: 50svh 100svh; }
+    @keyframes square { to { border-radius: 0; } }
+
+    /* Follow the article itself, so the hand-off also works when the grid is taller than a screen. */
+    @supports (timeline-scope: --article) {
+      body { timeline-scope: --article; }
+      .sheet { view-timeline: --article block; }
+      .reel { animation: recede 1ms linear both; animation-timeline: --article; animation-range: entry 24% entry 100%; }
+      .reel:has(.films :focus-visible) { animation: none; }
+      @keyframes recede { to { transform: translateY(25svh) scale(.94); opacity: .25; } }
+      .grab { animation: gone 1ms linear both; animation-timeline: --article; animation-range: entry 62% entry 96%; }
+    }
+
+    /* The poster falls into shadow as the work comes into view. */
+    .poster .shade { animation: dim 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
     .poster .name { animation: fade 1ms linear both; animation-timeline: scroll(root block); animation-range: 6svh 60svh; }
     .poster .highlights, .poster .credits { animation: fade 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 34svh; }
-    /* The cue has done its job once the sheet is nearly up; it fades and stops taking clicks. */
-    .grab { animation: gone 1ms linear both; animation-timeline: scroll(root block); animation-range: calc(62svh - var(--peek)) calc(96svh - var(--peek)); }
-    /* Once the sheet has landed the poster is hidden, so its rounded corners sit on plain white. */
-    .poster { animation: away 1ms linear both; animation-timeline: scroll(root block); animation-range: calc(100svh - var(--peek) - 1px) calc(100svh - var(--peek)); }
+    /* Remove the links from hit testing and keyboard navigation once they fade out. */
+    .poster .credits { animation-name: gone; }
+    .poster { animation: away 1ms linear both; animation-timeline: scroll(root block); animation-range: calc(100svh - 1px) 100svh; }
     @keyframes dim { to { opacity: .55; } }
     @keyframes fade { to { opacity: 0; } }
     @keyframes gone { to { opacity: 0; visibility: hidden; } }
@@ -161,12 +253,20 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   /* With a mouse or trackpad there is room for depth as well: the camera pushes in on the
      whole picture, lettering included. Touch screens keep to fades, which never stutter. */
   @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-    .poster .art { transform-origin: 50% 30%; animation: push 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 calc(100svh - var(--peek)); }
+    .poster .art { transform-origin: 50% 30%; animation: push 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
     @keyframes push { to { transform: scale(1.085); } }
   }
 }
 
-/* ---------- Stage two: the article ---------- */
+/* ---------- Stage three: the article ---------- */
+.sheet { margin-top: calc(-1 * var(--peek)); background: white; box-shadow: 0 -1px 0 rgb(0 0 0 / 10%), 0 -18px 44px rgb(0 0 0 / 20%); }
+/* The visible edge of the sheet is the cue that there is more: a grabber, and the article's own title. */
+.grab { position: absolute; left: 0; right: 0; top: 0; height: var(--peek); z-index: 2; display: block; border-radius: 22px 22px 0 0; }
+.grab:focus-visible { outline-offset: -4px; }
+.grab::before { content: ""; position: absolute; left: 50%; top: 10px; width: clamp(44px, 3.4vw, 72px); height: 4px; transform: translateX(-50%); border-radius: 2px; background: #b9bec5; }
+.grab::after { content: "\2193"; position: absolute; right: max(44px, calc(50% - 480px)); top: 36px; font: 400 clamp(18px, 1.3vw, 22px)/1 -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--sub); }
+@media (min-aspect-ratio: 5001/4000) and (max-height: 560px) { .grab::before { top: 7px; } .grab::after { top: 22px; } }
+
 @media (min-aspect-ratio: 5001/4000) and (max-height: 560px) { main#top { padding-top: 14px; } }
 main { max-width: 1048px; margin: 0 auto; padding: 26px max(44px, env(safe-area-inset-right, 0px)) 60px max(44px, env(safe-area-inset-left, 0px)); }
 h1 { margin: 0 0 18px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font: 400 1.8rem/1.3 "Linux Libertine", Georgia, Times, serif; }
@@ -232,7 +332,7 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
   .refs a, .article ul a, .cats a, footer a, .infobox a, .ambox a { display: inline-block; padding: 6px 0; }
 }
 @media print {
-  .poster, .grab { display: none; }
+  .poster, .work, .grab { display: none; }
   .sheet { margin-top: 0; box-shadow: none; border-radius: 0; }
   .edit, .ambox { display: none; }
   a { color: inherit; }
@@ -263,8 +363,59 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
     <li>Founder, <b>Hall Media</b></li>
     <li>NYC to San Francisco</li>
   </ul>
+  <a class="work-jump" href="#work" aria-label="View recent work">
+    <svg viewBox="0 0 26 31" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2v26m-9-9 9 9 9-9"/></svg>
+  </a>
   <div class="shade"></div>
 </header>
+
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="reel">
+    <div class="program">
+      <header>
+        <h2 id="work-title">Recent work</h2>
+      </header>
+      <ul class="films">
+        <li><a href="https://www.youtube.com/watch?v=nM86DBOqgPM" aria-describedby="heart-stats" aria-label="Heart Aerospace — The World’s Largest Electric Aircraft Just Flew (14:49) on YouTube">
+          <img src="images/heart-2026.webp" width="960" height="540" alt="" decoding="async" fetchpriority="low">
+          <span class="caption">Heart Aerospace<time datetime="PT14M49S">14:49</time>
+            <span class="film-stats" id="heart-stats"><time datetime="2026-09-01">Sep 1, 2026</time> · <span title="4,191,360 views as of Dec 12, 2026">4.2M views</span></span>
+          </span>
+        </a></li>
+        <li><a href="https://www.youtube.com/watch?v=-ieJwYq4j-o" aria-describedby="boom-stats" aria-label="Boom Supersonic — How To Build A Jet Engine From Scratch (15:53) on YouTube">
+          <img src="images/boom-2026.webp" width="960" height="540" alt="" decoding="async" fetchpriority="low">
+          <span class="caption">Boom Supersonic<time datetime="PT15M53S">15:53</time>
+            <span class="film-stats" id="boom-stats"><time datetime="2026-11-24">Nov 24, 2026</time> · <span title="608,630 views as of Dec 12, 2026">609K views</span></span>
+          </span>
+        </a></li>
+        <li><a href="https://www.youtube.com/watch?v=5bxp78i96S8" aria-describedby="paul-graham-stats" aria-label="Paul Graham on Startups, Ambition, and Great Founders (21:25) on YouTube">
+          <img src="images/paul-graham-2026.webp" width="960" height="540" alt="" decoding="async" fetchpriority="low">
+          <span class="caption">Paul Graham<time datetime="PT21M25S">21:25</time>
+            <span class="film-stats" id="paul-graham-stats"><time datetime="2026-09-03">Sep 3, 2026</time> · <span title="393,790 views as of Dec 12, 2026">394K views</span></span>
+          </span>
+        </a></li>
+        <li><a href="https://www.youtube.com/watch?v=htAl33M5F54" aria-describedby="confido-stats" aria-label="Confido — Automating Billion Dollar Brands (08:54) on YouTube">
+          <img src="images/confido-2026.webp" width="960" height="540" alt="" decoding="async" fetchpriority="low">
+          <span class="caption">Confido<time datetime="PT08M54S">08:54</time>
+            <span class="film-stats" id="confido-stats"><time datetime="2026-09-22">Sep 22, 2026</time> · <span title="13,620 views as of Dec 12, 2026">13.6K views</span></span>
+          </span>
+        </a></li>
+        <li><a href="https://www.youtube.com/watch?v=NVzgt2AEvDg" aria-describedby="blacksmith-stats" aria-label="Blacksmith — The $1B Company Fixing AI’s Software Bottleneck (09:13) on YouTube">
+          <img src="images/blacksmith-2026.webp" width="960" height="540" alt="" decoding="async" fetchpriority="low">
+          <span class="caption">Blacksmith<time datetime="PT09M13S">09:13</time>
+            <span class="film-stats" id="blacksmith-stats"><time datetime="2026-11-02">Nov 2, 2026</time> · <span title="42,709 views as of Dec 12, 2026">42.7K views</span></span>
+          </span>
+        </a></li>
+        <li><a href="https://www.youtube.com/watch?v=Q78dJ0vkWe8" aria-describedby="replit-stats" aria-label="Replit — How To Build The Future with Paul Graham and Amjad Masad (44:15) on YouTube">
+          <img src="images/replit-2026.webp" width="960" height="540" alt="" decoding="async" fetchpriority="low">
+          <span class="caption">Replit<time datetime="PT44M15S">44:15</time>
+            <span class="film-stats" id="replit-stats"><time datetime="2026-11-07">Nov 7, 2026</time> · <span title="104,342 views as of Dec 12, 2026">104K views</span></span>
+          </span>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <div class="sheet">
 <a class="grab" href="#top" aria-label="Read the article about Chris Hall"></a>
