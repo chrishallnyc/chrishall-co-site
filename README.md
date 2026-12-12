@@ -7,8 +7,9 @@ retains its GitHub Pages deployment.
 The homepage has two stages in one page.
 
 1. **The poster.** A full-screen photograph of Chris set as a film poster. His
-   name is stacked on the wall to his left. The credits on the right
-   end with “NYC to San Francisco”. Contact links are in the article.
+   name is stacked on the wall to his left. Three career statistics sit above
+   the credits on the right, or in a row across the top on phones. Contact
+   links are in the article.
 2. **The article.** An encyclopedia-style article about him: a notice that Hall
    Media takes on client work, an info box with his portrait, and sections for
    early life, career, selected clients, disciplines, contact, references, and
@@ -41,7 +42,7 @@ Markup and styles live in `index.html`; there is no script. Files it uses:
   size and weight 500, cut down to letters and basic punctuation. A character
   outside that set falls back to a system font, so re-cut the file (fontTools
   `varLib.instancer` then `subset`) before using one.
-- `fonts/inter-v20-latin.woff2` — the poster credits. Inter uses mixed case
+- `fonts/inter-v20-latin.woff2` — the statistics and credits. Inter uses mixed case
   with bold names that stay together when a credit wraps.
 
 The wide photograph puts Chris at the horizontal centre. The name scales to

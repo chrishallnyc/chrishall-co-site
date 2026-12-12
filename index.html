@@ -51,8 +51,15 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .poster .name { position: absolute; left: max(6vw, 34vw - 48svh); bottom: calc(var(--peek) + 4.6vh - .17em); margin: 0; mix-blend-mode: multiply; opacity: .93;
   font: 500 min(21svh, (41vw - var(--imgw) * .12) / 2.28)/.84 "Newsreader Display", Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
 .poster .name span { display: block; }
-.poster .credits { position: absolute; left: calc(50vw + var(--imgw) * .185); right: 2.5vw; bottom: calc(var(--peek) + 4.6vh); margin: 0; padding: 0; list-style: none;
-  color: #12100e; font: 520 clamp(15px, (47.5vw - var(--imgw) * .185) / 21, 29px)/1.32 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.025em; text-shadow: 0 1px 4px #f8f5ed; }
+.poster .stats, .poster .credits { position: absolute; left: calc(50vw + var(--imgw) * .185); right: 2.5vw; margin: 0; padding: 0; list-style: none; }
+.poster .stats { top: 6svh; display: grid; grid-template-columns: max-content 1fr; align-items: center; column-gap: 1.5vw;
+  font: 610 clamp(14px, 1.35vw, min(26px, 3.6svh))/1.15 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.025em; }
+.poster .stats li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; padding: 1.5svh 0; }
+.poster .stats li + li { border-top: 1px solid rgb(23 19 15 / 50%); }
+.poster .stats strong { font-weight: 750; font-size: min(5vw, 9svh); line-height: .95; letter-spacing: -.045em; }
+.poster .stats span { display: block; text-wrap: balance; }
+.poster .credits { bottom: calc(var(--peek) + 4.6vh);
+  color: #12100e; font: 520 clamp(15px, (47.5vw - var(--imgw) * .185) / 21, min(29px, 3.6svh))/1.32 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.025em; text-shadow: 0 1px 4px #f8f5ed; }
 .poster .credits li { text-wrap: balance; }
 .poster .credits li + li { margin-top: .52em; }
 .poster .credits b { font-weight: 750; white-space: nowrap; }
@@ -64,8 +71,16 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 /* In squarer windows put the name between the palm and his face, above the credits. */
 @media (max-aspect-ratio: 5/4) {
   .poster .name { top: 15%; bottom: auto; left: max(6vw, 50vw - var(--imgw) * .27); font-size: min(13vw, 13.75svh); }
+  .poster .stats { top: 5%; left: 64vw; right: 3vw; font-size: clamp(12px, 1.7vw, 21px); }
   .poster .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--peek) + 44svh); background: linear-gradient(to top, rgba(12,11,9,.9) 34%, rgba(12,11,9,.6) calc(var(--peek) + 32svh), rgba(12,11,9,0)); }
   .poster .credits { left: 4vw; right: 4vw; bottom: calc(var(--peek) + 3vh); text-align: center; color: white; text-shadow: 0 1px 4px #000; font-size: clamp(14px, min(4.5vw, 2.35svh), 25px); }
+}
+/* The side column is too narrow for two columns at high zoom. */
+@media (min-aspect-ratio: 4001/5000) and (max-width: 700px) {
+  .poster .stats { top: 4%; left: 69vw; right: 2vw; display: block; font-size: 12px; }
+  .poster .stats li { display: block; padding: 1svh 0; line-height: 1.12; text-wrap: balance; }
+  .poster .stats strong { font-size: 1.35em; }
+  .poster .stats span { display: inline; }
 }
 /* Hide the credits when there is too little height to clear his face. */
 @media (max-aspect-ratio: 5/4) and (min-aspect-ratio: 4001/5000) and (max-height: 640px),
@@ -75,7 +90,11 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 /* Anchor the upright crop at the left edge to leave the wall clear for both lines. */
 @media (max-aspect-ratio: 4/5) {
   .poster .art img { width: 126%; object-position: 50% 34%; }
-  .poster .name { left: 6vw; top: 16%; font-size: min(19vw, 14svh); }
+  .poster .name { left: 6vw; top: max(16%, 84px); font-size: min(19vw, 14svh); }
+  .poster .stats { top: 3svh; left: 4vw; grid-template-columns: 1fr 1.5fr 1.2fr; column-gap: 0; align-items: stretch; text-align: center; font-size: clamp(12px, 3.25vw, 2svh); }
+  .poster .stats li { display: block; grid-column: auto; padding: 0 1vw; }
+  .poster .stats li + li { border-top: 0; border-left: 1px solid rgb(23 19 15 / 50%); }
+  .poster .stats strong { display: block; font-size: min(9vw, 6svh); margin-bottom: .15em; }
 }
 /* Short landscape windows (a phone on its side). */
 @media (min-aspect-ratio: 5001/4000) and (max-height: 560px) {
@@ -108,7 +127,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) {
     .poster .shade { animation: dim 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 calc(100svh - var(--peek)); }
     .poster .name { animation: fade 1ms linear both; animation-timeline: scroll(root block); animation-range: 6svh 60svh; }
-    .poster .credits { animation: fade 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 34svh; }
+    .poster .stats, .poster .credits { animation: fade 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 34svh; }
     /* The cue has done its job once the sheet is nearly up; it fades and stops taking clicks. */
     .grab { animation: gone 1ms linear both; animation-timeline: scroll(root block); animation-range: calc(62svh - var(--peek)) calc(96svh - var(--peek)); }
     /* Once the sheet has landed the poster is hidden, so its rounded corners sit on plain white. */
@@ -208,6 +227,11 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
     </picture>
     <p class="name" aria-hidden="true"><span>Chris</span><span>Hall</span></p>
   </div>
+  <ul class="stats" aria-label="Career highlights">
+    <li><strong>18</strong> <span>Years in business</span></li>
+    <li><strong>400+</strong> <span>Videos produced for clients</span></li>
+    <li><strong>0</strong> <span>Leaks or critical errors</span></li>
+  </ul>
   <ul class="credits" aria-label="Credits">
     <li>Senior Video Producer, <b>Y Combinator</b></li>
     <li>Executive Producer, <b>Garry Tan</b> on <b>YouTube</b></li>
@@ -245,8 +269,8 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
   </table>
 </aside>
 
-<p><b>Chris Hall</b> is a New York City–born executive producer and media operator based in San Francisco. He is the producer of <a href="https://www.youtube.com/@ycombinator">Y Combinator’s YouTube channel</a>, which has nearly 2.5 million subscribers,<sup><a href="#ref3">[3]</a></sup> and has been Senior Video Producer at <a href="https://www.ycombinator.com/">Y Combinator</a> since January 2026.<sup><a href="#ref1">[1]</a></sup> He is also the founder of Hall Media, which builds media systems for founders, executives and investors.</p>
-<p>Since 2020, through Hall Media, Chris has been executive producer for <a href="https://x.com/garrytan">Garry Tan</a>, now president and CEO of Y Combinator. In that period Tan’s YouTube channel grew from 20,000 subscribers to nearly 300,000.<sup><a href="#ref1">[1]</a></sup> He is also executive producer of <i><a href="https://www.youtube.com/@TheSocialRadars">The Social Radars</a></i>, the podcast of Y Combinator co-founder <a href="https://x.com/jesslivingston">Jessica Livingston</a> and Carolynn Levy, creator of the SAFE.<sup><a href="#ref2">[2]</a></sup></p>
+<p><b>Chris Hall</b> is a New York City–born executive producer and media operator based in San Francisco. He is the producer of <a href="https://www.youtube.com/@ycombinator">Y Combinator’s YouTube channel</a>, which has nearly 2.5 million subscribers,<sup><a href="#ref3">[3]</a></sup> and has been Senior Video Producer at <a href="https://www.ycombinator.com/">Y Combinator</a> since January 2026.<sup><a href="#ref1">[1]</a></sup> He also founded Hall Media.</p>
+<p>Since 2020, Chris has been executive producer for <a href="https://x.com/garrytan">Garry Tan</a>, then managing partner at Initialized Capital and now president and CEO of Y Combinator. In that time, Garry’s YouTube channel grew from 20,000 subscribers to nearly 300,000.<sup><a href="#ref1">[1]</a></sup> Garry referred Chris to Y Combinator co-founder <a href="https://x.com/jesslivingston">Jessica Livingston</a>. Chris is now executive producer of <i><a href="https://www.youtube.com/@TheSocialRadars">The Social Radars</a></i>, the podcast she hosts with Carolynn Levy, creator of the SAFE.<sup><a href="#ref2">[2]</a></sup></p>
 
 <h2 id="early-life">Early life and education<span class="edit">[<a href="mailto:chris@chall.net" aria-label="Email a correction to the section: Early life and education">edit</a>]</span></h2>
 <p>Chris was born in New York City. He studied cinematography and film and video production at the Academy for Careers in Television and Film from 2009 to 2012. As a student he was a director with Next Step Pictures, the production crew attached to the school, where he directed and operated camera on more than ten for-hire productions.</p>
