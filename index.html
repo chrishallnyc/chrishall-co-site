@@ -6,9 +6,9 @@
 <link rel="preload" as="image" type="image/jpeg" fetchpriority="high" media="not all and (max-aspect-ratio: 4/5)"
   imagesrcset="images/poster-waist-1600.jpg 1600w, images/poster-waist-2400.jpg 2400w" imagesizes="max(100vw, 160vh)">
 <link rel="preload" as="image" type="image/jpeg" fetchpriority="high" media="(max-aspect-ratio: 4/5)"
-  imagesrcset="images/poster-tall-800.jpg 800w, images/poster-tall-1170.jpg 1170w" imagesizes="100vw">
+  imagesrcset="images/poster-tall-800.jpg 800w, images/poster-tall-1170.jpg 1170w" imagesizes="126vw">
 <link rel="preload" as="font" type="font/woff2" href="fonts/newsreader-display-500.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/six-caps-credits.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-v20-latin.woff2" crossorigin>
 <title>Chris Hall — chall.net</title>
 <meta name="description" content="Chris Hall — Senior Video Producer at Y Combinator and founder of Hall Media. San Francisco.">
 <link rel="canonical" href="https://chall.net/">
@@ -38,44 +38,44 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 /* ---------- Stage one: the poster ---------- */
 @font-face { font-family: "Newsreader Display"; font-weight: 500; font-display: swap; src: url(fonts/newsreader-display-500.woff2) format("woff2"); }
-@font-face { font-family: "Six Caps"; font-weight: 400; font-display: block; src: url(fonts/six-caps-credits.woff2) format("woff2"); }
-/* Stand-ins for the credit face, scaled down to its width, in case the file never arrives. */
-@font-face { font-family: "Credits Narrow"; src: local("Arial Narrow"); size-adjust: 46%; }
-@font-face { font-family: "Credits Plain"; src: local("Arial"), local("Helvetica"); size-adjust: 38%; }
-:root { --peek: 86px; --wall: #e9e5d9; --ink-poster: #17130f; --red: #b3160c;
+@font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url(fonts/inter-v20-latin.woff2) format("woff2"); }
+:root { --peek: 86px; --wall: #e9e5d9; --ink-poster: #17130f;
   /* The photograph always covers the window, so its drawn width is the larger of these. */
   --imgw: max(100vw, 160vh); }
 
 .poster { position: sticky; top: 0; z-index: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--wall); color: var(--ink-poster); }
-/* Three layers move as one picture: the photograph, the name lettered on the wall, and a
-   cut-out of Chris on top, so the name passes behind his head. */
 .poster .art { position: absolute; inset: 0; }
 .poster .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
-.poster .cut img { -webkit-mask: url(images/poster-waist-mask.png) 50% 42% / cover no-repeat; mask: url(images/poster-waist-mask.png) 50% 42% / cover no-repeat; }
-.poster .name { position: absolute; left: 0; right: 0; top: 3.2vh; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--imgw) * .062); white-space: nowrap; mix-blend-mode: multiply; opacity: .93;
-  font: 500 min(calc(var(--imgw) * .164), calc((92vw - var(--imgw) * .062) / 4.05))/1 "Newsreader Display", Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
-.poster .name span:first-child { justify-self: end; }
-.poster .credits { position: absolute; left: calc(50vw + var(--imgw) * .185); right: 2.5vw; bottom: calc(var(--peek) + 4.6vh); margin: 0; mix-blend-mode: multiply; font: 400 clamp(15px, calc((47.5vw - var(--imgw) * .185) / 14.6), 46px)/1.13 "Six Caps", "Credits Narrow", "Credits Plain", sans-serif; letter-spacing: .085em; text-transform: uppercase; }
-.poster .credits span { display: block; white-space: nowrap; }
-.poster .credits i { margin: 0 .05em 0 .06em; font-style: normal; font-size: .62em; letter-spacing: .14em; }
-.poster .credits a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--red); }
+/* Align Hall with the last line of the credits. Chris spans about 2.25em and
+   the left sleeve reaches 12% of the photograph's width from its centre. */
+.poster .name { position: absolute; left: max(6vw, 34vw - 48svh); bottom: calc(var(--peek) + 4.6vh - .17em); margin: 0; mix-blend-mode: multiply; opacity: .93;
+  font: 500 min(21svh, (41vw - var(--imgw) * .12) / 2.28)/.84 "Newsreader Display", Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+.poster .name span { display: block; }
+.poster .credits { position: absolute; left: calc(50vw + var(--imgw) * .185); right: 2.5vw; bottom: calc(var(--peek) + 4.6vh); margin: 0; padding: 0; list-style: none;
+  color: #12100e; font: 520 clamp(15px, (47.5vw - var(--imgw) * .185) / 21, 29px)/1.32 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.025em; text-shadow: 0 1px 4px #f8f5ed; }
+.poster .credits li { text-wrap: balance; }
+.poster .credits li + li { margin-top: .52em; }
+.poster .credits b { font-weight: 750; white-space: nowrap; }
 .poster .shade { position: absolute; inset: 0; background: #0c0b09; opacity: 0; pointer-events: none; }
-/* Squarish and upright windows: there is no room beside him, so the credits sit centred at the foot. */
-@media (max-aspect-ratio: 5/4) {
-  .poster .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56%; background: linear-gradient(to top, rgba(12,11,9,.9) 34%, rgba(12,11,9,0)); }
-  .poster .credits { left: 4vw; right: 4vw; bottom: calc(var(--peek) + 3vh); text-align: center; color: #f3efe6; mix-blend-mode: normal; font-size: clamp(19px, 6vw, 40px); }
-  .poster .credits i { font-size: .68em; }
-  .poster .credits a { border-bottom-color: #ff6a5c; }
+/* On wide screens keep some wall above his head. */
+@media (min-aspect-ratio: 2/1) {
+  .poster .art img { object-position: 50% calc(6svh - 8.75vw); }
 }
-/* Small squarish windows have no room for the credits without covering his face. */
-@media (max-aspect-ratio: 5/4) and (min-aspect-ratio: 4001/5000) and (max-height: 640px) {
+/* In squarer windows put the name between the palm and his face, above the credits. */
+@media (max-aspect-ratio: 5/4) {
+  .poster .name { top: 15%; bottom: auto; left: max(6vw, 50vw - var(--imgw) * .27); font-size: min(13vw, 13.75svh); }
+  .poster .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--peek) + 44svh); background: linear-gradient(to top, rgba(12,11,9,.9) 34%, rgba(12,11,9,.6) calc(var(--peek) + 32svh), rgba(12,11,9,0)); }
+  .poster .credits { left: 4vw; right: 4vw; bottom: calc(var(--peek) + 3vh); text-align: center; color: white; text-shadow: 0 1px 4px #000; font-size: clamp(14px, min(4.5vw, 2.35svh), 25px); }
+}
+/* Hide the credits when there is too little height to clear his face. */
+@media (max-aspect-ratio: 5/4) and (min-aspect-ratio: 4001/5000) and (max-height: 640px),
+       (max-aspect-ratio: 4/5) and (max-height: 460px) {
   .poster .credits, .poster .art::after { display: none; }
 }
-/* Clearly upright windows use the upright photograph. He stands well below the name there,
-   so the name is one centred word and no cut-out is needed. */
+/* Anchor the upright crop at the left edge to leave the wall clear for both lines. */
 @media (max-aspect-ratio: 4/5) {
-  .poster .name { display: flex; justify-content: center; column-gap: .19em; top: 5.2vh; font-size: min(20.5vw, 22vh); }
-  .poster .cut { display: none; }
+  .poster .art img { width: 126%; object-position: 50% 34%; }
+  .poster .name { left: 6vw; top: 16%; font-size: min(19vw, 14svh); }
 }
 /* Short landscape windows (a phone on its side). */
 @media (min-aspect-ratio: 5001/4000) and (max-height: 560px) {
@@ -203,16 +203,18 @@ footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid
 <header class="poster">
   <div class="art">
     <picture>
-      <source media="(max-aspect-ratio: 4/5)" srcset="images/poster-tall-800.jpg 800w, images/poster-tall-1170.jpg 1170w" sizes="100vw">
+      <source media="(max-aspect-ratio: 4/5)" srcset="images/poster-tall-800.jpg 800w, images/poster-tall-1170.jpg 1170w" sizes="126vw">
       <img src="images/poster-waist-1600.jpg" srcset="images/poster-waist-1600.jpg 1600w, images/poster-waist-2400.jpg 2400w" sizes="max(100vw, 160vh)" width="2400" height="1500" alt="Chris Hall standing against a white brick wall, beside a palm" fetchpriority="high" decoding="async">
     </picture>
     <p class="name" aria-hidden="true"><span>Chris</span><span>Hall</span></p>
-    <picture class="cut" aria-hidden="true">
-      <source media="(max-aspect-ratio: 4/5)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-      <img src="images/poster-waist-1600.jpg" srcset="images/poster-waist-1600.jpg 1600w, images/poster-waist-2400.jpg 2400w" sizes="max(100vw, 160vh)" width="2400" height="1500" alt="" decoding="async">
-    </picture>
   </div>
-  <p class="credits"><span><i>producer of</i> Y Combinator on YouTube</span> <span><i>executive producer for</i> Garry Tan</span> <span><i>executive producer of</i> The Social Radars</span> <span><i>with</i> Jessica Livingston <i>and</i> Carolynn Levy</span> <span><i>founder of</i> Hall Media</span> <span><i>New York City to</i> San Francisco</span> <span><i>inquiries</i> <a href="mailto:chris@chall.net">chris@chall.net</a></span></p>
+  <ul class="credits" aria-label="Credits">
+    <li>Senior Video Producer, <b>Y Combinator</b></li>
+    <li>Executive Producer, <b>Garry Tan</b> on <b>YouTube</b></li>
+    <li>Executive Producer, <b>Jessica Livingston</b> &amp; <b>Carolynn Levy</b> on <b>The Social Radars</b></li>
+    <li>Founder, <b>Hall Media</b></li>
+    <li>NYC to San Francisco</li>
+  </ul>
   <div class="shade"></div>
 </header>
 
