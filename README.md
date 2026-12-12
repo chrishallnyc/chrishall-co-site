@@ -1,69 +1,36 @@
-# chrishall.co
+# Chris Hall’s portfolio
 
-Personal homepage for Chris Hall — media operator. The public site at chall.net
-is served by Vercel from the public mirror's `main` branch. The mirror also
-retains its GitHub Pages deployment.
+The homepage at chall.net is served by Vercel from the public mirror’s
+`main` branch. The mirror also retains its GitHub Pages deployment.
+Keep the portfolio separate from the personal projects in this directory.
 
-The homepage has three stages in one page.
+## Homepage
 
-1. **The poster.** A full-screen photograph of Chris set as a film poster. His
-   name is stacked on the wall to his left. “Proven Excellence” heads three
-   career statistics above the credits on the right, or across the top on phones.
-   Contact opens the message page in one tap. Each credit link has a thin
-   underline and changes color on hover, focus or press. Hall Media jumps
-   to the company section in the article.
-2. **Recent work.** Six 2026 Y Combinator videos. Each thumbnail and its
-   caption link directly to the episode on YouTube.
-3. **The article.** A profile with a Hall Media inquiry line, a portrait, a
-   summary table and sections for
-   early life, career, selected clients, disciplines, contact, references, and
-   external links.
+`index.html` holds the article, photographs, six recent films, client
+history, references and styles. The page works as a static biography without
+JavaScript. The narrow layout moves the introduction ahead of the portrait
+and replaces the contents sidebar with section links.
 
-The arrow at the foot of the poster links to `#work`. Scroll to dim the
-poster and unfold the thumbnails into two rows of three. Narrow screens
-start with three thumbnails and open into three rows of two. As the ivory
-article rises, the gallery recedes behind it. The Profile link at the top of the article jumps to `#top`. With reduced motion or without scroll timelines, the grid
-is already open below the fold and the sections scroll normally.
+`profile.js` adds article search, the collapsible outline, the photo and
+poster viewer, and a sortable alternative to the default client timeline.
+Edit the list under `#timeline` once for both client views. Keep the dated
+entries newest first by start year, and leave undated credits in the
+last item. The years on the Jason Harris entry are approximate.
+The [edit] links open suggestions in email and cannot change the site.
 
-It is a professional, outward-facing page. It does not mention the side
-projects that live in this folder.
-
-The homepage keeps markup and styles in `index.html` and uses no script.
-The contact page has its own stylesheet and form script.
-
-- `images/poster-waist-1600.jpg`, `images/poster-waist-2400.jpg` — the poster
-  photograph for every window wider than 4:5.
-  Browsers keep images for a day, so a re-cropped photograph must also get a
-  new file name (as these did: `poster-wide-*` became `poster-waist-*`), or
-  returning visitors see the new layout over the old picture.
-- `images/poster-waist-mask.png` — the silhouette keeps the right-hand white
-  fade off Chris. Match its framing to both wide photos when changing crops.
-  On phones the fade runs down from the top behind the statistics.
-- `images/*-2026.webp` — the six 960×540 video thumbnails. Each is a local
-  copy of the corresponding video's YouTube `maxresdefault.jpg`. When
-  replacing a film, update the watch link, accessible name, image and
-  runtime together with the upload date and view count. Counts are rounded
-  snapshots from the public YouTube watch pages on December 12, 2026.
-  The strip positions in `unfold` assume six films.
-- `images/poster-tall-800.jpg`, `images/poster-tall-1170.jpg` — the upright
-  crop for phones and narrow windows. Drawing it at 126% of the window width
-  moves Chris to the right of the name. The credits sit centred at the foot.
-- `images/chris-hall-2026-600.jpg`, `images/chris-hall-2026.jpg` — the info box
-  portrait. All the photographs are crops of the August 2026 portrait by
-  Oliver Covrett and carry only his credit in their metadata.
-- `fonts/source-serif-4.woff2` and `fonts/source-serif-4-italic.woff2` supply
-  the name, statistics, location and profile typography.
-- `fonts/source-sans-3.woff2` supplies the labels, credits and tables. Jessica
-  Livingston and Carolynn Levy share a line above the podcast title.
-
-The wide photograph puts Chris at the horizontal centre. The name scales to
-fit between the left margin and his sleeve, and the credits sit on the other
-side. In squarer windows the name moves up beside his face and the credits
-move below him.
-
-The summary floats right on wide screens. At 720px and below the portrait
-sits between the opening paragraphs, the summary table follows the intro,
-and the client lists stack.
+- `images/chris-hall-2026-600.jpg` and `images/chris-hall-2026.jpg` are
+  the profile portrait and its enlarged view.
+- `images/chris-hall-seated-small.webp` and `images/chris-hall-seated.webp`
+  are the client timeline portrait and its enlarged view.
+- View poster opens the wide or upright photograph with linked credits,
+  the three career statistics and the name on the left. Keep the wide
+  photo and its mask aligned. The upright view anchors the image at the
+  left edge and uses 126% width to place Chris to the right of his name.
+  Source Serif 4 and Source Sans 3 provide the poster type.
+- The six video thumbnails in `images/*-2026.webp` are local copies of
+  the YouTube thumbnails. Keep the accessible title, thumbnail, link,
+  runtime, date and view count together when replacing an episode.
+  The rounded counts reflect December 12, 2026.
 
 Facts on the page come from Chris's LinkedIn profile and his own statements.
 Keep these exact when editing:
@@ -78,13 +45,9 @@ Keep these exact when editing:
 - The Y Combinator YouTube subscriber figure is rounded from the channel page;
   re-check it before changing the wording.
 
-The poster photograph has a responsive, high-priority preload for each of its
-two crops; keep each `imagesrcset` and `media` synchronized with the matching
-`<source>` or `<img>`.
-
 ## Contact and delivery
 
-Contact on the cover and Write a message in the article open `/contact/`.
+Contact Chris in the header and write to Chris in the article open `/contact/`.
 The direct email link works without JavaScript. With `data-email-draft`
 on the form, the button opens the visitor’s mail app with the message
 pre-filled. The text stays on the page and the browser sends no form
@@ -117,9 +80,9 @@ python3 -m http.server 8874 --bind 127.0.0.1
 Open <http://127.0.0.1:8874/>. There is no install or build step. Check the
 page at narrow phone, tablet, laptop, and ultrawide sizes (320px through
 1920px, both sides of 720px, upright and landscape) and at 200–400% zoom.
-On the poster, check that the name stays on the wall to his left and the
-credits stay readable. Scroll slowly through both transitions in both
-directions. Try both jump links, Tab through the six films and Shift+Tab
-back from the article. Repeat with reduced motion. In the article, check the info
-box, both tables, horizontal overflow, keyboard focus on links, and that every
-in-page link lands on its section.
+Check the article at normal and reduced motion settings. Try the contents
+links, article search, both client views, the Years sort in both directions,
+the photo and poster dialogs, and keyboard navigation through all six films.
+Verify the poster on upright and landscape phones. Check that each in-page
+link has a target, and that the article, client history and contact links
+remain available with scripting disabled.

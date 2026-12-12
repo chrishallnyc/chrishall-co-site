@@ -3,755 +3,557 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" as="image" type="image/jpeg" fetchpriority="high" media="not all and (max-aspect-ratio: 4/5)"
-  imagesrcset="images/poster-waist-1600.jpg 1600w, images/poster-waist-2400.jpg 2400w" imagesizes="max(100vw, 160vh)">
-<link rel="preload" as="image" type="image/jpeg" fetchpriority="high" media="(max-aspect-ratio: 4/5)"
-  imagesrcset="images/poster-tall-800.jpg 800w, images/poster-tall-1170.jpg 1170w" imagesizes="126vw">
-<link rel="preload" as="font" type="font/woff2" href="fonts/source-serif-4.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/source-sans-3.woff2" crossorigin>
 <title>Chris Hall — Executive Producer &amp; Founder, Hall Media</title>
-<meta name="description" content="Video and podcasts for investors and founders. Senior Video Producer at Y Combinator.">
+<meta name="description" content="Chris Hall is Senior Video Producer at Y Combinator and the founder of Hall Media. Explore his work, biography and client timeline.">
 <link rel="canonical" href="https://chall.net/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ee'/%3E%3Cg stroke='%2318181c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 5v22'/%3E%3Cpath d='M10 9h7'/%3E%3Cpath d='M10 16h10'/%3E%3Cpath d='M10 23h7'/%3E%3C/g%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chris Hall — Executive Producer &amp; Founder, Hall Media">
-<meta property="og:description" content="Video and podcasts for investors and founders. Senior Video Producer at Y Combinator.">
+<meta property="og:description" content="Chris Hall is Senior Video Producer at Y Combinator and the founder of Hall Media. Explore his work, biography and client timeline.">
 <meta property="og:url" content="https://chall.net/">
 <meta property="og:image" content="https://chall.net/chris-og.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1062">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chris Hall — Executive Producer &amp; Founder, Hall Media">
-<meta name="twitter:description" content="Video and podcasts for investors and founders. Senior Video Producer at Y Combinator.">
+<meta name="twitter:description" content="Chris Hall is Senior Video Producer at Y Combinator and the founder of Hall Media. Explore his work, biography and client timeline.">
 <meta name="twitter:image" content="https://chall.net/chris-og.jpg">
-<meta name="theme-color" content="#e9e5d9">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" as="image" href="images/chris-hall-2026-600.jpg" fetchpriority="high">
+<script defer src="profile.js"></script>
 <style>
-/* Poster, recent work and article. */
-:root { --text:#202122; --sub:#54595d; --link:#3366cc; --line:#a2a9b1; --soft:#c8ccd1; --box:#f8f9fa; --head:#eaecf0; }
+/* Article typography */
+:root { color-scheme: light; --ink: #202122; --link: #36c; --line: #a2a9b1; --hair: #c8ccd1; --pale: #f8f9fa; --mid: #eaecf0; --muted: #54595d; --book: "Linux Libertine",Georgia,"Times New Roman",serif; --ui: -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; }
 * { box-sizing: border-box; }
-html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--text); font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.6; }
-a { color: var(--link); text-decoration: none; }
-a:hover { text-decoration: underline; }
-a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+body { margin: 0; color: var(--ink); font: 16px/1.6 var(--ui); -webkit-text-size-adjust: 100%; }
+button,input,textarea { font: inherit; color: inherit; }
+button { border: 0; padding: 0; cursor: pointer; background: none; }
+a,button { color: var(--link); text-decoration: none; }
+a:hover,button:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.posterlink,.field,.inquire,.brand,.mast,.heading,.toc-heading,footer,dialog header { display: flex; align-items: center; }
+.mast svg:not(.brand svg),.posterlink svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#reader { width: 100%; container-type: inline-size; }
 
-/* ---------- Stage one: the poster ---------- */
-@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400 700; src: url(fonts/source-serif-4.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400 700; src: url(fonts/source-serif-4-italic.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; src: url(fonts/source-sans-3.woff2) format("woff2"); font-display: swap; }
-:root { --peek: 86px; --wall: #e9e5d9; --ink-poster: #17130f;
-  /* The photograph always covers the window, so its drawn width is the larger of these. */
-  --imgw: max(100vw, 160vh); }
+/* Masthead and article search */
+.mast,.layout { max-width: 1340px; margin-inline: auto; padding-inline: 4%; }
+.mast { gap: 28px; min-height: 88px; }
+.brand { flex: 0 0 202px; gap: 7px; letter-spacing: -.025em; color: #121315; font: small-caps 30px/1 Georgia,serif; }
+.brand span { transform: translateY(-1px); }
+.brand:hover,.enlarge:hover { text-decoration: none; }
+.finder { position: relative; flex: 1; max-width: 480px; z-index: 3; }
+.field { border: 1px solid #8c949c; border-radius: 2px; height: 35px; font-size: 14px; padding-left: 10px; gap: 8px; background: white; }
+.field svg { color: #54595d; }
+.field input { border: none; width: 0; flex: 1; outline: none; padding: 0; background: white; line-height: 30px; }
+.field:focus-within { border-color: #36c; box-shadow: inset 0 0 0 1px #36c; }
+.field button { padding: 0 13px; height: 100%; background: var(--pale); color: var(--ink); border-left: 1px solid var(--line); font-weight: 600; }
+.field button:hover { background: var(--mid); text-decoration: none; }
+#matches { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; max-height: 49vh; overflow: auto; box-shadow: 0 3px 9px #0002; background: white; font-size: 14px; border: 1px solid var(--line); border-top: none; }
+#matches>* { display: block; width: 100%; text-align: left; padding: 9px 14px; }
+#matches button:hover,#matches button:focus { background: #eaf3ff; outline-offset: -2px; }
+#matches small { display: block; color: #54595d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.inquire { gap: 7px; white-space: nowrap; font-size: 15px; margin-left: auto; font-weight: 500; }
 
-.poster { position: sticky; top: 0; z-index: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--wall); color: var(--ink-poster); }
-.poster .art { --crop: 50% 42%; position: absolute; inset: 0; }
-.poster .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--crop); }
-/* Keep the light on the wall. The silhouette and the photo share the same crop. */
-.poster picture::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .78;
-  background: linear-gradient(to right, transparent 57%, rgb(255 254 251 / 72%) 69%, #fff 100%); }
-@supports (mask-composite: subtract) {
-  .poster picture::after {
-    mask: linear-gradient(#000, #000 var(--fade-start, 100%), transparent var(--fade-end, 100%)),
-          url(images/poster-waist-mask.png) var(--crop) / cover no-repeat;
-    mask-composite: subtract;
-  }
-}
-/* Align Hall with the last line of the credits. Chris spans about 2.25em and
-   the left sleeve reaches 12% of the photograph's width from its centre. */
-.poster .name { position: absolute; left: max(6vw, 34vw - 48svh); bottom: calc(var(--peek) + 4.6vh - .17em); margin: 0; mix-blend-mode: multiply; opacity: .93;
-  font: 500 min(21svh, (41vw - var(--imgw) * .12) / 2.28)/.84 "Source Serif 4", Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
-.poster .name span { display: block; }
-.poster .highlights, .poster .credits { position: absolute; left: calc(50vw + var(--imgw) * .185); right: 2.5vw; }
-.poster ul { margin: 0; padding: 0; list-style: none; }
-.poster .highlights { top: 5.5svh; }
-.poster .tagline { margin: 0; border-bottom: 2px solid; padding-bottom: 1.65svh;
-  font: 730 min(1.88vw, 3.9svh)/1.15 "Source Sans 3", "Helvetica Neue", Arial, sans-serif; letter-spacing: .094em; text-transform: uppercase; }
-.poster .stats { display: grid; grid-template-columns: max-content 1fr; align-items: center; column-gap: 1.5vw;
-  font: 595 clamp(14px, 1.44vw, min(27px, 3.6svh))/1.2 "Source Sans 3", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.012em; }
-.poster .stats li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; padding: 1.5svh 0; }
-.poster .stats li + li { border-top: 1px solid rgb(23 19 15 / 37%); }
-.poster .stats strong { font: 590 min(5vw, 9svh)/.95 "Source Serif 4", Georgia, serif;
-  font-variation-settings: "opsz" 52; font-variant-numeric: lining-nums; letter-spacing: -.025em; }
-.poster .stats span { display: block; text-wrap: balance; }
-.poster .credits { bottom: calc(var(--peek) + 4.6vh);
-  color: #12100e; font: 515 clamp(15px, (47.5vw - var(--imgw) * .185) / 21, min(29px, 3.6svh))/1.36 "Source Sans 3", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.012em; }
-.poster .credits li { text-wrap: balance; }
-.poster .credits li + li { margin-top: .58em; }
-.poster .credits li:last-child { font: italic 1.09em/1.2 Georgia, serif; letter-spacing: 0; }
-.poster .credits b, .poster .credits a { font-weight: 715; white-space: nowrap; }
-.poster .credits { --credit-hover: #005887; }
-.poster .credits a {
-  color: inherit; outline-color: currentColor;
-  text-decoration: underline 1px; text-underline-offset: .18em;
-  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
-}
-.poster .credits a:is(:hover, :focus-visible, :active) {
-  color: var(--credit-hover); text-decoration-color: currentColor;
-  text-decoration-thickness: .08em;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .poster .credits a { transition: color .15s, text-decoration-color .15s; }
-}
-.poster .credits .staff-role { font-weight: inherit; white-space: normal; }
-.poster .shade { position: absolute; inset: 0; background: #0c0b09; opacity: 0; pointer-events: none; }
-/* On wide screens keep some wall above his head. */
-@media (min-aspect-ratio: 2/1) {
-  .poster .art { --crop: 50% calc(6svh - 8.75vw); }
-}
-/* In squarer windows put the name between the palm and his face, above the credits. */
-@media (max-aspect-ratio: 5/4) {
-  .poster .credits { --credit-hover: #ffdfa1; }
-  .poster picture::after { --fade-start: 36%; --fade-end: 59%; }
-  .poster .name { top: 15%; bottom: auto; left: max(6vw, 50vw - var(--imgw) * .27); font-size: min(13vw, 13.75svh); }
-  .poster .highlights { top: 5%; left: 64vw; right: 3vw; }
-  .poster .tagline { font-size: 2.35vw; }
-  .poster .stats { font-size: clamp(12px, 1.7vw, 21px); }
-  .poster .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--peek) + 44svh); background: linear-gradient(to top, rgba(12,11,9,.9) 34%, rgba(12,11,9,.6) calc(var(--peek) + 32svh), rgba(12,11,9,0)); }
-  .poster .credits { left: 4vw; right: 4vw; bottom: calc(var(--peek) + 3vh); text-align: center; color: white; text-shadow: 0 1px 4px #000; font-size: clamp(14px, min(4.5vw, 2.35svh), 25px); }
-}
-/* The side column is too narrow for two columns at high zoom. */
-@media (min-aspect-ratio: 4001/5000) and (max-width: 700px) {
-  .poster .highlights { top: 4%; left: 69vw; right: 2vw; }
-  .poster .tagline { font-size: max(12px, 2.1vw); padding-bottom: 1svh; }
-  .poster .stats { display: block; font-size: 12px; }
-  .poster .stats li { display: block; padding: 1svh 0; line-height: 1.12; text-wrap: balance; }
-  .poster .stats strong { font-size: 1.35em; }
-  .poster .stats span { display: inline; }
-}
-/* Hide the credits when there is too little height to clear his face. */
-@media (max-aspect-ratio: 5/4) and (min-aspect-ratio: 4001/5000) and (max-height: 640px),
-       (max-aspect-ratio: 4/5) and (max-height: 460px) {
-  .poster .credits, .poster .art::after { display: none; }
-}
-/* Anchor the upright crop at the left edge to leave the wall clear for both lines. */
-@media (max-aspect-ratio: 4/5) {
-  .poster .art img { width: 126%; object-position: 50% 34%; }
-  .poster picture::after { mask: none; background: linear-gradient(#fff, rgb(255 254 251 / 78%) 12%, transparent 20%); }
-  .poster .name { left: 6vw; top: clamp(110px, 10% + 18vw, 21.5%); font-size: min(19vw, 14svh); }
-  .poster .highlights { top: 2.25svh; left: 4vw; right: 4vw; text-align: center; }
-  .poster .tagline { font-size: min(4.3vw, 2.5svh); border-width: 1.5px; padding-bottom: .8svh; margin-bottom: 1svh; }
-  .poster .stats { grid-template-columns: 1fr 1.5fr 1.2fr; column-gap: 0; align-items: stretch; font-size: clamp(12px, 3.5vw, 2svh); }
-  .poster .stats li { display: block; grid-column: auto; padding: 0 1vw; }
-  .poster .stats li + li { border-top: 0; border-left: 1px solid rgb(23 19 15 / 37%); }
-  .poster .stats strong { display: block; font-size: min(9vw, 6svh); margin-bottom: .15em; }
-}
-/* Leave clearance for the name and figures on short screens. */
-@media (max-height: 620px) {
-  .poster .credits { line-height: 1.28; }
-  .poster .credits li + li { margin-top: .4em; }
-}
-/* Tighten the rows on short or ultrawide displays. */
-@media (min-aspect-ratio: 5001/4000) and (max-height: 700px),
-       (min-aspect-ratio: 21/10) and (max-height: 880px) {
-  .poster .highlights { top: 4svh; }
-  .poster .tagline { padding-bottom: 1svh; letter-spacing: .065em; }
-  .poster .stats li { padding-block: .65svh; }
-}
-@media (min-aspect-ratio: 5001/4000) and (max-height: 560px) {
-  :root { --peek: 60px; }
-  .poster .credits { display: none; }
-}
-@media (max-width: 700px) and (max-height: 220px) {
-  :root { --peek: 44px; }
-  .poster .stats { font-size: 11px; }
-  .poster .stats strong { font-size: 1.15em; }
-  .poster .stats li { padding-block: .4svh; }
-}
+/* Contents and biography */
+.inquire svg { width: 19px !important; height: 19px !important; }
+.layout { display: grid; grid-template-columns: 202px minmax(0,1fr); gap: 28px; padding-bottom: 34px; }
+#toc { font-size: 14px; line-height: 1.4; align-self: start; position: sticky; top: 13px; padding-right: 16px; max-height: calc(100dvh - 30px); overflow: auto; }
+.toc-heading { gap: 12px; border-bottom: 1px solid var(--mid); height: 51px; }
+.toc-heading button { color: #54595d; font-size: 12px; padding: 2px 7px; background: var(--mid); border-radius: 2px; }
+#outline { padding-top: 10px; }
+#outline a { display: block; padding-block: 5px; }
+#outline .here { font-weight: 650; color: #202122; }
+#outline .sub { padding-left: 18px; }
+#outline .sub a { padding-block: 4px; }
+.heading,.toc-heading { margin-bottom: 0; }
+.heading { border-bottom: 1px solid var(--line); min-height: 51px; gap: 18px; justify-content: space-between; }
+h1 { font: 400 36px/1.21 var(--book); letter-spacing: -.025em; margin: 0; }
+.posterlink { gap: 5px; font-size: 14px; color: var(--link); }
+.jump { display: none; }
+.article { font-family: Arial,Helvetica,sans-serif; font-size: 16.5px; line-height: 1.61; color: var(--ink); }
+.ambox { background: #fbfbfb; border: 1px solid var(--hair); border-left: 7px solid #36c; display: flex; gap: 10px; align-items: center; font-size: 14.5px; line-height: 1.5; padding: 10px 13px; margin: 17px 0 21px; }
+.ambox svg { flex-shrink: 0; }
+.article p { margin: 0 0 .85em; }
+.ambox p { margin: 0; }
+.ambox a { white-space: nowrap; }
+.article h2 { border-bottom: 1px solid var(--line); font: 400 26px/1.32 var(--book); letter-spacing: -.012em; margin: 1.12em 0 .45em; padding: 0 0 3px; overflow: hidden; }
+.article h3 { font-size: 1.18em; line-height: 1.39; margin: 1.02em 0 .3em; }
+.article :is(h2,h3),.mast,[id^=ref],#radars,#principles { scroll-margin-top: 20px; }
+sup { font-size: .72em; line-height: 1; margin-left: 1px; }
+.edit { font: 400 13px/1 var(--ui); margin-left: 12px; color: #54595d; white-space: nowrap; letter-spacing: normal; }
+.infobox { margin: 2px 0 20px 30px; float: right; clear: right; border: 1px solid var(--line); width: 306px; background: var(--pale); font: 14px/1.45 Arial,sans-serif; padding: 6px; }
+.article .infobox h2 { border: none; padding: 0; margin: 0 0 6px; text-align: center; font: 700 18px/1.4 Arial,sans-serif; }
+figure { margin: 0; }
+.enlarge { display: block; width: 100%; cursor: zoom-in; position: relative; overflow: hidden; }
+.enlarge img { display: block; width: 100%; height: auto; }
+.infobox img { aspect-ratio: 1/1.08; object-fit: cover; object-position: 50% 19%; }
+.enlarge:after { content: "⤢"; position: absolute; bottom: 0; right: 0; color: #36c; background: #fffffff5; font: 18px/24px Arial,sans-serif; width: 24px; opacity: 0; }
+.enlarge:is(:hover,:focus-visible):after { opacity: 1; }
+.infobox figcaption { text-align: center; font-size: 13px; padding: 5px 0; }
+.figures { display: flex; padding: 11px 0; margin: 0 2px 7px; border-block: 1px solid var(--hair); font-size: 12px; text-align: center; line-height: 1.25; }
+.figures div { flex: 1; }
+.figures div+div { border-left: 1px solid var(--hair); }
+.figures b { display: block; font: 400 25px/1.08 var(--book); margin-bottom: 3px; }
+.infobox table,.wikitable { width: 100%; border-collapse: collapse; }
+.infobox th,.infobox td { padding: 5px; text-align: left; vertical-align: top; }
 
-.poster .contact-link {
-  position: absolute; left: calc(50vw + var(--imgw) * .185); bottom: max(18px, env(safe-area-inset-bottom));
-  display: inline-flex; align-items: center; justify-content: center; gap: 1.14em;
-  font: 550 clamp(16px, 1.14vw, 22px)/1 "Source Sans 3", sans-serif; min-height: 48px;
-  padding: .8em 1.35em; color: #fffefa; background: #122b40; border-radius: 4px;
-}
-.poster .contact-link svg { width: .81em; height: .81em; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
-.poster .contact-link:hover { text-decoration: none; background: #234661; }
-.poster .contact-link:focus-visible { outline: 2px solid currentColor; box-shadow: 0 0 0 5px #122b40; }
-@media (max-aspect-ratio: 5/4) {
-  .poster .contact-link { left: auto; right: 4vw; bottom: max(12px, env(safe-area-inset-bottom));
-    background: #fffdf6; color: #122b40; min-height: 44px; font-size: 16px; padding: .7em 1.1em; gap: .65em; }
-  .poster .contact-link:hover { background: #eee8db; }
-}
-@media (max-height: 560px) {
-  .poster .contact-link { left: auto; right: 4vw; bottom: 7px; min-height: 44px; }
-}
-@media (max-width: 350px) {
-  .poster .contact-link { padding-inline: .78em; }
-}
-@media (max-height: 220px) {
-  .poster .contact-link { bottom: 2px; }
-  .poster .highlights { top: 2svh; }
-}
-
-/* ---------- Stage two: recent work ---------- */
-.work, .sheet { position: relative; border-radius: 22px 22px 0 0; }
-.work { background: #141311; color: #fbf8f2; padding-bottom: var(--peek); overflow: clip; }
-.reel { position: relative; width: min(88%, max(900px, 142svh), 1540px); margin: auto; container-type: inline-size; }
-.program { --gutter: 2cqw; --gap: clamp(14px, 3.5svh, 36px);
-  --head: clamp(96px, 15svh, 168px);
-  padding-bottom: clamp(28px, 5svh, 72px); }
-.program header { display: flex; align-items: center; height: var(--peek); }
-.program h2 { margin: .19em 0 0; font: 500 clamp(22px, 7.5cqw, 44px)/1 "Source Serif 4", Georgia, serif; letter-spacing: -.025em; transform-origin: left center; }
-.work a { color: inherit; outline-color: #ff8649; }
-.work-jump { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); left: calc(max(6vw, 34vw - 48svh) - 9px);
-  display: grid; place-items: center; width: 56px; height: 52px; color: var(--ink-poster); outline-color: currentColor; }
-.work-jump svg { width: 26px; height: 31px; }
-@media (max-aspect-ratio: 5/4) {
-  .work-jump { left: calc(50% - 28px); bottom: max(8px, env(safe-area-inset-bottom)); color: #fffdf9; }
-  .work-jump svg { width: 20px; height: 26px; }
-}
-@media (max-height: 300px) {
-  .work-jump { bottom: 0; height: 44px; }
-  .work-jump svg { width: 16px; height: 20px; }
-}
-.films { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap) var(--gutter);
-  margin: calc(var(--head) - var(--peek)) 0 0; padding: 0; list-style: none; }
-.films a { display: block; scroll-margin-block: 32px; }
+.infobox th { width: 7em; }
+.infobox .plain { list-style: none; padding: 0; margin: 0; }
+.infobox small { font-size: 12.5px; line-height: 1.42; display: block; color: var(--muted); }
+.infobox .plain li+li { margin-top: 7px; }
+/* Work and client credits */
+.full { clear: both; }
+.films { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px 12px; list-style: none; margin: 16px 0 32px; padding: 0; }
+.films li { border: 1px solid var(--hair); padding: 4px; background: var(--pale); }
+.films img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
+.films a { display: block; }
+.caption { display: grid; grid-template-columns: 1fr auto; column-gap: 6px; align-items: baseline; font: 500 16px/1.3 var(--ui); padding: 7px 6px 5px; }
+.caption>time,.film-stats { font-size: 13px; color: var(--muted); font-weight: 400; }
+.film-stats { grid-column: 1/-1; margin-top: 3px; }
 .films a:hover { text-decoration: none; }
-.films img { width: 100%; height: auto; display: block; border-radius: 4px; }
-.caption { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .28em .55em; padding-top: .65em;
-  font: 570 clamp(15px, 1.6cqw, 24px)/1.2 "Source Sans 3", sans-serif; letter-spacing: -.025em; }
-.caption::before { content: ""; width: .52em; height: .61em; background: #ff8042; clip-path: polygon(0 0,100% 50%,0 100%); }
-.film-stats { grid-column: 2 / -1; color: #c6c2bb; font: 450 clamp(12px, 1.22cqw, 17px)/1.3 "Source Sans 3", sans-serif; letter-spacing: -.01em; }
-.caption > time { color: #bab6af; font: 500 max(12px, .72em)/1.2 "SFMono-Regular", Menlo, monospace; letter-spacing: .01em; }
-.films a:is(:hover,:focus-visible) .caption { color: #ff915b; }
-@media (max-aspect-ratio: 9/10), (max-width: 760px) {
-  .reel { width: min(91%, 1080px); }
-  .program { --gutter: 3cqw; --gap: clamp(16px, 3.7svh, 36px); --head: max(96px, 13svh); }
-  .films { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .caption { font-size: clamp(13px, 3.8cqw, 20px); column-gap: .35em; }
-  .film-stats { font-size: clamp(11.5px, 3.3cqw, 15px); }
+.films a:hover .caption { text-decoration: underline; }
+.selected { position: relative; }
+.switch { position: absolute; right: 0; top: 3px; display: flex; align-items: center; gap: 17px; font: 14px/1.9 var(--ui); }
+.switch button[aria-pressed=true] { color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
+.wikitable { font: 15.5px/1.52 Arial,sans-serif; background: var(--pale); }
+.wikitable th,.wikitable td { border: 1px solid var(--line); padding: 8px 13px; text-align: left; vertical-align: baseline; }
+.wikitable th { background: #eaecf0; }
+.wikitable th:first-child { width: 175px; }
+.wikitable td.yr { white-space: nowrap; }
+.wikitable tbody th[scope=row] { font-weight: 400; font-variant-numeric: tabular-nums; background: #f1f3f5; }
+.clients { margin: 16px 0 15px; }
+.clients tbody tr:nth-child(even) { background: #fff; }
+.clients tr:hover td,.clients tr:hover th[scope=row] { background: #eaf3ff; }
+#sort { display: flex; justify-content: space-between; align-items: center; width: 100%; color: inherit; }
+#sort span { font: 18px/1 var(--ui); }
+.one { display: inline; }
+.one+.sep { color: #788492; font-weight: 700; padding: 0 4px; }
+.detail { color: var(--muted); font-size: .93em; }
+.detail:before { content: "·"; margin: 0 .45em 0 .22em; }
+#timeline { display: grid; grid-template-columns: minmax(0,1fr) 26%; gap: 34px; margin: 21px 0 16px; }
+.line { margin: 0; padding: 0; list-style: none; }
+.line li { display: grid; grid-template-columns: 152px 1fr; position: relative; line-height: 1.42; padding: 10px 0; }
+.line li:first-child { padding-top: 3px; }
+.line li:first-child:after { top: 10px; }
+.line li:before { content: ""; position: absolute; left: 134px; top: 0; bottom: 0; border-left: 1px solid #adbdd5; }
+.line li:first-child:before { top: 13px; }
+.line li:nth-last-child(2):before { bottom: auto; height: 22px; }
+.line li:after { content: ""; position: absolute; left: 130px; top: 17px; width: 7px; height: 7px; border: 1px solid #5b7fb9; border-radius: 100%; box-shadow: 0 0 0 3px #fff; background: white; }
+.line li:nth-child(-n+2):after { background: #36c; border-color: #36c; }
+.when { font-size: 14px; line-height: 23px; font-variant-numeric: tabular-nums; color: #54595d; }
+.line li div { padding-left: 9px; }
+.line .detail { display: block; font-size: 14px; line-height: 1.5; }
+.line .detail:before { display: none; }
+.line .one:has(sup) .detail { display: inline; margin-right: 2px; }
+.line .one:has(sup)>a { display: block; }
+.portrait { align-self: start; border: 1px solid var(--hair); padding: 4px; background: var(--pale); }
+.portrait figcaption { font-size: 13.5px; line-height: 1.45; padding: 7px 4px 4px; }
+.portrait img { aspect-ratio: 2/3; object-fit: cover; }
+.tables { display: flex; }
+.tables .wikitable { width: 50%; }
+.tables .wikitable+.wikitable { margin-left: -1px; }
+.tables .wikitable th:first-child { width: 74%; }
+.refs,.article>ul { padding-left: 1.6em; margin: 10px 0; }
+.refs { font-size: 14.5px; }
+.refs li { margin: 4px 0; }
+
+.cats { background: var(--pale); border: 1px solid var(--line); padding: 8px 13px; margin: 28px 0 15px; font-size: 14px; }
+.cats a { display: inline-block; padding: 0 9px; line-height: 1.15; }
+.cats a+a { border-left: 1px solid var(--line); }
+footer { border-top: 1px solid var(--hair); padding-top: 14px; justify-content: space-between; font-size: 14px; margin-top: 24px; }
+
+/* Responsive article layout */
+@container (min-width:1340px) {
+  .mast,.layout { padding-inline: 54px; }
 }
-@media (max-width: 380px) {
-  .caption { grid-template-columns: 1fr auto; font-size: 12.5px; }
-  .caption::before { display: none; }
-  .caption > time { font-size: 11px; }
-  .film-stats { grid-column: 1 / -1; font-size: 11px; }
+@container (max-width:1160px) {
+  .mast,.layout { padding-inline: 3%; gap: 23px; }
+  .layout { grid-template-columns: 171px minmax(0,1fr); }
+  .brand { flex-basis: 171px; font-size: 27px; }
+  #toc { padding-right: 0; font-size: 13.5px; }
+  .infobox { width: 285px; margin-left: 23px; }
+  .article { font-size: 16px; }
+  .caption { font-size: 15px; }
 }
-@media (max-height: 560px) {
-  .program { --head: calc(var(--peek) + 18px); }
-  .program h2 { font-size: min(28px, 7.5cqw); }
+@container (max-width:1000px) {
+  .layout { display: block; }
+  #toc { display: none; }
+  .brand { flex: 0 0 auto; }
+  .mast { min-height: 74px; }
+  .jump { display: flex; gap: 22px; flex-wrap: wrap; font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--hair); }
+  .ambox { margin-top: 15px; }
+  .films { gap: 10px; }
+  .caption { padding: 6px 3px 4px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  .work-jump svg { transition: transform 240ms ease; }
-  .work-jump:is(:hover, :focus-visible) svg { transform: translateY(4px); }
-  .films img { transition: transform 280ms cubic-bezier(.2,.65,.35,1); }
-  .films a:is(:hover,:focus-visible) img { transform: translateY(-3px); }
+@container (max-width:760px) {
+  .field button { display: none; }
+  .mast { gap: 18px; }
+  .mast,.layout { padding-inline: 4%; }
+  .infobox { width: 250px; margin-left: 16px; }
+  .infobox th { width: 6em; }
+  .infobox { font-size: 13px; }
+  .infobox td { overflow-wrap: anywhere; }
+  .caption { font-size: 14px; }
+  .caption>time,.film-stats { font-size: 12px; }
+  .films { grid-template-columns: 1fr 1fr; }
+  .wikitable th:first-child { width: 134px; }
+  #timeline { gap: 18px; }
+  .line li { grid-template-columns: 136px 1fr; }
+  .line li:after { left: 119px; }
+  .line li:before { left: 123px; }
+  .line li div { padding-left: 4px; }
+  .line .when { font-size: 13px; }
 }
-
-/* As the gallery rises over the poster, its contact strip opens into a grid. */
-@supports (animation-timeline: scroll()) and (width: 1cqw) {
-  @media (prefers-reduced-motion: no-preference) {
-    .program { --scale: .22; --step: 7.6cqw; --right: max(5cqw, 40px); --half-frame: 1.98cqw; }
-    .films li { --col: 0; --row: 0; --slot: calc(6 - var(--row) * 3 - var(--col)); transform-origin: top left; }
-    .films li:nth-child(3n + 2) { --col: 1; }
-    .films li:nth-child(3n) { --col: 2; }
-    .films li:nth-child(n + 4) { --row: 1; }
-    @media (max-aspect-ratio: 9/10), (max-width: 760px) {
-      /* On phones, start with three legible stills. The rest enter below them. */
-      .program { --scale: .25; --step: 13cqw; --right: max(7cqw, 32px); --half-frame: 3.41cqw; }
-      .films li { --slot: calc(3 - var(--row) * 2 - var(--col)); }
-      .films li:nth-child(odd) { --col: 0; }
-      .films li:nth-child(even) { --col: 1; }
-      .films li:nth-child(n + 3) { --row: 1; }
-      .films li:nth-child(n + 5) { --row: 2; }
-      .films li:nth-child(n + 4) { --initial: 0; }
-    }
-    @media (min-width: 761px) and (max-aspect-ratio: 9/10) {
-      .program { --scale: .18; --half-frame: 2.46cqw; --step: 9.5cqw; }
-    }
-    @media (max-height: 560px) and (min-width: 761px) {
-      .program { --scale: .15; --step: 5.2cqw; --half-frame: 1.35cqw; }
-    }
-    .films li, .caption, .program h2 {
-      animation: unfold 1ms cubic-bezier(.3,.1,.23,1) both;
-      animation-timeline: scroll(root block); animation-range: 0 65svh;
-    }
-    /* Split the rows vertically before widening the frames. The strip slots count
-       from the right. The final row and column offsets are measured on each tile. */
-    @keyframes unfold {
-      from, 14% { transform: translate(
-        calc(100cqw - var(--right) - var(--slot) * var(--step) - var(--col) * (100% + var(--gutter))),
-        calc(var(--peek) / 2 - var(--half-frame) - var(--head) - var(--row) * (100% + var(--gap)))
-      ) scale(var(--scale)); }
-      14%, 28% { translate: 0 calc(clamp(38px, 8cqw, 56px) + var(--row) * var(--half-frame) * 2.3); }
-      from, 23% { opacity: var(--initial, 1); }
-      64% { opacity: 1; }
-    }
-    .caption { animation-name: develop; animation-range: 30svh 60svh; }
-    @keyframes develop { from { opacity: 0; transform: translateY(10px); } }
-    .program h2 { animation-name: enlarge; animation-range: 0 46svh; }
-    @keyframes enlarge { to { transform: translateY(calc((var(--head) - var(--peek)) / 2)) scale(1.45); } }
-    .work-jump, .poster .contact-link { animation: gone 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 9svh; }
-    /* Let Tab and Shift+Tab scroll the untransformed links into view. */
-    .films:has(:focus-visible) li, .films:has(:focus-visible) .caption { animation: none; }
-    .work { animation: square 1ms linear both; animation-timeline: scroll(root block); animation-range: 50svh 100svh; }
-    @keyframes square { to { border-radius: 0; } }
-
-    /* Follow the article itself, so the hand-off also works when the grid is taller than a screen. */
-    @supports (timeline-scope: --article) {
-      body { timeline-scope: --article; }
-      .sheet { view-timeline: --article block; }
-      .reel { animation: recede 1ms linear both; animation-timeline: --article; animation-range: entry 24% entry 100%; }
-      .reel:has(.films :focus-visible) { animation: none; }
-      @keyframes recede { to { transform: translateY(25svh) scale(.94); opacity: .25; } }
-      .grab { animation: gone 1ms linear both; animation-timeline: --article; animation-range: entry 62% entry 96%; }
-    }
-
-    /* The poster falls into shadow as the work comes into view. */
-    .poster .shade { animation: dim 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
-    .poster .name { animation: fade 1ms linear both; animation-timeline: scroll(root block); animation-range: 6svh 60svh; }
-    .poster .highlights, .poster .credits { animation: fade 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 34svh; }
-    /* Remove the links from hit testing and keyboard navigation once they fade out. */
-    .poster .credits { animation-name: gone; }
-    .poster { animation: away 1ms linear both; animation-timeline: scroll(root block); animation-range: calc(100svh - 1px) 100svh; }
-    @keyframes dim { to { opacity: .55; } }
-    @keyframes fade { to { opacity: 0; } }
-    @keyframes gone { to { opacity: 0; visibility: hidden; } }
-    @keyframes away { to { visibility: hidden; } }
-  }
-  /* With a mouse or trackpad there is room for depth as well: the camera pushes in on the
-     whole picture, lettering included. Touch screens keep to fades, which never stutter. */
-  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-    .poster .art { transform-origin: 50% 30%; animation: push 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
-    @keyframes push { to { transform: scale(1.085); } }
-  }
-}
-
-/* ---------- Stage three: the article ---------- */
-.sheet { margin-top: calc(-1 * var(--peek)); background: white; box-shadow: 0 -1px 0 rgb(0 0 0 / 10%), 0 -18px 44px rgb(0 0 0 / 20%); }
-/* The visible edge of the sheet is the cue that there is more: a grabber, and the article's own title. */
-.grab { position: absolute; left: 0; right: 0; top: 0; height: var(--peek); z-index: 2; display: block; border-radius: 22px 22px 0 0; }
-.grab:focus-visible { outline-offset: -4px; }
-
-@media (min-aspect-ratio: 5001/4000) and (max-height: 560px) { main#top { padding-top: 14px; } }
-main { max-width: 1048px; margin: 0 auto; padding: 26px max(44px, env(safe-area-inset-right, 0px)) 60px max(44px, env(safe-area-inset-left, 0px)); font-size: 1.0625rem; }
-h1 { margin: 0 0 18px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font: 500 1.8rem/1.3 "Source Serif 4", Georgia, serif; letter-spacing: -.025em; }
-
-.article p { margin: .5em 0 .9em; }
-.article h2 { margin: 1.2em 0 .35em; padding-bottom: 3px; border-bottom: 1px solid var(--line); font: 500 1.55rem/1.3 "Source Serif 4", Georgia, serif; }
-.article h3 { margin: 1em 0 .2em; font-size: 1.15rem; line-height: 1.4; font-weight: 700; }
-sup { font-size: 80%; line-height: 1; }
-.article ul, .article ol { margin: .3em 0 .8em 1.6em; padding: 0; }
-.article li { margin-bottom: .15em; }
-
-/* Notice */
-.ambox { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-left: 10px solid #36c; background: #fbfbfb; font-size: 15px; line-height: 1.5; }
-
-/* Info box */
-.infobox { float: right; clear: right; width: 300px; margin: 4px 0 16px 24px; border: 1px solid var(--line); background: var(--box); font-size: 14px; line-height: 1.5; padding: 4px; }
-.infobox h2 { margin: 0; padding: 4px 6px 6px; border: 0; text-align: center; font: 700 17.5px/1.5 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
-.infobox figure { margin: 0; }
-.infobox img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; background: #e6e3da; }
-.infobox figcaption { padding: 6px 6px 8px; text-align: center; font-size: 13px; }
-.infobox table { width: 100%; border-collapse: collapse; }
-.infobox th, .infobox td { padding: 4px 6px; text-align: left; vertical-align: top; }
-.infobox th { width: 7.2em; font-weight: 700; }
-.infobox .plain { list-style: none; margin: 0; padding: 0; }
-.infobox .plain li { margin: 0; }
-.infobox .plain li + li { margin-top: 7px; }
-.infobox .plain small { display: block; font-size: 12.5px; line-height: 1.35; color: var(--sub); }
-
-/* Tables */
-.wikitable { border-collapse: collapse; margin: .6em 0 1em; background: var(--box); border: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
-.wikitable th, .wikitable td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; vertical-align: top; }
-.wikitable th { background: var(--head); font-weight: 700; }
-.wikitable td.yr { white-space: nowrap; font-variant-numeric: tabular-nums; }
-/* A wide table is drawn as small tables side by side, so it can stack on a phone. */
-.tables { display: flex; align-items: flex-start; margin: .6em 0 1em; }
-.tables .wikitable { margin: 0; }
-.tables .wikitable + .wikitable { margin-left: -1px; }
-
-.refs { font-size: 14px; }
-footer { clear: both; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--soft); font-size: 13px; color: var(--sub); }
-
-@media (max-width: 720px) {
-  main { padding: 26px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
-  h1 { font-size: 1.7rem; }
-  .infobox { float: none; width: 100%; margin: 12px 0 16px; }
-  .infobox img { aspect-ratio: 1 / 1; }
-  .wikitable { font-size: 14.5px; }
+@container (max-width:665px) {
+  .mast { min-height: 62px; gap: 12px; border-bottom: 1px solid var(--hair); background: var(--pale); }
+  .mast,.layout { padding-inline: 18px; }
+  .brand { font-size: 24px; gap: 5px; }
+  .brand svg { width: 43px; height: 42px; }
+  .inquire { font-size: 14px; }
+  .finder { display: none; }
+  h1 { font-size: 32px; }
+  .heading { min-height: 62px; padding-top: 8px; }
+  .posterlink { font-size: 13px; }
+  .jump { gap: 0; justify-content: space-between; font-size: 13.5px; padding: 9px 0; }
+  .article { display: flex; flex-direction: column; font-size: 16px; line-height: 1.58; }
+  .article .lead { order: -2; margin-top: 16px; margin-bottom: 11px; }
+  .ambox { order: -1; font-size: 14px; line-height: 1.45; padding: 9px 11px; gap: 7px; border-left-width: 5px; margin: 0 0 15px; }
+  .ambox svg { display: none; }
+  .infobox { order: 0; float: none; width: min(100%,405px); margin: 0 auto 18px; font-size: 14px; }
+  .infobox img { aspect-ratio: 1.23; object-position: 50% 19%; }
+  .infobox th { width: 7.1em; }
+  .article h2 { font-size: 24px; margin: .83em 0 .42em; }
+  .article h3 { font-size: 18px; margin: .6em 0 .3em; }
+  .article>h2+h3 { margin-top: .2em; }
+  .edit { font-size: 13px; margin-left: 9px; }
+  .films { gap: 12px 8px; margin-bottom: 13px; }
+  .films li { min-width: 0; padding: 3px; }
+  .caption { display: block; font-size: 14px; }
+  .film-stats { display: block; font-size: 12px; }
+  .caption>time { position: absolute; right: 4px; top: calc(56.25cqw - 20px); line-height: 1.25; background: #131415ef; color: #fff; padding: 1px 4px; font-size: 11px; }
+  .films a { position: relative; container-type: inline-size; }
+  .switch { position: static; display: flex; width: 100%; gap: 20px; margin: 0 0 12px; }
+  .wikitable { font-size: 14px; }
+  .wikitable th,.wikitable td { padding: 8px; }
+  .clients { margin: 0 0 14px; }
+  .wikitable th:first-child { width: 111px; white-space: nowrap; }
+  .clients tbody th[scope=row] { font-size: 13px; }
+  .clients .detail { display: block; line-height: 1.4; margin-top: 3px; }
+  .detail:before { display: none; }
+  .one+.sep { padding: 0 1px; }
+  .clients .one:has(sup)>a { display: block; }
+  .clients .one:has(sup) .detail { display: inline; }
+  #timeline { display: block; margin: 14px 0; }
+  .portrait { display: none; }
+  .line li { padding: 10px 0 10px 21px; display: block; }
+  .line li:before { left: 5px; }
+  .line li:after { left: 1px; }
+  .line li div { padding: 0; }
+  .line li:first-child:after { top: 11px; }
+  .line li:nth-last-child(2):before { height: 23px; }
+  .when { display: block; line-height: 1.7; }
   .tables { display: block; }
-  .tables .wikitable { width: 100%; table-layout: fixed; }
-  .tables .wikitable + .wikitable { margin: -1px 0 0; }
-  .tables .wikitable .yr, .tables .wikitable th:last-child { width: 8.6em; }
-  .tables .more .head, .tables .pad { display: none; }
-  .article li { margin-bottom: .4em; }
-  .refs a, .article ul a, footer a, .infobox a, .ambox a { display: inline-block; padding: 6px 0; }
+  .tables .wikitable { width: 100%; }
+  .tables .wikitable+.wikitable { margin: -1px 0 0; }
+  .more .head { display: none; }
+  .article .refs { margin-top: 0; }
+  .article .refs li { margin-bottom: 7px; }
+  .cats { margin-top: 10px; }
+}
+@container (max-width:365px) {
+  .mast,.layout { padding-inline: 13px; }
+  .jump { font-size: 12px; }
+  .brand { font-size: 22px; }
+  .inquire { font-size: 13px; }
+  .wikitable th:first-child { width: 99px; }
+  .wikitable th,.wikitable td { padding: 6px; }
+  .clients tbody th[scope=row] { font-size: 12px; }
+  .caption { font-size: 13px; }
+  .film-stats { font-size: 11px; }
 }
 
-/* Portfolio typography and responsive layouts */
-.site{
- --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",Arial,sans-serif;
- --navy:#132b40;--brass:#927348;--paper:#fbfaf6;--text:var(--navy);--ink-poster:var(--navy);
- --link:#204761;--line:#b8b5aa;--sub:#435363;--soft:#d9d7cf;--peek:88px;
- font-family:var(--sans);color:var(--navy);
+/* Photo viewer and poster */
+dialog { color: var(--ink); padding: 0; border: 1px solid var(--line); border-radius: 3px; box-shadow: 0 16px 60px #0003; max-height: 93dvh; max-width: 94vw; }
+dialog::backdrop { background: #111923a8; }
+dialog header { padding: 4px 12px 4px 17px; background: #fff; justify-content: space-between; border-bottom: 1px solid var(--hair); position: sticky; top: 0; z-index: 3; font-size: 15px; }
+.close { font: 26px/1 var(--ui); height: 36px; width: 36px; color: #202122; }
+.photo img { display: block; max-width: 90vw; max-height: 78dvh; object-fit: contain; }
+.cover { width: min(90vw,calc((93dvh - 48px) * 1.6),1500px); container-type: inline-size; }
+.wall { background: url(images/poster-waist-1600.jpg) center/cover; position: relative; aspect-ratio: 1.6; color: #122b40; font-family: Arial,sans-serif; }
+.wall:before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,transparent 56%,#ffffffa8 70%,#fffffff5); }
+.wall .name,.highlights,.credits { position: absolute; }
+.wall .name { left: 5%; bottom: 10%; font: normal 13cqw/.88 Georgia,serif; letter-spacing: -.05em; }
+.wall .name small { display: block; font: 600 1.2cqw/1.2 Arial,sans-serif; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 1.2em; }
+.highlights,.credits { left: 69%; right: 3%; font-size: 1.42cqw; line-height: 1.28; margin: 0; padding: 0; list-style: none; }
+.tagline { font-size: 1.24cqw; font-weight: bold; letter-spacing: .15em; text-transform: uppercase; }
+.highlights { top: 7%; }
+.stats { margin: 0; padding: 0; }
+.stats li { display: grid; grid-template-columns: 12cqw 1fr; align-items: center; border-top: 1px solid #122b4059; padding: .9cqw 0; }
+.stats strong { font: normal 4.6cqw/1 Georgia,serif; letter-spacing: -.04em; }
+.credits { bottom: 9%; }
+.credits li+li { margin-top: .8em; }
+.credits a { color: inherit; font-weight: 700; }
+.credits li:last-child { font: italic 1.6cqw/1.3 Georgia,serif; }
+.people,.show { display: block; }
+@font-face { font-family: 'Source Serif'; src: url(fonts/source-serif-4.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Source Sans'; src: url(fonts/source-sans-3.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+.wall,.wall .name small { font-family: 'Source Sans',Arial,sans-serif; }
+.wall .name,.stats strong { font-family: 'Source Serif',Georgia,serif; font-weight: 480; letter-spacing: -.044em; font-variation-settings: "opsz" 55; }
+.wall .stats strong { font-variant-numeric: lining-nums; }
+.wall .name small { letter-spacing: .1em; }
+.wall a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: currentColor; text-decoration-thickness: .55px; }
+.wall a:hover { color: #386798; }
+@supports (mask-composite:subtract) {
+  .wall:before { mask: linear-gradient(black,black),url(images/poster-waist-mask.png) center/cover no-repeat; mask-composite: subtract; }
 }
-.poster picture::after { opacity: .87; background: linear-gradient(to right,transparent 55%,rgb(255 254 250 / 76%) 69%,#fff 100%); }
-.poster .art::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 31% 49% at 13% 60%,#fffdf565,transparent); pointer-events: none; }
-.poster .name{left:6.3vw;bottom:calc(var(--peek) + 6svh);opacity:1;mix-blend-mode:normal;z-index:1;color:#102a40;
- font:500 13.15vw/.838 var(--serif);letter-spacing:-.048em;font-variation-settings:"opsz" 60}
-.poster .name span { margin-left: -.038em; }
-.poster .name span+span { margin-left: -.028em; }
-.poster .name small,.poster .tagline{
- text-transform:uppercase;font:640 1.18vw/1.2 var(--sans);letter-spacing:.16em}
-.poster .name small { display: flex; align-items: center; gap: 1em; margin-bottom: 1.35em; }
-.poster .name small::before { content: ""; height: 2px; background: var(--brass); width: 3.1em; }
-.poster .highlights,.poster .credits { left: 68.5vw; right: 4.3vw; }
-.poster .highlights { top: 5.25svh; }
-.poster .tagline { display: flex; align-items: center; gap: 1.05em; border: 0; padding: 0; margin: 0 0 1.16svh; }
-.poster .tagline::after { content: ""; flex: 1; height: 1px; background: var(--brass); }
-.poster .stats { column-gap: 1.5vw; font: 510 1.42vw/1.12 var(--sans); letter-spacing: -.012em; }
-.poster .stats li { padding: 1.35svh 0; }
-.poster .stats li + li { border-color: #142c4145; }
-.poster .stats strong { font: 470 4.77vw/.98 var(--serif); letter-spacing: -.045em; font-variation-settings: "opsz" 53; font-variant-numeric: lining-nums; }
-.poster .stats span { text-wrap: balance; }
-.poster .credits { color: var(--navy); bottom: calc(var(--peek) + 5.6svh); }
-.poster .credits li,.poster .credits li:last-child { font: 470 1.21vw/1.19 var(--sans); letter-spacing: -.005em; text-wrap: balance; }
-.poster .credits li+li { margin-top: 1.79svh; }
-.poster .credits span { display: block; color: #334451; }
-@media (max-width:720px){
- .site { --peek: 65px; }
- .poster picture::after { background: linear-gradient(#fffefa 0%,#fffefacf 10%,transparent 23%); opacity: .9; }
- .poster .art::before { z-index: 0; background: radial-gradient(ellipse 44% 21% at 13% 29%,#fffef8aa,transparent); }
- .poster .art::after { background: linear-gradient(transparent,#0b1c2ead 25%,#08192be0 49%,#0c1c2df5); }
- .poster .highlights { top: 2.35svh; left: 4vw; right: 4vw; }
- .poster .tagline { font-size: 3.45vw; gap: 3.8vw; margin-bottom: 1.25svh; }
- .poster .tagline::before { content: ""; height: 1px; flex: 1; background: var(--brass); }
- .poster .stats { font-size: 3.69vw; column-gap: 0; line-height: 1.1; }
- .poster .stats strong { font-size: 10.1vw; line-height: 1; }
- .poster .stats li { padding: 0 .9vw; }
- .poster .name { left: 5.4vw; top: 19.4svh; bottom: auto; font-size: 19.66vw; line-height: .86; }
- .poster .name small { font-size: 2.84vw; letter-spacing: .1em; gap: 0; margin-bottom: .89em; font-weight: 670; }
- .poster .name small::before { display: none; }
- .poster .credits { bottom: calc(var(--peek) + 2.9svh); left: 5.5vw; right: 5.5vw; text-align: left; color: #fffcf5; text-shadow: none; }
- .poster .credits li,.poster .credits li:last-child { font-size: 3.72vw; display: flex; align-items: baseline; justify-content: space-between; gap: .5em; }
- .poster .credits li+li { margin-top: 1.25svh; padding-top: 1.2svh; border-top: 1px solid #f2ead43a; }
- .poster .credits span { color: #f6f6f6; text-align: right; text-wrap: pretty; }
- .poster .credits li:nth-child(3) { display: block; }
- .poster .credits li:nth-child(3) span { margin-top: .34em; text-align: left; font-size: 3.45vw; letter-spacing: -.01em; }
+@media (max-width: 600px) and (orientation: portrait) {
+  #gallery .cover { width: min(90vw,390px,calc((92dvh - 45px)*.49)); }
+  .wall { aspect-ratio: .49; background-image: url(images/poster-tall-800.jpg); background-size: 126% auto; background-position: 0% 32%; }
+  .wall:before { mask: none; background: linear-gradient(#fff 0%,#ffffffcc 11%,transparent 21%,transparent 43%,#0a1c3099 57%,#0a1c30e8 69%,#0a1c30 100%); }
+  .wall .name { top: 20%; bottom: auto; font-size: 18cqw; }
+  .wall .name small { font-size: 2.2cqw; }
+  .highlights { top: 1%; text-align: center; left: 4%; right: 4%; font-size: 3cqw; }
+  .tagline { font-size: 3.1cqw; }
+  .stats { display: flex; }
+  .stats li { flex: 1; display: flex; flex-direction: column; gap: 2cqw; padding: 3cqw 1.5cqw; }
+  .stats strong { font-size: 9cqw; }
+  .credits { color: #fff; left: 2%; right: 2%; font-size: 4.5cqw; text-align: center; bottom: 6%; }
+  .wall a:hover { color: #c4e3ff; }
+  .credits li:last-child { font-size: 4cqw; }
+  .credits li+li { margin-top: .6em; }
 }
-.work,.sheet { border-radius: 0; box-shadow: none; }
-.work { background: #10273c; color: #fcfaf4; border-top: 1px solid #baa47a; }
-.work a,.grab { outline-color: #cfb583; }
-.program h2 { font: 460 43px/1 var(--serif); letter-spacing: -.027em; margin: 0; }
-.caption time { color: #d6c6a9; }
-.caption { font: 490 24px/1.28 var(--sans); letter-spacing: 0; padding-top: .56em; }
-.caption::before { background: #cdb892; }
-.caption time { font: 450 .84em/1 var(--sans); font-variant-numeric: tabular-nums; }
-.films img { border-radius: 0; }
-.films a:is(:hover,:focus-visible) .caption,.work-jump:hover svg { color: #e3cca3; }
-.sheet { background: var(--paper); padding-top: var(--peek); }
-.grab { color: #19334b; display: flex; align-items: center; gap: 1.2em; padding: 0 max(6%,calc(50% - 706px)); font: 630 18px/1.1 var(--sans); text-transform: uppercase; letter-spacing: .15em; border-radius: 0; border-bottom: 1px solid #b8b5aa88; }
-.grab span:nth-child(2) { display: none; }
-.grab span:last-child { font: 400 30px/1 var(--sans); margin-left: auto; }
-.infobox h2 { display: none; }
-main { max-width: 1270px; padding: 52px 40px 68px; font: 400 23px/1.54 var(--serif); letter-spacing: -.006em; }
-main .profile-name { font: 475 78px/1.04 var(--serif); letter-spacing: -.04em; border: 0; padding: 0; margin-bottom: 32px; }
-main .profile-name span { display: none; }
-.article a { color: #234861; text-underline-offset: .17em; }
-.article>p a:not(sup a) { text-decoration: underline; text-decoration-color: #8e958e; text-decoration-thickness: 1px; }
-.article>p { max-width: 35em; margin: 0 0 1.25em; }
-.article .lead { font-size: 27px; line-height: 1.43; letter-spacing: -.011em; }
-.article b { font-weight: 610; }
-.article h2 { font: 490 49px/1.07 var(--serif); letter-spacing: -.034em; padding: 0 0 .27em; margin: 1.35em 0 .53em; border-bottom: 1px solid var(--brass); max-width: 790px; }
-.article h3 { font: 550 30px/1.2 var(--serif); letter-spacing: -.013em; margin: 1.44em 0 .5em; }
-.article sup { font: 510 .57em/1 var(--sans); margin-left: .12em; }
-.ambox { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 36px; max-width: 790px; padding: 14px 0; border: 0; border-block: 1px solid #b29e77; background: none; font: 470 19px/1.33 var(--sans); letter-spacing: 0; }
-.ambox div { display: flex; align-items: center; gap: .8em; }
-.ambox b { font-weight: 650; }
-.ambox span { padding-left: .9em; border-left: 1px solid #bbb7a9; color: #445262; }
-.ambox a { font-weight: 560; white-space: nowrap; }
-.infobox { background: none; padding: 0; border: 0; margin: 0 0 28px 64px; width: 336px; font: 430 17px/1.35 var(--sans); letter-spacing: 0; }
-.infobox figcaption { text-align: left; font-size: 15px; color: var(--sub); padding: .65em 0 1.2em; }
-.infobox tr { border-top: 1px solid #d1cfc4; }
-.infobox th,.infobox td { padding: .61em 0; }
-.infobox th { width: 6.3em; font-weight: 620; }
-.infobox .plain small { font-size: .91em; color: #4a5760; }
-.tables { gap: 42px; clear: both; margin: 0; }
-.tables .wikitable,.tables .wikitable+.wikitable { flex: 1; border: 0; background: none; margin: 0; font: 450 19.5px/1.32 var(--sans); letter-spacing: 0; }
-.wikitable th,.wikitable td { background: none; border: 0; border-bottom: 1px solid var(--soft); padding: .64em 0; }
-.wikitable th { font-size: .8em; letter-spacing: .12em; text-transform: uppercase; font-weight: 630; color: #475868; border-color: #afab9f; }
-.wikitable td.yr,.wikitable th:last-child { text-align: right; }
-.article #clients,.article #disciplines,.article #contact,.article #references,.article #external { clear: both; max-width: none; border: none; padding: 0; margin-bottom: .45em; }
-.article #clients,.article #contact { border-top: 1px solid var(--brass); padding-top: .9em; }
-.article #disciplines+p,.article #contact+p { max-width: 100%; font-size: 1em; }
-.article #contact+p a { display: inline-block; margin-top: .35em; }
-.article #references,.article #external { font-size: 32px; }
-.article .refs,.article #external+ul { font: 435 18px/1.55 var(--sans); margin: 0 0 1em 1.1em; }
-footer { display: flex; justify-content: space-between; font: 530 18px/1.5 var(--sans); letter-spacing: .02em; border-color: var(--brass); padding-top: 1.1em; margin-top: 3.1em; }
-@media (max-width:720px){
- .program h2 { font-size: 26px; }
- .caption { font-size: 15px; line-height: 1.1; gap: .38em; }
- .caption time { font-size: 13px; }
-
- .grab { font-size: 13px; }
- .grab span:last-child { font-size: 21px; }
- main { padding: 30px 22px 38px; font-size: 18px; line-height: 1.5; }
- main .profile-name { font-size: 52px; margin: 0 0 20px; }
- .article .lead { font-size: 20px; }
- .article h2 { font-size: 32px; }
- .article h3 { font-size: 23px; }
- .ambox { display: block; font-size: 16px; line-height: 1.33; padding: 10px 0; margin: 0 0 22px; }
- .ambox div { display: block; }
- .ambox span { display: block; padding: 0; border: 0; }
- .ambox a,.infobox a,.refs a,.article ul a,footer a { padding: 0; }
- .infobox { width: auto; margin: 0 0 32px; font-size: 15px; display: flow-root; }
- .infobox figure { width: 100%; }
- .infobox img { aspect-ratio: 1.18; object-position: 50% 22%; }
- .infobox figcaption { font-size: 13px; }
- .infobox th { width: 6em; }
- .tables .wikitable,.tables .wikitable+.wikitable { font-size: 16px; }
- .article #references,.article #external { font-size: 25px; }
- .article .refs,.article #external+ul,footer { font-size: 16px; }
-}
-.poster .stats .plus { display: inline; font-size: .75em; vertical-align: .085em; margin-left: .05em; }
-@media (min-width:721px){
- .poster .name { left: 6.75vw; font-size: 12.46vw; bottom: calc(var(--peek) + 4.4svh); letter-spacing: -.042em; }
- .poster .name small { margin-bottom: 1.14em; }
- .poster .art::before { background: radial-gradient(ellipse 21% 9% at 16% 39%,#fffdf5aa,transparent),radial-gradient(ellipse 30% 50% at 15% 59%,#fffdf541,transparent); }
- .poster .credits { bottom: calc(var(--peek) + 4.4svh); }
- .poster .credits li+li { margin-top: 1.54svh; }
- .poster .credits li,.poster .credits li:last-child { font-size: 1.26vw; }
- .poster .stats li { padding: 1.14svh 0; }
- .poster .tagline { margin-bottom: 1.6svh; }
- .poster .stats { column-gap: 1.71vw; font-size: 1.47vw; }
- .poster .stats .plus { font-size: .81em; }
-}
-@media (max-width:720px){
- .poster .credits li:nth-child(3) span { font-size: 3.57vw; }
- .infobox h2 { display: block; margin: 0 0 .6em; }
+.line li.last:before,.line li.last:after { display: none; }
+.line .last { margin-top: 4px; border-top: 1px solid var(--hair); padding-top: 15px; }
+.twitch { display: block; margin-top: 6px; }
+.clients tfoot th { font-weight: 400; background: #f1f3f5; }
+.clients tfoot td { background: #fff; }
+.one:has(+.sep) a,.sep~.one a { white-space: nowrap; }
+@container (max-width:665px) {
+  .clients tfoot th { font-size: 13px; }
+  .twitch { margin-top: 10px; }
 }
 
-.site .poster { --peek: 70px; }
-.site .poster .credits { bottom: calc(var(--peek) + 4.65svh); right: 2.75vw; color: var(--navy); }
-.site .poster .credits li { display: block; font: 475 1.54vw/1.3 var(--sans); letter-spacing: -.009em; padding: 0; border: none; text-wrap: pretty; }
-.site .poster .credits li+li { margin-top: .72em; }
-.site .poster .credits a { display: inline; font: 700 1em/1 var(--sans); letter-spacing: inherit; white-space: nowrap; }
-.site .poster .credits li:nth-child(3) span { display: block; text-align: inherit; color: inherit; padding: 0; margin: 0; white-space: nowrap; font: inherit; letter-spacing: inherit; }
-.site .poster .credits li:nth-child(3) .people { font-weight: 620; font-size: 1.04em; }
-.site .poster .credits li:nth-child(3) .show { font-size: .91em; line-height: 1.34; }
-.site .poster .credits .show a { font-weight: 470; }
-.site .poster .credits li:last-child { font: italic 460 1.66vw/1.21 var(--serif); letter-spacing: -.015em; margin-top: .8em; }
-.site .poster .name { bottom: calc(var(--peek) + 3.8svh); }
-.site .work { margin-top: 0; box-shadow: none; }
-
-.site .cue { display: flex; align-items: center; justify-content: center; position: absolute; bottom: 18px; left: calc(6.75vw - 12px); height: 52px; width: 52px; outline-color: currentColor; color: var(--navy); }
-.site .cue svg { display: block; width: 26px; height: 31px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width:720px){
- .site .poster { --peek: 62px; }
- .site .poster .credits { bottom: calc(var(--peek) + 2.85svh); left: 3vw; right: 3vw; color: #fffcf6; text-align: center; }
- .site .poster .credits li { font-size: 4.65vw; line-height: 1.25; }
- .site .poster .credits li+li { margin-top: .64em; }
- .site .poster .credits li:nth-child(3) .people { font-size: 1.08em; }
- .site .poster .credits li:last-child { font-size: 5.14vw; margin-top: .68em; }
- .site .poster .name { bottom: auto; }
- .site .cue { color: #fffcf6; left: 50%; transform: translateX(-50%); bottom: 8px; }
- .site .cue svg { width: 20px; height: 26px; }
-}
-@media(prefers-reduced-motion:no-preference){
- .site .cue svg { transition: transform 200ms ease; }
- .site .cue:is(:hover,:focus-visible) svg { transform: translateY(4px); }
- @supports(animation-timeline:scroll()){
-  .site .cue { animation: gone 1ms linear both; animation-timeline: scroll(root block); animation-range: 0 9svh; }
-  .site .poster { animation-range: calc(100svh - 1px) 100svh; }
-  .site .work,.site .poster .shade { animation-range-end: 100svh; }
- }
-}
-
-.poster h1.name { padding: 0; border: 0; }
-.site .poster .credits .staff-role { font-weight: inherit; white-space: normal; }
-.site .work-jump.cue { display: flex; }
-.site .film-stats { font-family: var(--sans); font-size: max(16px, .79em); letter-spacing: 0; color: #ced6df; }
-.site .film-stats time { color: inherit; font: inherit; }
-.site .caption>time { font: 480 .82em/1.25 var(--sans); color: #ded0b8; font-variant-numeric: tabular-nums; }
-.site .caption { font-size: clamp(17px,1.65vw,24px); }
-.site .caption::before { display: block; }
-.site .staff-role:focus-visible,.site .poster a:hover { text-decoration: underline; text-underline-offset: .16em; }
-@media (max-width:720px){
- .site .caption { font-size: 14px; grid-template-columns: 1fr auto; gap: 4px 2px; }
- .site .caption::before { display: none; }
- .site .film-stats { grid-column: 1 / -1; font-size: 12px; }
- .site .article .infobox { float: none; }
- .site .article { display: flex; flex-direction: column; }
- .site .article>p,.site .article>.ambox,.site .article>.infobox { margin-top: 0; }
- .site .article .ambox,.site .article .lead { order: -1; }
-}
-
-/* Type, contrast and ergonomics */
-.site { --navy: #122b40; }
-.site .poster h1.name { font-weight: 485; letter-spacing: -.044em; }
-.poster .tagline { font-size: 1.22vw; letter-spacing: .15em; }
-.poster .stats strong { font-variation-settings: "opsz" 54; letter-spacing: -.036em; }
-.poster .stats { column-gap: 1.63vw; }
-.poster .stats li { border-color: #20364c40; }
-.poster picture::after { opacity: .89; background: linear-gradient(to right,transparent 57%,#fffefaaf 67.5%,#fffefaef 83%,#fff 100%); }
-.site .poster .credits li { font-weight: 460; letter-spacing: -.003em; }
-.site .poster .credits li+li { margin-top: .79em; }
-.site .poster .credits li:nth-child(3) .show { font-size: .92em; }
-.site .poster .credits li:nth-child(3) .show a { font-weight: 445; }
-.site .poster .credits li:nth-child(3) .people { line-height: 1.32; font-size: 1.055em; }
-.site .poster .credits .people a { font-weight: 695; }
-.site .poster .credits li:last-child { font-weight: 445; }
-.site .poster .credits li:first-child a { display: inline-block; line-height: 1.25; }
-.site .poster .credits li:first-child a:first-child { white-space: nowrap; }
-.site .caption { font-weight: 545; padding-top: .52em; letter-spacing: -.005em; }
-.site .film-stats { font-family: var(--sans); font-weight: 430; letter-spacing: .005em; }
-.site .caption>time { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
-.site a:focus-visible,.site summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.site .ambox a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font-weight: 575; text-decoration: underline; text-underline-offset: .23em; text-decoration-color: var(--brass); text-decoration-thickness: 1px; }
-.site .article>p { font-variation-settings: "opsz" 20; max-width: 34em; text-wrap: pretty; }
-.site .article>.lead { font-size: 26px; line-height: 1.44; }
-.site .article h3 { margin-top: 1.22em; }
-.site .article .tables { gap: 3.4%; }
-.site .article a:not(sup a) { text-underline-offset: .2em; }
-.site main a:hover { text-decoration: underline; text-decoration-color: #555; }
-.site .article .tables td.yr { font-variant-numeric: tabular-nums; }
-.site .article .tables .pad { display: none; }
-@media (min-width:721px) and (min-aspect-ratio:5/4){
- .site .poster .credits { --unit: min(1.54vw,2.92svh,calc((47vw - var(--imgw)*.185)/17.9)); left: calc(50vw + var(--imgw)*.185); right: 2.65vw; }
- .site .poster .credits li { font-size: var(--unit); }
- .site .poster .credits li:last-child { font-size: calc(var(--unit)*1.1); }
- .site .poster .highlights { left: calc(50vw + var(--imgw)*.185); }
- .site .poster .stats { font-size: min(1.47vw,2.87svh); column-gap: min(1.6vw,2.9svh); }
- .site .poster .stats strong { font-size: min(4.85vw,8.8svh); }
- .site .poster .tagline { font-size: min(1.22vw,2.2svh); }
- .site .poster h1.name { font-size: min(12.6vw,22.9svh,calc((40.8vw - var(--imgw)*.12)/2.02)); }
-}
-@media (max-aspect-ratio:5/4) and (min-aspect-ratio:4/5){
- .site .poster h1.name { left: 5.8vw; top: 18%; bottom: auto; font-size: 12.6vw; }
- .site .poster h1.name small { font-size: 1.4vw; }
- .site .poster .highlights { top: 6%; left: 65vw; right: 3vw; }
- .site .poster .stats { font-size: 1.92vw; }
- .site .poster .tagline { font-size: 1.52vw; }
- .site .poster .credits { left: 3vw; right: 3vw; text-align: center; color: white; bottom: calc(2svh + 50px); }
- .site .poster .credits li { font-size: min(2.18vw,2.65svh); }
- .site .poster .credits li:last-child { font-size: min(2.44vw,2.96svh); }
- .site .poster .art::after { background: linear-gradient(transparent, #091b30ce 39%,#091a2cf5); height: 49svh; }
- .site .poster .cue { left: 50%; transform: translateX(-50%); bottom: 2px; color: white; }
-}
-@media (max-aspect-ratio:4/5){
- .site .poster .art::after { background: linear-gradient(transparent,#081d34aa 26%,#08192be8 58%,#081929f7); height: calc(51svh + 54px); }
- .site .poster picture::after { background: linear-gradient(#fffefa,#fffefae0 11%,#fffefa4a 19%,transparent 27%); }
- .site .poster .highlights { top: 2.05svh; left: 4vw; right: 4vw; }
- .site .poster .tagline { font-size: clamp(12px,3.45vw,17px); gap: 3.2vw; letter-spacing: .145em; }
- .site .poster .stats strong { font-size: min(10.1vw,5.38svh); }
- .site .poster .stats { font-size: clamp(12px,3.65vw,17px); column-gap: 0; }
- .site .poster .stats li { padding-inline: .65vw; }
- .site .poster .credits { text-shadow: none; }
- .site .poster .credits li { font-size: min(4.65vw,2.68svh); line-height: 1.26; }
- .site .poster .credits li+li { margin-top: .68em; }
- .site .poster .credits li:last-child { font-size: min(5.14vw,2.96svh); }
- .site .poster .credits li:nth-child(3) .people { font-size: 1.09em; }
- .site .poster .credits li:nth-child(3) .show { font-size: .96em; }
- .site .poster .name small { font-size: clamp(12px,2.84vw,15px); letter-spacing: .103em; }
- .site .poster .name { top: max(19.4svh,140px); font-size: min(19.66vw,11.5svh); }
-}
-@media (max-aspect-ratio:4/5) and (min-aspect-ratio:3/5){
- .site .poster h1.name { top: max(20.5svh,132px); font-size: min(19.66vw,11svh); }
- .site .poster .art::after { height: calc(52svh + 62px); }
-}
-@media (max-width:720px){
- .site .article>.lead { font-size: 20px; }
- .site .article .tables .yr { width: 7.4em; }
- .site .article h2 { font-size: 30px; }
- .site .article h3 { font-size: 22px; }
- .site .article .ambox { padding: 12px 0 4px; }
- .site .film-stats { font-size: clamp(11.5px,3.1vw,14px); letter-spacing: 0; }
- .site .caption { font-size: clamp(13px,3.8vw,17px); line-height: 1.15; }
- .site .caption>time { font-size: .87em; }
- .site .caption time { min-height: 0; }
- .site .program h2 { font-size: min(6.5vw,31px); }
-}
-@media (max-width:355px){
- .site .caption { grid-template-columns: 1fr auto; }
- .site .caption>time { font-size: 11px; }
- .site .film-stats { font-size: 11px; line-height: 1.28; }
- .site .article .tables .wikitable { font-size: 14px; }
-}
-@media(prefers-reduced-motion:reduce){
- .site .poster { position: relative; }
- .site .work .program header { height: var(--head); }
- .site .films { margin-top: 0; }
-}
-@media (min-width:721px) and (max-aspect-ratio:4/5){
- .site .poster .tagline::before { content: ""; height: 1px; flex: 1; background: var(--brass); }
- .site .poster .tagline { margin: 0 0 1.35svh; }
- .site .poster h1.name { bottom: auto; left: 5.6vw; line-height: .86; font-size: min(18vw,12.8svh); }
- .site .poster .name small { margin-bottom: 1em; letter-spacing: .11em; }
- .site .poster .name small::before { display: none; }
- .site .poster .credits { color: #fffdf7; text-align: center; left: 4vw; right: 4vw; bottom: calc(2.8svh + 62px); }
- .site .poster .credits li { font-size: min(3.35vw,2.62svh); }
- .site .poster .credits li:last-child { font-size: min(3.7vw,2.98svh); }
- .site .poster .cue { color: white; left: 50%; transform: translateX(-50%); bottom: 14px; }
- .site .poster .stats { font-size: min(2.8vw,1.88svh); }
-}
-@media (min-aspect-ratio:5001/4000) and (max-aspect-ratio:3/2) and (min-width:900px){
- .site .poster .highlights,.site .poster .credits { left: calc(50vw + var(--imgw)*.176); }
- .site .poster .stats { font-size: 1.56vw; }
-}
-
-.site .poster .credits .staff-role { font-weight: inherit; }
-.site .article a[href="https://www.ycombinator.com/"] { white-space: nowrap; }
-.site .article i a { white-space: nowrap; }
-@media (max-width:330px){
- .site .article i a { white-space: normal; }
-}
-
-.site .poster .contact-link { font-family: var(--sans); font-weight: 585; }
-.site .poster .credits a:is(:hover,:focus-visible,:active) { color: var(--credit-hover); text-decoration: underline .08em currentColor; text-underline-offset: .18em; }
-
-/* Keep one portrait and one summary table. Place the portrait between
-   the opening paragraphs when the sidebar stacks on narrow screens. */
-@media (max-width: 720px) {
-  .site .article .infobox { display: contents; }
-  .site .article .ambox, .site .article .lead { order: -2; }
-  .site .infobox figure, .site .article .lead + p { order: -1; }
-  .site .infobox figure { margin: 0 0 1.3em; }
-  .site .infobox figure img { aspect-ratio: 1.2; object-position: 50% 23%; }
-  .site .infobox figcaption { display: none; }
-  .site .infobox table { margin-bottom: 32px; }
-}
-
-/* The sidebar and inquiry line share the available width on tablets. */
-@media (min-width: 721px) and (max-width: 1040px) {
-  .site .article .infobox { width: min(34%, 300px); margin-left: 32px; font-size: 15px; }
-  .site .article .ambox, .site .article .ambox div { display: block; }
-  .site .article .ambox span { display: block; padding: 0; border: 0; }
-}
-/* Keep statistics on the right when small screens use the wide photo. */
-@media (max-width: 720px) and (min-aspect-ratio: 4001/5000) {
-  .site .poster .stats { display: block; font-size: clamp(10px, 2.15vw, 15px); }
-  .site .poster .stats li { display: block; line-height: 1.08; padding: .95svh 0; }
-  .site .poster .stats strong { font-size: 1.45em; margin-right: .15em; }
-  .site .poster .stats span { display: inline; }
-  .site .poster .tagline { font-size: clamp(8px, 1.83vw, 13px); letter-spacing: .085em; }
-}
-@media (max-width: 720px) and (min-aspect-ratio: 5001/4000) {
-  .site .poster h1.name { font-size: 12.3vw; top: 26%; }
-  .site .poster h1.name small { font-size: 2vw; }
-  .site .poster .highlights { top: 4%; left: 68vw; right: 2vw; }
-  .site .poster .credits { display: none; }
-}
-
+/* Leave the article, outline and client history usable without scripting. */
+html:not(.interactive) :is(.finder,.switch,.posterlink,#fold) { display: none; }
+html:not(.interactive) .enlarge { pointer-events: none; }
+body:has(dialog[open]) { overflow: hidden; }
 @media print {
-  .poster, .work, .grab { display: none; }
-  .sheet { margin-top: 0; box-shadow: none; border-radius: 0; }
-  .ambox { display: none; }
+  #toc,.finder,.posterlink,.jump,.switch,.edit,.inquire,.ambox,dialog,footer { display: none; }
+  .layout { display: block; }
+  .article h2,.article h3 { break-after: avoid; }
+  figure,.line li,.films li,tr { break-inside: avoid; }
   a { color: inherit; }
 }
 </style>
 </head>
-<body class="site">
-<header class="poster" id="hero">
-  <div class="art">
-    <picture>
-      <source media="(max-aspect-ratio: 4/5)" srcset="images/poster-tall-800.jpg 800w, images/poster-tall-1170.jpg 1170w" sizes="126vw">
-      <img src="images/poster-waist-1600.jpg" srcset="images/poster-waist-1600.jpg 1600w, images/poster-waist-2400.jpg 2400w" sizes="max(100vw, 160vh)" width="2400" height="1500" alt="Chris Hall standing against a white brick wall, beside a palm" fetchpriority="high" decoding="async">
-    </picture>
-    <h1 class="name" aria-label="Chris Hall, Executive Producer"><small>Executive Producer</small> <span>Chris</span> <span>Hall</span></h1></div>
-  <div class="highlights">
+<body id="hero">
+<div id="reader">
+<header class="mast" id="top">
+ <a href="#top" aria-label="Chall.net home" class="brand">
+  <svg viewBox="0 0 68 60" width="60" height="53" aria-hidden="true">
+   <defs>
+    <linearGradient id="iron" x1=".12" y1="0" x2=".8" y2=".9"><stop stop-color="#fafbfc"/><stop offset=".3" stop-color="#d3d6d7"/><stop offset=".48" stop-color="#f2f3f4"/><stop offset="1" stop-color="#a2a6a9"/></linearGradient>
+    <g id="hole"><circle cx="27" cy="11.4" r="5.55" fill="#fafafa"/><circle cx="27" cy="11.95" r="5.45" fill="#25282a"/><path d="M22.1 12.4q5-3 9.8 0" fill="none" stroke="#676b6f" stroke-width=".9"/></g>
+   </defs>
+   <ellipse fill="#d6d9dc" cx="32" cy="54" rx="26" ry="2.9"/>
+   <path d="M27 48C43 46 47 52 57 45L67 49C61 59 41 57 24 53" fill="#24272a"/><path d="M30 49C42 49 52 54 58 46M30 52C42 53 58 58 65 48" stroke="#fff" stroke-width="1.3" stroke-dasharray="2.4 2" fill="none"/>
+   <circle cx="31" cy="28.6" r="25" fill="#44474a" stroke="#1c1e20"/>
+   <circle cx="27" cy="27" r="25" fill="url(#iron)" stroke="#24272a" stroke-width="1.3"/>
+   <circle cx="27" cy="27" r="22.8" fill="none" stroke="#777" stroke-width=".8"/>
+   <use href="#hole"/><use href="#hole" transform="rotate(60 27 27)"/><use href="#hole" transform="rotate(120 27 27)"/><use href="#hole" transform="rotate(180 27 27)"/><use href="#hole" transform="rotate(240 27 27)"/><use href="#hole" transform="rotate(300 27 27)"/>
+   <circle cx="27" cy="27" r="7" stroke="#808080" stroke-width=".9" fill="url(#iron)"/><circle cx="27" cy="27" r="3" fill="#292d2f"/>
+  </svg>
+  <span>Chall.net</span>
+ </a>
+ <div class="finder" role="search">
+  <div class="field"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search this article" aria-label="Search this article" autocomplete="off" aria-controls="matches"/><button id="find">Search</button></div>
+  <div id="matches" aria-live="polite" hidden></div>
+ </div>
+ <a class="inquire" href="/contact/"><svg viewBox="0 0 24 24"><rect x="2" y="4.7" width="20" height="14.6" rx="1"/><path d="m3 6 9 7 9-7"/></svg>Contact Chris</a>
+</header>
+<div class="layout">
+<nav id="toc" aria-label="Contents">
+ <div class="toc-heading"><strong>Contents</strong><button aria-expanded="true" aria-controls="outline" id="fold">hide</button></div>
+ <div id="outline">
+  <a href="#top" class="here" aria-current="location">Beginning</a>
+  <a href="#early-life">Early life and education</a>
+  <a href="#career">Career</a>
+  <div class="sub">
+   <a href="#freelance">Freelance work</a><a href="#startups">Startups</a><a href="#hall-media">Hall Media</a><a href="#garry-tan">Work with Garry Tan</a><a href="#yc">Y Combinator</a>
+  </div>
+  <a href="#work">Recent work</a><a href="#clients">Selected clients</a>
+  <a href="#disciplines">Disciplines</a><a href="#contact">Contact</a>
+  <a href="#references">References</a><a href="#external">External links</a>
+ </div>
+</nav>
+<main>
+<div class="heading"><h1 class="profile-name">Chris Hall</h1>
+ <button data-image="cover" class="posterlink"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="1"/><path d="m3 17 5-5 4 4 4-6 5 7"/><circle cx="8" cy="9" r="1"/></svg>View poster</button>
+</div>
+<div class="jump"><a href="#career">Career</a><a href="#work">Recent work</a><a href="#clients">Selected clients</a><a href="#contact">Contact</a></div>
+<article class="article">
+<div class="ambox" id="inquiries" role="note">
+  <svg width="21" height="21" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#36c"/><rect x="9" y="8.5" width="2" height="6.5" fill="#fff"/><circle cx="10" cy="5.8" r="1.3" fill="#fff"/></svg>
+  <p><b>Hall Media</b> produces videos and podcasts. For project inquiries, <a href="/contact/">write to Chris</a> or email <a href="mailto:chris@hallmedia.co">chris@hallmedia.co</a>.</p>
+</div>
+<aside class="infobox" aria-label="Summary">
+  <h2>Chris Hall</h2>
+  <figure><button class="enlarge" data-image="portrait" data-full="images/chris-hall-2026.jpg" aria-label="Enlarge portrait"><img src="images/chris-hall-2026-600.jpg" width="600" height="750" alt="Chris Hall in a dark denim shirt against a white brick wall" fetchpriority="high" decoding="async"></button><figcaption>Hall in 2026</figcaption></figure><div class="figures" aria-label="Career statistics"><div><b>18</b>years in<br>business</div><div><b>400+</b>client<br>videos</div><div><b>0</b>leaks or<br>critical errors</div></div>
+  <table>
+    <tr><th scope="row">Born</th><td>New York City</td></tr>
+    <tr><th scope="row">Based in</th><td>San Francisco</td></tr>
+    <tr><th scope="row">Education</th><td>Academy for Careers in Television and Film</td></tr>
+    <tr><th scope="row">Occupations</th><td>Executive producer, media operator</td></tr>
+    <tr><th scope="row">Years active</th><td>2008–present</td></tr>
+    <tr><th scope="row">Company</th><td><a href="#hall-media">Hall Media</a><br>Founder and executive producer (since 2019)</td></tr>
+    <tr><th scope="row">Employer</th><td><a href="https://www.ycombinator.com/">Y Combinator</a><br><a href="https://www.ycombinator.com/people#:~:text=Chris%20Hall">Senior Video Producer</a> (since January 2026)</td></tr>
+    <tr><th scope="row">Known for</th><td><ul class="plain"><li><a href="https://www.youtube.com/@ycombinator">Y Combinator on YouTube</a><small>Producer · nearly 2.5 million subscribers</small></li>
+    <li><a href="https://www.youtube.com/@garrytan">Garry Tan on YouTube</a><small>Executive producer since 2020</small></li>
+    <li><i><a href="https://www.youtube.com/@TheSocialRadars">The Social Radars</a></i><small>Executive producer</small></li></ul></td></tr>
+    <tr><th scope="row">Inquiries</th><td><a href="mailto:chris@hallmedia.co">chris@hallmedia.co</a></td></tr>
+  </table>
+</aside>
+<p class="lead"><b>Chris Hall</b> is an executive producer and entrepreneur based in San Francisco. He is <a href="https://www.ycombinator.com/people#:~:text=Chris%20Hall">Senior Video Producer</a> at <a href="https://www.ycombinator.com/">Y Combinator</a> and the founder of <a href="#hall-media">Hall Media</a>.&#8288;<sup><a href="#ref1">[1]</a></sup></p>
+<p id="radars">In 2020, Chris began producing <a href="#garry-tan">Garry Tan</a>’s <a href="https://www.youtube.com/@garrytan">YouTube channel</a>. Garry later referred him to Y Combinator co-founder <a href="https://www.ycombinator.com/people#:~:text=Jessica%20Livingston">Jessica Livingston</a>. Chris is now executive producer of her podcast with <a href="https://www.ycombinator.com/people#:~:text=Carolynn%20Levy">Carolynn Levy</a>, <i><a href="https://www.thesocialradars.com/">The Social Radars</a></i>.&#8288;<sup><a href="#ref2">[2]</a></sup></p>
+<h2 id="early-life">Early life and education<span class="edit">[<a href="mailto:chris@hallmedia.co?subject=Suggested%20edit%20for%20early-life" aria-label="Suggest a correction to Early life and education">edit</a>]</span></h2>
+<p>Chris was born in New York City and began making videos at school in 2008. He studied cinematography and video production at the Academy for Careers in Television and Film. As a student, he directed and operated cameras on more than ten paid productions with the school’s crew, Next Step Pictures.</p>
+
+<h2 id="career">Career<span class="edit">[<a href="mailto:chris@hallmedia.co?subject=Suggested%20edit%20for%20career" aria-label="Suggest a correction to Career">edit</a>]</span></h2>
+<h3 id="freelance">Freelance work (2009–2019)</h3>
+<p>From 2009 to 2019, Chris worked in New York as an independent photographer, videographer and music producer, completing more than 220 projects. From 2012 to 2015 he was also Content &amp; Social Media Specialist at the <a href="https://ypc.org/">Young People’s Chorus of New York City</a>, where he oversaw social media and internal video production and produced more than 30 videos as a one-person crew. He sang with the chorus and toured with it to Japan, China and across the United States.</p>
+
+<h3 id="startups">Startups (2014–2019)</h3>
+<p>In 2014, Chris co-founded <b>Kickster</b> to help sneaker fans track new releases.&#8288;<sup><a href="#ref4">[4]</a></sup> He called it “The World’s Best Sneaker App.”<sup><a href="#ref5">[5]</a></sup> At its peak, Kickster ranked #1 among sneaker apps on the App Store and had more than 200,000 monthly active users. In 2016, Chris led a Snapchat geofilter campaign with DJ Khaled that drew more than 300 million brand impressions.</p>
+<p>In October 2017, Chris co-founded <b>Showroom Fashion Technologies</b>, which helped YouTubers and other creators sell their own merchandise. He stayed with Showroom until January 2019.</p>
+
+<h3 id="hall-media" tabindex="-1">Hall Media (2019–present)</h3>
+<p>Chris founded Hall Media in March 2019. The company produces videos and podcasts for founders, executives and investors.</p>
+<p>Hall Media’s longest-running client is Garry Tan, whose YouTube channel Chris has produced since March 2020. Chris is also executive producer of <i>The Social Radars</i>, the first podcast from Y Combinator co-founder Jessica Livingston and Carolynn Levy, who created the SAFE (simple agreement for future equity). The show interviews the founders of top Y Combinator companies. <span id="principles">For Ray Dalio’s <i>Principles</i>, Chris worked on merchandise strategy and how the products fit into the brand’s videos and other content.</span></p>
+<p>In 2021 Chris co-founded <a href="https://www.boerumstudios.com/">Boerum Studios</a>, a full-service commercial photo and video studio in East Williamsburg, Brooklyn. He was with the studio until 2023. Hall Media continues to take on client work alongside Chris’s role at Y Combinator.</p>
+
+<h3 id="garry-tan">Work with Garry Tan (2020–present)</h3>
+<p>Chris began producing <a href="https://x.com/garrytan">Garry Tan</a>’s YouTube channel in March 2020, when Tan was co-founder and managing partner of the venture firm Initialized Capital. Hall Media also worked with Initialized Capital from 2020 to 2023. Over the course of the collaboration Tan’s channel grew from 20,000 subscribers to nearly 300,000.&#8288;<sup><a href="#ref1">[1]</a></sup></p>
+<p>Tan became president and CEO of Y Combinator in January 2023, and Chris continued as his executive producer. In May 2025 Tan brought Chris to San Francisco so that the two could work together in person. Chris joined Y Combinator full-time the following January.</p>
+
+<h3 id="yc">Y Combinator (2026–present)</h3>
+<p>In January 2026, Chris joined Y Combinator full-time in San Francisco as <a href="https://www.ycombinator.com/people#:~:text=Chris%20Hall">Senior Video Producer</a>. He produces the company’s YouTube channel, which has nearly 2.5 million subscribers.&#8288;<sup><a href="#ref3">[3]</a></sup> His work with Tan, Livingston and Levy began through Hall Media, years before he joined the company.</p>
+
+
+<section class="full">
+<h2 id="work"><span id="work-title">Recent work</span><span class="edit">[<a href="mailto:chris@hallmedia.co?subject=Suggested%20edit%20for%20work" aria-label="Suggest a correction to Recent work">edit</a>]</span></h2>
+<ul class="films"><li><a href="https://www.youtube.com/watch?v=-ieJwYq4j-o" aria-describedby="boom-stats" aria-label="Boom Supersonic — How To Build A Jet Engine From Scratch (15:53) on YouTube">
+          <img src="images/boom-2026.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+          <span class="caption">Boom Supersonic<time datetime="PT15M53S">15:53</time>
+            <span class="film-stats" id="boom-stats"><time datetime="2026-11-24">Nov 24, 2026</time> · <span title="608,630 views as of Dec 12, 2026">609K views</span></span>
+          </span>
+        </a></li>
+        <li><a href="https://www.youtube.com/watch?v=Q78dJ0vkWe8" aria-describedby="replit-stats" aria-label="Replit — How To Build The Future with Paul Graham and Amjad Masad (44:15) on YouTube">
+          <img src="images/replit-2026.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+          <span class="caption">Replit<time datetime="PT44M15S">44:15</time>
+            <span class="film-stats" id="replit-stats"><time datetime="2026-11-07">Nov 7, 2026</time> · <span title="104,342 views as of Dec 12, 2026">104K views</span></span>
+          </span>
+        </a></li>
+        <li><a href="https://www.youtube.com/watch?v=NVzgt2AEvDg" aria-describedby="blacksmith-stats" aria-label="Blacksmith — The $1B Company Fixing AI’s Software Bottleneck (09:13) on YouTube">
+          <img src="images/blacksmith-2026.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+          <span class="caption">Blacksmith<time datetime="PT09M13S">09:13</time>
+            <span class="film-stats" id="blacksmith-stats"><time datetime="2026-11-02">Nov 2, 2026</time> · <span title="42,709 views as of Dec 12, 2026">42.7K views</span></span>
+          </span>
+        </a></li>
+        <li><a href="https://www.youtube.com/watch?v=htAl33M5F54" aria-describedby="confido-stats" aria-label="Confido — Automating Billion Dollar Brands (08:54) on YouTube">
+          <img src="images/confido-2026.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+          <span class="caption">Confido<time datetime="PT08M54S">08:54</time>
+            <span class="film-stats" id="confido-stats"><time datetime="2026-09-22">Sep 22, 2026</time> · <span title="13,620 views as of Dec 12, 2026">13.6K views</span></span>
+          </span>
+        </a></li>
+        <li><a href="https://www.youtube.com/watch?v=5bxp78i96S8" aria-describedby="paul-graham-stats" aria-label="Paul Graham on Startups, Ambition, and Great Founders (21:25) on YouTube">
+          <img src="images/paul-graham-2026.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+          <span class="caption">Paul Graham<time datetime="PT21M25S">21:25</time>
+            <span class="film-stats" id="paul-graham-stats"><time datetime="2026-09-03">Sep 3, 2026</time> · <span title="393,790 views as of Dec 12, 2026">394K views</span></span>
+          </span>
+        </a></li>
+        <li><a href="https://www.youtube.com/watch?v=nM86DBOqgPM" aria-describedby="heart-stats" aria-label="Heart Aerospace — The World’s Largest Electric Aircraft Just Flew (14:49) on YouTube">
+          <img src="images/heart-2026.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+          <span class="caption">Heart Aerospace<time datetime="PT14M49S">14:49</time>
+            <span class="film-stats" id="heart-stats"><time datetime="2026-09-01">Sep 1, 2026</time> · <span title="4,191,360 views as of Dec 12, 2026">4.2M views</span></span>
+          </span>
+        </a></li></ul>
+</section>
+<section class="full selected">
+<h2 id="clients">Selected clients<span class="edit">[<a href="mailto:chris@hallmedia.co?subject=Suggested%20edit%20for%20clients" aria-label="Suggest a correction to Selected clients">edit</a>]</span></h2>
+<div class="switch" role="group" aria-label="Client list layout"><button aria-controls="table" aria-pressed="false">Table</button><button aria-controls="timeline" aria-pressed="true">Timeline</button></div>
+<div id="table" hidden>
+<table class="wikitable clients"><thead><tr><th scope="col" aria-sort="descending"><button id="sort">Years <span aria-hidden="true">↓</span></button></th><th scope="col">Clients</th></tr></thead>
+<tbody></tbody><tfoot></tfoot></table></div>
+<div id="timeline">
+ <ol class="line" aria-label="Clients by starting year">
+  <li><span class="when">2022–present</span><div><span class="one"><a href="#radars">Jessica Livingston</a> <span class="detail"><i>The Social Radars</i> with Carolynn Levy</span></span></div></li>
+  <li><span class="when">2020–present</span><div><span class="one"><a href="#garry-tan">Garry Tan</a> <span class="detail">YouTube channel</span></span></div></li>
+  <li><span class="when">2020–2023</span><div><span class="one"><a href="#garry-tan">Initialized Capital</a></span></div></li>
+  <li><span class="when">c. 2019–2022</span><div><span class="one"><a href="https://www.mekanism.com/soul-science">Jason Harris</a> <span class="detail">Co-founder and CEO of Mekanism</span><sup><a href="#ref6">[6]</a></sup></span></div></li>
+  <li><span class="when">2019–2020</span><div><span class="one"><a href="#principles">Ray Dalio</a> <span class="detail"><i>Principles</i></span></span></div></li>
+  <li><span class="when">2017–2022</span><div><span class="one"><a href="https://taogroup.com/">Tao Group</a></span></div></li>
+  <li><span class="when">2017–2020</span><div><span class="one"><a href="https://www.bhphotovideo.com/">B&amp;H Photo</a></span> <span class="sep">·</span> <span class="one"><a href="https://en.wikipedia.org/wiki/Doja_Cat">Doja Cat</a></span> <span class="sep">·</span> <span class="one"><a href="https://www.instagram.com/girlwithnojob/">Girl With No Job</a></span> <span class="sep">·</span> <span class="one"><a href="https://en.wikipedia.org/wiki/Khalid_(singer)">Khalid</a></span> <span class="sep">·</span> <span class="one"><a href="https://www.youtube.com/@saradietschy">Sara Dietschy</a></span> <span class="sep">·</span> <span class="one"><a href="https://www.sonymusic.com/">Sony Music</a></span></div></li>
+  <li><span class="when">2016–2018</span><div><span class="one"><a href="#startups">DJ Khaled</a> <span class="detail">Snapchat campaign</span></span></div></li>
+  <li><span class="when">2012–2015</span><div><span class="one"><a href="#freelance">Young People’s Chorus of New York City</a></span></div></li>
+  <li><span class="when">2011–2012</span><div><span class="one"><a href="https://en.wikipedia.org/wiki/Carmelo_Anthony">Carmelo Anthony</a></span></div></li>
+  <li class="last"><span class="when">Other clients</span><div class="other"><span class="one"><a href="https://cosmeticsbusiness.com/native-deodorant-founder-moiz-ali-steps-away-from-p-g--160575">Moiz Ali</a> <span class="detail">Founder and former CEO of Native Deodorant</span><sup><a href="#ref7">[7]</a></sup></span><span class="twitch">Multiple top 10 <a href="https://www.twitch.tv/">Twitch</a> streamers</span></div></li>
+</ol>
+ <figure class="portrait"><button data-image="seated" data-full="images/chris-hall-seated.webp" class="enlarge" aria-label="Enlarge photograph of Chris Hall"><img src="images/chris-hall-seated-small.webp" loading="lazy" width="400" height="600" alt="Black and white portrait of Chris Hall seated among plants"></button>
+ <figcaption>Hall founded <a href="#hall-media">Hall Media</a> in 2019. He has produced <a href="#garry-tan">Garry Tan</a>’s YouTube channel since 2020.</figcaption></figure>
+</div>
+
+</section>
+<h2 id="disciplines">Disciplines<span class="edit">[<a href="mailto:chris@hallmedia.co?subject=Suggested%20edit%20for%20disciplines" aria-label="Suggest a correction to Disciplines">edit</a>]</span></h2>
+<p>Chris’s principal disciplines are content strategy, video production and podcasting.</p>
+<div class="tables">
+  <table class="wikitable">
+    <tr><th scope="col">Discipline</th><th scope="col">Since</th></tr>
+    <tr><td>Video production</td><td class="yr">2008</td></tr>
+    <tr><td>Audio production</td><td class="yr">2009</td></tr>
+    <tr><td>Photography</td><td class="yr">2010</td></tr>
+    <tr><td>Event production</td><td class="yr">2010</td></tr>
+  </table>
+  <table class="wikitable more">
+    <tr class="head"><th scope="col">Discipline</th><th scope="col">Since</th></tr>
+    <tr><td>Social media marketing</td><td class="yr">2012</td></tr>
+    <tr><td>Live video production</td><td class="yr">2017</td></tr>
+    <tr><td>Podcast production</td><td class="yr">2017</td></tr>
+    <tr><td>Personal branding</td><td class="yr">2019</td></tr>
+  </table>
+</div>
+
+<h2 id="contact">Contact<span class="edit">[<a href="mailto:chris@hallmedia.co?subject=Suggested%20edit%20for%20contact" aria-label="Suggest a correction to Contact">edit</a>]</span></h2>
+<p>For video, podcast and content strategy inquiries, <a href="/contact/">write to Chris</a> or email <a href="mailto:chris@hallmedia.co">chris@hallmedia.co</a>.</p><h2 id="references">References<span class="edit">[<a href="mailto:chris@hallmedia.co?subject=Suggested%20edit%20for%20references" aria-label="Suggest a correction to References">edit</a>]</span></h2>
+<ol class="refs">
+  <li id="ref1"><a href="https://www.linkedin.com/in/chrishall">“Chris Hall”</a>. <i>LinkedIn</i>.</li>
+  <li id="ref2"><a href="https://www.youtube.com/@TheSocialRadars">“The Social Radars”</a>. <i>YouTube</i>.</li>
+  <li id="ref3"><a href="https://www.youtube.com/@ycombinator">“Y Combinator”</a>. <i>YouTube</i>.</li>
+  <li id="ref4"><a href="https://garyvaynerchuk.com/best-deal-snapchat/">“Community Accomplishments: The Best Deal on Snapchat”</a>. <i>Gary Vaynerchuk</i>, September 29, 2016.</li>
+  <li id="ref5"><a href="https://www.ivoox.com/en/podcast-beyond-inside-top-creative-cultural-entrep_sq_f1612553_1.html">“BEYOND”</a>. Chris Hall’s podcast description on <i>iVoox</i>.</li>
+  <li id="ref6"><a href="https://www.mekanism.com/soul-science">“Soul &amp; Science”</a>. <i>Mekanism</i>.</li>
+<li id="ref7"><a href="https://cosmeticsbusiness.com/native-deodorant-founder-moiz-ali-steps-away-from-p-g--160575">“Native Deodorant founder Moiz Ali steps away from P&amp;G”</a>. <i>Cosmetics Business</i>.</li>
+</ol>
+
+<h2 id="external">External links<span class="edit">[<a href="mailto:chris@hallmedia.co?subject=Suggested%20edit%20for%20external" aria-label="Suggest a correction to External links">edit</a>]</span></h2>
+<ul>
+  <li><a href="https://www.linkedin.com/in/chrishall">Chris Hall</a> on LinkedIn</li>
+  <li><a href="https://www.youtube.com/@TheSocialRadars">The Social Radars</a> on YouTube</li>
+  <li><a href="https://www.youtube.com/@ycombinator">Y Combinator</a> on YouTube</li>
+</ul>
+
+
+<nav class="cats" aria-label="Categories">Categories <a href="#top">Living people</a><a href="#career">Video producers</a><a href="#hall-media">Podcast producers</a><a href="#early-life">People from New York City</a><a href="#yc">Y Combinator people</a></nav>
+</article>
+<footer><a href="mailto:chris@hallmedia.co">chris@hallmedia.co</a><a href="#top">Back to top ↑</a></footer>
+</main>
+</div>
+</div>
+<dialog id="gallery" aria-labelledby="gallery-title">
+  <header><b id="gallery-title">Chris Hall</b><button class="close" aria-label="Close">×</button></header>
+  <div class="photo"></div>
+  <div class="cover" hidden><div class="wall"><div class="name"><small>Executive Producer</small> Chris<br>Hall</div>
+<div class="highlights">
     <p class="tagline">Proven Excellence</p>
     <ul class="stats" aria-label="Career highlights">
       <li><strong>18</strong> <span>Years in business</span></li>
@@ -766,178 +568,7 @@ footer { display: flex; justify-content: space-between; font: 530 18px/1.5 var(-
     <li>Founder, <a href="#hall-media">Hall Media</a></li>
     <li>NYC to San Francisco</li>
   </ul>
-  <a class="work-jump cue" href="#work" aria-label="View recent work">
-    <svg viewBox="0 0 26 31" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2v26m-9-9 9 9 9-9"></path></svg>
-  </a>
-  <a class="contact-link" href="/contact/">Contact <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15 15 3M4 3h11v11"></path></svg></a>
-  <div class="shade"></div>
-</header>
-
-<section class="work" id="work" aria-labelledby="work-title">
-  <div class="reel">
-    <div class="program">
-      <header>
-        <h2 id="work-title">Recent work</h2>
-      </header>
-      <ul class="films">
-        <li><a href="https://www.youtube.com/watch?v=nM86DBOqgPM" aria-describedby="heart-stats" aria-label="Heart Aerospace — The World’s Largest Electric Aircraft Just Flew (14:49) on YouTube">
-          <img src="images/heart-2026.webp" width="960" height="540" alt="" decoding="async" fetchpriority="low">
-          <span class="caption">Heart Aerospace<time datetime="PT14M49S">14:49</time>
-            <span class="film-stats" id="heart-stats"><time datetime="2026-09-01">Sep 1, 2026</time> · <span title="4,191,360 views as of Dec 12, 2026">4.2M views</span></span>
-          </span>
-        </a></li>
-        <li><a href="https://www.youtube.com/watch?v=-ieJwYq4j-o" aria-describedby="boom-stats" aria-label="Boom Supersonic — How To Build A Jet Engine From Scratch (15:53) on YouTube">
-          <img src="images/boom-2026.webp" width="960" height="540" alt="" decoding="async" fetchpriority="low">
-          <span class="caption">Boom Supersonic<time datetime="PT15M53S">15:53</time>
-            <span class="film-stats" id="boom-stats"><time datetime="2026-11-24">Nov 24, 2026</time> · <span title="608,630 views as of Dec 12, 2026">609K views</span></span>
-          </span>
-        </a></li>
-        <li><a href="https://www.youtube.com/watch?v=5bxp78i96S8" aria-describedby="paul-graham-stats" aria-label="Paul Graham on Startups, Ambition, and Great Founders (21:25) on YouTube">
-          <img src="images/paul-graham-2026.webp" width="960" height="540" alt="" decoding="async" fetchpriority="low">
-          <span class="caption">Paul Graham<time datetime="PT21M25S">21:25</time>
-            <span class="film-stats" id="paul-graham-stats"><time datetime="2026-09-03">Sep 3, 2026</time> · <span title="393,790 views as of Dec 12, 2026">394K views</span></span>
-          </span>
-        </a></li>
-        <li><a href="https://www.youtube.com/watch?v=htAl33M5F54" aria-describedby="confido-stats" aria-label="Confido — Automating Billion Dollar Brands (08:54) on YouTube">
-          <img src="images/confido-2026.webp" width="960" height="540" alt="" decoding="async" fetchpriority="low">
-          <span class="caption">Confido<time datetime="PT08M54S">08:54</time>
-            <span class="film-stats" id="confido-stats"><time datetime="2026-09-22">Sep 22, 2026</time> · <span title="13,620 views as of Dec 12, 2026">13.6K views</span></span>
-          </span>
-        </a></li>
-        <li><a href="https://www.youtube.com/watch?v=NVzgt2AEvDg" aria-describedby="blacksmith-stats" aria-label="Blacksmith — The $1B Company Fixing AI’s Software Bottleneck (09:13) on YouTube">
-          <img src="images/blacksmith-2026.webp" width="960" height="540" alt="" decoding="async" fetchpriority="low">
-          <span class="caption">Blacksmith<time datetime="PT09M13S">09:13</time>
-            <span class="film-stats" id="blacksmith-stats"><time datetime="2026-11-02">Nov 2, 2026</time> · <span title="42,709 views as of Dec 12, 2026">42.7K views</span></span>
-          </span>
-        </a></li>
-        <li><a href="https://www.youtube.com/watch?v=Q78dJ0vkWe8" aria-describedby="replit-stats" aria-label="Replit — How To Build The Future with Paul Graham and Amjad Masad (44:15) on YouTube">
-          <img src="images/replit-2026.webp" width="960" height="540" alt="" decoding="async" fetchpriority="low">
-          <span class="caption">Replit<time datetime="PT44M15S">44:15</time>
-            <span class="film-stats" id="replit-stats"><time datetime="2026-11-07">Nov 7, 2026</time> · <span title="104,342 views as of Dec 12, 2026">104K views</span></span>
-          </span>
-        </a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<div class="sheet">
-<a class="grab" href="#top" aria-label="Read Chris Hall’s profile"><span>Profile</span><span>Chris Hall</span><span>↓</span></a>
-<main id="top">
-<h2 class="profile-name">Chris Hall</h2>
-
-<div class="article">
-<aside class="infobox" aria-label="Summary">
-  <h2>At a glance</h2>
-  <figure><img src="images/chris-hall-2026-600.jpg" srcset="images/chris-hall-2026-600.jpg 600w, images/chris-hall-2026.jpg 1000w" sizes="(max-width: 720px) calc(100vw - 42px), 290px" width="1000" height="1250" alt="Chris Hall in a dark denim shirt against a white brick wall" loading="lazy" decoding="async"><figcaption>Chris in 2026</figcaption></figure>
-  <table>
-    <tr><th scope="row">Born</th><td>New York City</td></tr>
-    <tr><th scope="row">Based in</th><td>San Francisco</td></tr>
-    <tr><th scope="row">Education</th><td>Academy for Careers in Television and Film</td></tr>
-    <tr><th scope="row">Occupations</th><td>Executive producer, media operator</td></tr>
-    <tr><th scope="row">Years active</th><td>2009–present</td></tr>
-    <tr><th scope="row">Company</th><td>Hall Media<br>Founder and executive producer (since 2019)</td></tr>
-    <tr><th scope="row">Employer</th><td><a href="https://www.ycombinator.com/">Y Combinator</a><br><a href="https://www.ycombinator.com/people#:~:text=Chris%20Hall">Senior Video Producer</a> (since January 2026)</td></tr>
-    <tr><th scope="row">Known for</th><td><ul class="plain"><li><a href="https://www.youtube.com/@ycombinator">Y Combinator on YouTube</a><small>Producer · nearly 2.5 million subscribers</small></li>
-    <li><a href="https://www.youtube.com/@garrytan">Garry Tan on YouTube</a><small>Executive producer since 2020</small></li>
-    <li><i><a href="https://www.youtube.com/@TheSocialRadars">The Social Radars</a></i><small>Executive producer</small></li></ul></td></tr>
-    <tr><th scope="row">Inquiries</th><td><a href="mailto:chris@hallmedia.co">chris@hallmedia.co</a></td></tr>
-  </table>
-</aside>
-
-<div class="ambox" id="inquiries"><div><b>Hall Media</b><span>Video, podcasts and content strategy</span></div><a href="mailto:chris@hallmedia.co">chris@hallmedia.co</a></div><p class="lead"><b>Chris Hall</b> is a New York City–born executive producer and media operator based in San Francisco. He is the producer of <a href="https://www.youtube.com/@ycombinator">Y Combinator’s YouTube channel</a>, which has nearly 2.5 million subscribers,<sup><a href="#ref3">[3]</a></sup> and has been <a href="https://www.ycombinator.com/people#:~:text=Chris%20Hall">Senior Video Producer</a> at <a href="https://www.ycombinator.com/">Y Combinator</a> since January 2026.<sup><a href="#ref1">[1]</a></sup> He also founded Hall Media.</p>
-<p>Since 2020, Chris has been executive producer for <a href="https://x.com/garrytan">Garry Tan</a>, then managing partner at Initialized Capital and now president and CEO of Y Combinator. In that time, Garry’s YouTube channel grew from 20,000 subscribers to nearly 300,000.<sup><a href="#ref1">[1]</a></sup> Garry referred Chris to Y Combinator co-founder <a href="https://x.com/jesslivingston">Jessica Livingston</a>. Chris is now executive producer of <i><a href="https://www.youtube.com/@TheSocialRadars">The Social Radars</a></i>, the podcast she hosts with Carolynn Levy, creator of the SAFE.<sup><a href="#ref2">[2]</a></sup></p>
-
-<h2 id="early-life">Early life and education</h2>
-<p>Chris was born in New York City. He studied cinematography and film and video production at the Academy for Careers in Television and Film from 2009 to 2012. As a student he was a director with Next Step Pictures, the production crew attached to the school, where he directed and operated camera on more than ten for-hire productions.</p>
-
-<h2 id="career">Career</h2>
-<h3 id="freelance">Freelance work (2009–2019)</h3>
-<p>From 2009 to 2019 Chris worked in New York as an independent photographer, videographer and music producer, completing more than 220 projects. From 2012 to 2015 he was also Content &amp; Social Media Specialist at the <a href="https://ypc.org/">Young People’s Chorus of New York City</a>, where he oversaw social media and internal video production and produced more than 30 videos as a one-person crew. He sang with the chorus and toured with it to Japan, China and across the United States.</p>
-
-<h3 id="startups">Startups (2014–2019)</h3>
-<p>In 2014, Chris co-founded <b>Kickster</b> to help sneaker fans track new releases.<sup><a href="#ref4">[4]</a></sup> He called it “The World’s Best Sneaker App.”<sup><a href="#ref5">[5]</a></sup> At its peak, Kickster ranked #1 among sneaker apps on the App Store and had more than 200,000 monthly active users. In 2016, Chris led a Snapchat geofilter campaign with DJ Khaled that drew more than 300 million brand impressions.</p>
-<p>In October 2017, Chris co-founded <b>Showroom Fashion Technologies</b>, which helped YouTubers and other creators sell their own merchandise. He stayed with Showroom until January 2019.</p>
-
-<h3 id="hall-media" tabindex="-1">Hall Media (2019–present)</h3>
-<p>Chris founded Hall Media in March 2019. The company builds results-driven media systems for founders, executives, investors and high-net-worth individuals who need content made without unnecessary stress and exposure.</p>
-<p>Hall Media’s longest-running client is Garry Tan, whose YouTube channel Chris has produced since March 2020. Chris is also executive producer of <i>The Social Radars</i>, the first podcast from Y Combinator co-founder Jessica Livingston and Carolynn Levy, who created the SAFE (simple agreement for future equity). The show interviews the founders of top Y Combinator companies. Other Hall Media work includes merchandise strategy for Ray Dalio’s <i>Principles</i> and how it tied into the brand’s content.</p>
-<p>In 2021 Chris co-founded and built out <a href="https://www.boerumstudios.com/">Boerum Studios</a>, a full-service commercial photo and video studio in East Williamsburg, Brooklyn. He was with the studio until 2023. Hall Media continues to take on client work alongside Chris’s role at Y Combinator.</p>
-
-<h3 id="garry-tan">Work with Garry Tan (2020–present)</h3>
-<p>Chris began producing <a href="https://x.com/garrytan">Garry Tan</a>’s YouTube channel in March 2020, when Tan was co-founder and managing partner of the venture firm Initialized Capital. Hall Media also worked with Initialized Capital from 2020 to 2023. Over the course of the collaboration Tan’s channel grew from 20,000 subscribers to nearly 300,000.<sup><a href="#ref1">[1]</a></sup></p>
-<p>Tan became president and CEO of Y Combinator in January 2023, and Chris continued as his executive producer. In May 2025 Tan brought Chris to San Francisco so that the two could work together in person. Chris joined Y Combinator full-time the following January.</p>
-
-<h3 id="yc">Y Combinator (2026–present)</h3>
-<p>In January 2026 Chris joined Y Combinator full-time in San Francisco as <a href="https://www.ycombinator.com/people#:~:text=Chris%20Hall">Senior Video Producer</a>. He produces the company’s YouTube channel, which has nearly 2.5 million subscribers.<sup><a href="#ref3">[3]</a></sup> His work with Tan, Livingston and Levy began through Hall Media, years before he joined the company.</p>
-
-<h2 id="clients">Selected clients</h2>
-<div class="tables">
-  <table class="wikitable">
-    <tr><th scope="col">Client</th><th scope="col">Years</th></tr>
-    <tr><td>Garry Tan</td><td class="yr">2020–present</td></tr>
-    <tr><td>Jessica Livingston</td><td class="yr">2022–present</td></tr>
-    <tr><td>Initialized Capital</td><td class="yr">2020–2023</td></tr>
-    <tr><td>Ray Dalio</td><td class="yr">2019–2020</td></tr>
-    <tr><td>Girl With No Job</td><td class="yr">2017–2020</td></tr>
-  </table>
-  <table class="wikitable more">
-    <tr class="head"><th scope="col">Client</th><th scope="col">Years</th></tr>
-    <tr><td>Tao Group</td><td class="yr">2017–2022</td></tr>
-    <tr><td>Doja Cat</td><td class="yr">2017–2020</td></tr>
-    <tr><td>Khalid</td><td class="yr">2017–2020</td></tr>
-    <tr><td>Sony Music</td><td class="yr">2017–2020</td></tr>
-    <tr><td>Carmelo Anthony</td><td class="yr">2011–2012</td></tr>
-  </table>
-  <table class="wikitable more">
-    <tr class="head"><th scope="col">Client</th><th scope="col">Years</th></tr>
-    <tr><td>B&amp;H Photo</td><td class="yr">2017–2020</td></tr>
-    <tr><td>Sara Dietschy</td><td class="yr">2017–2020</td></tr>
-    <tr><td>DJ Khaled</td><td class="yr">2016–2018</td></tr>
-    <tr><td>YPC of NYC</td><td class="yr">2012–2015</td></tr>
-    <tr class="pad"><td> </td><td></td></tr>
-  </table>
-</div>
-
-<h2 id="disciplines">Disciplines</h2>
-<p>Chris’s principal disciplines are content strategy, video production and podcasting.</p>
-<div class="tables">
-  <table class="wikitable">
-    <tr><th scope="col">Discipline</th><th scope="col">Since</th></tr>
-    <tr><td>Video production</td><td class="yr">2009</td></tr>
-    <tr><td>Audio production</td><td class="yr">2009</td></tr>
-    <tr><td>Photography</td><td class="yr">2010</td></tr>
-    <tr><td>Event production</td><td class="yr">2010</td></tr>
-  </table>
-  <table class="wikitable more">
-    <tr class="head"><th scope="col">Discipline</th><th scope="col">Since</th></tr>
-    <tr><td>Social media marketing</td><td class="yr">2012</td></tr>
-    <tr><td>Live video production</td><td class="yr">2017</td></tr>
-    <tr><td>Podcast production</td><td class="yr">2017</td></tr>
-    <tr><td>Personal branding</td><td class="yr">2019</td></tr>
-  </table>
-</div>
-
-<h2 id="contact">Contact</h2>
-<p>Hall Media works with founders, executives and investors on video, podcasts and content strategy.<br><a href="/contact/">Write a message</a> or email <a href="mailto:chris@hallmedia.co">chris@hallmedia.co</a></p><h2 id="references">References</h2>
-<ol class="refs">
-  <li id="ref1"><a href="https://www.linkedin.com/in/chrishall">“Chris Hall”</a>. <i>LinkedIn</i>.</li>
-  <li id="ref2"><a href="https://www.youtube.com/@TheSocialRadars">“The Social Radars”</a>. <i>YouTube</i>.</li>
-  <li id="ref3"><a href="https://www.youtube.com/@ycombinator">“Y Combinator”</a>. <i>YouTube</i>.</li>
-  <li id="ref4"><a href="https://garyvaynerchuk.com/best-deal-snapchat/">“Community Accomplishments: The Best Deal on Snapchat”</a>. <i>Gary Vaynerchuk</i>, September 29, 2016.</li>
-  <li id="ref5"><a href="https://www.ivoox.com/en/podcast-beyond-inside-top-creative-cultural-entrep_sq_f1612553_1.html">“BEYOND”</a>. Chris Hall’s podcast description on <i>iVoox</i>.</li>
-</ol>
-
-<h2 id="external">External links</h2>
-<ul>
-  <li><a href="https://www.linkedin.com/in/chrishall">Chris Hall</a> on LinkedIn</li>
-  <li><a href="https://www.youtube.com/@TheSocialRadars">The Social Radars</a> on YouTube</li>
-  <li><a href="https://www.youtube.com/@ycombinator">Y Combinator</a> on YouTube</li>
-</ul>
-
-</div>
-
-<footer><span>Hall Media</span><a href="#hero">Back to top ↑</a></footer></main>
-</div>
+  </div></div>
+</dialog>
 </body>
 </html>
