@@ -6,13 +6,14 @@ Keep the portfolio separate from the personal projects in this directory.
 
 ## Homepage
 
-`index.html` holds the article, photographs, six recent films, client
-history, references and styles. The page works as a static biography without
-JavaScript. The narrow layout moves the introduction ahead of the portrait
-and replaces the contents sidebar with section links.
+`index.html` opens on the full-screen poster (`#hero`), followed by six
+films in Recent work (`#work`), then the Wikipedia-style profile (`#top`).
+Keep all three sections in this order on desktop and mobile. The links
+between them work without JavaScript. On narrow screens the introduction
+precedes the profile portrait and section links replace the sidebar.
 
-`profile.js` adds article search, the collapsible outline, the photo and
-poster viewer, and a sortable alternative to the default client timeline.
+`profile.js` adds article search, the collapsible outline, a portrait
+viewer and a sortable alternative to the default client timeline.
 Edit the list under `#timeline` once for both client views. Keep the dated
 entries newest first by start year, and leave undated credits in the
 last item. The years on the Jason Harris entry are approximate.
@@ -22,8 +23,9 @@ The [edit] links open suggestions in email and cannot change the site.
   the profile portrait and its enlarged view.
 - `images/chris-hall-seated-small.webp` and `images/chris-hall-seated.webp`
   are the client timeline portrait and its enlarged view.
-- View poster opens the wide or upright photograph with linked credits,
-  the three career statistics and the name on the left. Keep the wide
+- View poster returns to the opening photograph with linked credits,
+  the three career statistics and the name on the left. Keep the responsive
+  image preloads in sync with the poster's picture sources. Keep the wide
   photo and its mask aligned. The upright view anchors the image at the
   left edge and uses 126% width to place Chris to the right of his name.
   Source Serif 4 and Source Sans 3 provide the poster type.
@@ -80,9 +82,10 @@ python3 -m http.server 8874 --bind 127.0.0.1
 Open <http://127.0.0.1:8874/>. There is no install or build step. Check the
 page at narrow phone, tablet, laptop, and ultrawide sizes (320px through
 1920px, both sides of 720px, upright and landscape) and at 200–400% zoom.
-Check the article at normal and reduced motion settings. Try the contents
+Follow the poster arrow to Recent work and the Profile link to the article
+with normal and reduced motion. Try the contents
 links, article search, both client views, the Years sort in both directions,
-the photo and poster dialogs, and keyboard navigation through all six films.
+the portrait viewer, View poster and keyboard navigation through all six films.
 Verify the poster on upright and landscape phones. Check that each in-page
 link has a target, and that the article, client history and contact links
 remain available with scripting disabled.

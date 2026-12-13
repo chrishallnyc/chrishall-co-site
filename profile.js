@@ -13,7 +13,7 @@ function setupContents() {
     fold.setAttribute('aria-expanded', String(!outline.hidden));
   });
 
-  let active = links[0];
+  let active = outline.querySelector('[aria-current]');
   function highlightSection() {
     if (!outline.getClientRects().length) return;
     let index = sections.length - 1;
@@ -37,12 +37,14 @@ function setupSearch() {
   // Index the article before duplicating client names into the sortable view.
   const index = sections.map((section, i) => {
     const range = document.createRange();
-    range.setStartBefore(i ? section : byId('inquiries'));
-    if (sections[i + 1]) range.setEndBefore(sections[i + 1]);
+    const profile = section.id === 'top';
+    range.setStartBefore(profile ? byId('inquiries') : section);
+    if (section.id === 'work') range.selectNodeContents(section);
+    else if (sections[i + 1]) range.setEndBefore(sections[i + 1]);
     else range.setEndBefore(document.querySelector('.cats'));
     return {
       id: section.id,
-      title: i ? links[i].textContent : 'Chris Hall',
+      title: profile ? 'Chris Hall' : links[i].textContent,
       text: range.toString().replaceAll('[edit]', '').replace(/\s+/g, ' ')
     };
   });
@@ -149,26 +151,19 @@ function setupClients() {
 function setupGallery() {
   const gallery = byId('gallery');
   const photo = gallery.querySelector('.photo');
-  const cover = gallery.querySelector('.cover');
   for (const button of document.querySelectorAll('[data-image]')) {
     button.addEventListener('click', () => {
-      const poster = button.dataset.image === 'cover';
-      photo.hidden = poster;
-      cover.hidden = !poster;
-      photo.replaceChildren();
-      if (!poster) {
-        const image = new Image();
-        image.alt = button.querySelector('img').alt;
-        image.src = button.dataset.full;
-        photo.append(image);
-      }
-      byId('gallery-title').textContent = poster ? 'Chris Hall · Film poster' :
+      const image = new Image();
+      image.alt = button.querySelector('img').alt;
+      image.src = button.dataset.full;
+      photo.replaceChildren(image);
+      byId('gallery-title').textContent =
         button.dataset.image === 'portrait' ? 'Chris Hall in 2026' : 'Chris Hall';
       gallery.showModal();
     });
   }
   gallery.addEventListener('click', event => {
-    if (event.target === gallery || event.target.closest('.close, a[href^="#"]')) gallery.close();
+    if (event.target === gallery || event.target.closest('.close')) gallery.close();
   });
 }
 
