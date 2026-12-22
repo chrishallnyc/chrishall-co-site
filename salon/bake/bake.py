@@ -34,7 +34,7 @@ ROOM_FOLD = {'storm-light': 'the-storm'}  # STORM & SEA folds into THE STORM
 
 def fetch(url, headers=None, rng=None, timeout=30, retries=2):
     h = {'User-Agent': UA}
-    if 'artic.edu' in url: h['AIC-User-Agent'] = 'chall-salon (chall@ycombinator.com)'
+    if 'artic.edu' in url: h['AIC-User-Agent'] = 'chall-salon (chris@hallmedia.co)'
     if headers: h.update(headers)
     if rng: h['Range'] = 'bytes=%d-%d' % rng
     req = Request(url, headers=h)
